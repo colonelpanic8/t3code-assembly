@@ -40,9 +40,9 @@ reason = "#4437's storage roots replace the suite's baseDir/variant runtime-stat
 
 [[exception]]
 entry = "t3code/main/shared-server-settings"
-missing_count = 14
-missing_sha256 = "85a87fa07fee9634cc34f95c57f84ea28269f5f51b057559e5cc149706daa91e"
-reason = "Declarative settings replaces five serverSettings lines with managedSettingsPath and settingsStateFor, retaining baseline, local settings, effective managed settings and parseFailure; cached and emitted values carry policy locks through toEffective. The sixth line is project.ts's projectLocationFlags import: server-config-file replaces it with serverConfigFileFlags, which projectSettingsFlags extends with sharedSettingsFile. The remaining six are test-helper lines: declarative-settings carries the single layerSharedServerSettings helper in options form ({ managed, secretStoreLayer, policy }), defaulting secretStoreLayer to ServerSecretStore.layer and supplying ManagedPolicy.layerTest(options.policy); the store-unavailable, conditional layerSecret and policy call sites pass their layers and policy under those options. The disk reader also loads managedSettingsPath and applies policy locks to the effective values after layering the shared, local and managed documents."
+missing_count = 11
+missing_sha256 = "9cf1ab3d3f04bcb0eb5055f53f7fb79ce4b429628fd43c7b4cf4ea4277b3a2b6"
+reason = "Declarative settings replaces four serverSettings lines with managedSettingsPath and settingsStateFor, retaining baseline, local settings, effective managed settings and parseFailure; cached and emitted values carry policy locks through toEffective. The fifth line is project.ts's projectLocationFlags import: server-config-file replaces it with serverConfigFileFlags, which projectSettingsFlags extends with sharedSettingsFile. The remaining six are test-helper lines: declarative-settings carries the single layerSharedServerSettings helper in options form ({ managed, secretStoreLayer, policy }), defaulting secretStoreLayer to ServerSecretStore.layer and supplying ManagedPolicy.layerTest(options.policy); the store-unavailable, conditional layerSecret and policy call sites pass their layers and policy under those options. The disk reader also loads managedSettingsPath and applies policy locks to the effective values after layering the shared, local and managed documents."
 
 [[exception]]
 entry = "t3code/main/declarative-settings"
