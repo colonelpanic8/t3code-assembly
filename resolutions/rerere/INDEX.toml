@@ -77,19 +77,19 @@ recorded = "2026-11-23T03:29:47.304178074+00:00"
 entry = "t3code/main/declarative-settings"
 hash = "c061edc63a8a5029786fa61bf3a2bcfc51f4bfb8"
 paths = ["apps/server/src/serverSettings.ts"]
-recorded = "2026-11-23T03:29:47.304180163+00:00"
+recorded = "2026-11-30T06:14:49.294754332+00:00"
+
+[[resolution]]
+entry = "t3code/main/environment-groups"
+hash = "4e30b9278cb3b89924626f2dce618273c9264344"
+paths = ["docs/user/remote-access.md"]
+recorded = "2026-11-30T06:15:00.301695136+00:00"
 
 [[resolution]]
 entry = "t3code/main/environment-groups"
 hash = "9eb01d00fe6b08b5d82188e2e691e65131bb493c"
 paths = ["apps/mobile/src/features/settings/SettingsEnvironmentsRouteScreen.tsx"]
 recorded = "2026-10-27T03:56:55.640196233+00:00"
-
-[[resolution]]
-entry = "t3code/main/environment-groups"
-hash = "a94c29a5127c27475b21e3e8fbf72d6fc0d4488a"
-paths = ["docs/user/remote-access.md"]
-recorded = "2026-10-27T03:56:55.640198129+00:00"
 
 [[resolution]]
 entry = "t3code/main/eva-extension"
@@ -125,7 +125,7 @@ recorded = "2026-10-15T04:27:34.372863331+00:00"
 entry = "t3code/main/managed-peer-links"
 hash = "dff9a7bbbb4939bae9a538609713266c658fd798"
 paths = ["apps/server/src/server.ts"]
-recorded = "2026-11-23T03:31:12.127676850+00:00"
+recorded = "2026-11-30T06:15:10.094813674+00:00"
 
 [[resolution]]
 entry = "t3code/main/mobile-tailscale-fleet"
@@ -146,12 +146,6 @@ paths = ["apps/mobile/src/persistence/mobile-preferences.ts"]
 recorded = "2026-11-17T20:10:48.230920318+00:00"
 
 [[resolution]]
-entry = "t3code/main/mobile-usage-summary-cache"
-hash = "72536a27ed5adabc90ff82aa659a4d40dfc08157"
-paths = ["docs/user/usage.md"]
-recorded = "2026-10-30T00:42:06.118649904+00:00"
-
-[[resolution]]
 entry = "t3code/main/pr-4420"
 hash = "156395703f1982acc17f43f8ea54e12298dc33a3"
 paths = ["apps/server/src/serverRuntimeState.ts"]
@@ -167,7 +161,7 @@ recorded = "2026-11-23T03:29:24.775114208+00:00"
 entry = "t3code/main/pr-4420"
 hash = "a5bfd59be8ad63379dbed016b3dc9282101b9071"
 paths = ["apps/server/src/cli/config.ts"]
-recorded = "2026-11-23T03:29:24.775116860+00:00"
+recorded = "2026-11-30T06:14:28.790455468+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
@@ -183,9 +177,9 @@ recorded = "2026-11-23T03:28:50.154287436+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
-hash = "6ec28cf7a0d863ea385a9d287fa614aa6af83eb4"
+hash = "6b0f7a54c3c0183bf922655022fb0646f705d565"
 paths = ["apps/desktop/src/app/DesktopConfig.ts"]
-recorded = "2026-11-23T03:28:50.154288094+00:00"
+recorded = "2026-11-30T06:14:00.761996841+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
@@ -207,9 +201,9 @@ recorded = "2026-11-23T03:28:50.154289547+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-6507"
-hash = "79000e8a1923eaff20ef3f41c964caf84c316700"
+hash = "7812a353615101fb4d7eda1242a0573046f23847"
 paths = ["apps/web/src/keybindings.test.ts"]
-recorded = "2026-10-22T17:21:06.503778741+00:00"
+recorded = "2026-11-30T06:14:40.187688237+00:00"
 
 [[resolution]]
 entry = "t3code/main/server-location-overrides"
@@ -243,12 +237,6 @@ recorded = "2026-10-20T19:11:20.003775274+00:00"
 
 [[resolution]]
 entry = "t3code/main/shared-server-settings"
-hash = "b1afe5c2ce767b06942354ee178372453916c9bc"
-paths = ["docs/user/install.md"]
-recorded = "2026-10-15T04:12:11.648444625+00:00"
-
-[[resolution]]
-entry = "t3code/main/shared-server-settings"
 hash = "b7afa263e48b577e6d110a967fcc78097d0661f7"
 paths = ["apps/server/src/cli/project.ts"]
 recorded = "2026-11-21T01:52:48.538060845+00:00"
@@ -258,6 +246,12 @@ entry = "t3code/main/shared-server-settings"
 hash = "c1258d6b9d1579fb2f5c641f7f117fdab2325211"
 paths = ["apps/server/src/serverSettings.ts"]
 recorded = "2026-10-16T20:37:36.161454096+00:00"
+
+[[resolution]]
+entry = "t3code/main/shared-server-settings"
+hash = "f4ee0cd66603d5bc5f2e982c409aaa59ca4118c2"
+paths = ["docs/user/install.md"]
+recorded = "2026-11-30T06:13:40.085493333+00:00"
 
 [[resolution]]
 entry = "t3code/main/shared-server-settings"
@@ -281,7 +275,7 @@ recorded = "2026-11-01T18:34:17.040453691+00:00"
 entry = "t3code/main/thread-pop-out"
 hash = "bfe6fb460755e697a490303fd60c21a8c4c76b30"
 paths = ["apps/web/src/hooks/useThreadActionMenu.ts"]
-recorded = "2026-11-25T09:13:28.387947167+00:00"
+recorded = "2026-11-30T06:16:22.559963587+00:00"
 
 [[resolution]]
 entry = "t3code/main/usage-chart-provider-toggle"
@@ -297,15 +291,9 @@ recorded = "2026-11-21T01:53:38.527470954+00:00"
 
 [[resolution]]
 entry = "t3code/main/usage-summary-cache"
-hash = "37837ef8eb588bf27b4dac02b85833f9bb838396"
-paths = ["docs/user/usage.md"]
-recorded = "2026-10-15T06:12:04.052215356+00:00"
-
-[[resolution]]
-entry = "t3code/main/usage-summary-cache"
 hash = "64c5b0906c821489e095addc8e2335fbd696751f"
 paths = ["packages/shared/src/usageFormat.test.ts"]
-recorded = "2026-11-25T09:13:11.311482146+00:00"
+recorded = "2026-11-25T01:39:59.914855144+00:00"
 
 [[resolution]]
 entry = "t3code/main/usage-summary-cache"

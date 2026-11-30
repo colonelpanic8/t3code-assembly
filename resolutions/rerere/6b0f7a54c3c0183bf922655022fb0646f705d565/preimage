@@ -44,10 +44,12 @@ export const DesktopConfig = Config.all({
 >>>>>>>
   serverConfigDir: trimmedString("T3CODE_SERVER_CONFIG_DIR"),
 <<<<<<<
-  clientDir: trimmedString("T3CODE_CLIENT_DIR"),
 =======
   serverDataDir: trimmedString("T3CODE_SERVER_DATA_DIR"),
+>>>>>>>
   clientDir: trimmedString("T3CODE_CLIENT_DIR"),
+<<<<<<<
+=======
   // The same variables the server's storage selection reads.
   storageEnvironment: Config.all(
     Object.fromEntries(
