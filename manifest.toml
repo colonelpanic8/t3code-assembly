@@ -430,6 +430,12 @@ patch = "patches/show-connected-server-versions.patch"
 [[entry]]
 branch = "fork:t3code/main/sidebar-one-time-schedules"
 
+# Snooze options can wake N calendar days from today at a set local time
+# ("In 3 days, Thu 9:00 AM"); the defaults add 2 and 3 days at 9:00.
+[[entry]]
+branch = "fork:t3code/main/snooze-day-offsets"
+summary = "Snooze options for N days from today at a set time"
+
 [[exclude]]
 pr = 32608
 reason = "Closed upstream in favor of #29116, which is carried instead (same desktop wake delivery plus unlock and a post-wake retry)."

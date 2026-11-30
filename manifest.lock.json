@@ -53,6 +53,7 @@
       "t3code/main/shared-server-settings": "c2faf18aebec518ca7535e536a4f352ea43d0b24",
       "t3code/main/sidebar-one-time-schedules": "dcedd3da6c34a94cc71361008b23da7eb7c9d4d1",
       "t3code/main/sidebar-sort-criteria": "7abc77c91a005046dfc331f70e56a89781de5c89",
+      "t3code/main/snooze-day-offsets": "506dacb25a761e898b63ca4bcd6ea0306fb150b9",
       "t3code/main/split-run-context-controls": "9700ed4918849b28820216974921b6a560bd7c78",
       "t3code/main/thread-pop-out": "90aabb98fa3f1f688d9cf9b1da619693ec3c970c",
       "t3code/main/typecheck-fixes": "5ccad5440b64c819389070e83273daede0e6ce84",
@@ -66,15 +67,15 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-11-30T06:25:47.739699065+00:00",
+    "generated": "2026-11-30T06:59:59.074907095+00:00",
     "base": "bede1303c571f486c3bb3e095d9631ca7053c574",
-    "commit": "865335443cd4c3a827ce9f31b9db5552b207e0ce",
-    "pre_provenance_commit": "1d3eee22804ecc21dbcc8307eb513014f9d0eed9",
-    "tree": "a2cc5c17337f3c522938489ece66bbbd236ee435",
-    "built_tree": "e979209570a363088a9f20d62382da3e73012001",
-    "previous_tree": "db945e201650e8c81a86ec668785adca12aa4092",
+    "commit": "a5637dd3ac0d5dbd582ce146067c824cc22e4da6",
+    "pre_provenance_commit": "d341bd60c1eebb0510e62f287db0f34f24663fc2",
+    "tree": "d5a23d133fcd7bfb31ca0b931769e04f516fc9a2",
+    "built_tree": "5e8cb9e2a79f3e3543c2de96af7ba7ceb6458394",
+    "previous_tree": "a2cc5c17337f3c522938489ece66bbbd236ee435",
     "tree_changed": true,
-    "conflicts": 20,
+    "conflicts": 0,
     "manifest_entries": [
       {
         "name": "t3code/main/pr-4257",
@@ -438,6 +439,12 @@
         "kind": "branch",
         "source": "fork:t3code/main/sidebar-one-time-schedules",
         "pin": "dcedd3da6c34a94cc71361008b23da7eb7c9d4d1"
+      },
+      {
+        "name": "t3code/main/snooze-day-offsets",
+        "kind": "branch",
+        "source": "fork:t3code/main/snooze-day-offsets",
+        "pin": "506dacb25a761e898b63ca4bcd6ea0306fb150b9"
       }
     ],
     "results": [
@@ -929,6 +936,13 @@
       {
         "name": "t3code/main/sidebar-one-time-schedules",
         "oid": "dcedd3da6c34a94cc71361008b23da7eb7c9d4d1",
+        "status": "merged",
+        "conflicted": false,
+        "resolutions": []
+      },
+      {
+        "name": "t3code/main/snooze-day-offsets",
+        "oid": "506dacb25a761e898b63ca4bcd6ea0306fb150b9",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
