@@ -5,7 +5,7 @@
     "entries": {
       "show-connected-server-versions": "5474580ac8da7bad5dd86c1793217ac24ba6d104",
       "t3code/main/about-assembly-build": "2d1fcca05af2cd196e3271a67297f892f7d72c3c",
-      "t3code/main/agent-profiles": "c457071130cf2177d2c8f63592af59b54a5d9f02",
+      "t3code/main/agent-profiles": "e95c8b3cd9a3877cfa14cd19f15649adc1fa189b",
       "t3code/main/agent-verification": "fce8e406bd6ac25a888d441a17358aef30186e2e",
       "t3code/main/android-intents": "7da85c5762d3827ef3449e80d52ff9e080945686",
       "t3code/main/assembly-update-notice": "9e6ecbc8accc914ace6a96e0058d6a6b9fea6b4c",
@@ -14,7 +14,7 @@
       "t3code/main/codex-archived-sessions": "788f1a62a772d7f8bcbe67ddae5b4f54b9c31d39",
       "t3code/main/composer-control-shortcuts": "610352e51299532b2b8ec78901b243c9a039aa71",
       "t3code/main/copy-thread-markdown": "eadc39c11a0132f1d368784a8c009e54c16d0a2a",
-      "t3code/main/declarative-settings": "0141eaf5dddd38cd08bd700fe983466070ff59a4",
+      "t3code/main/declarative-settings": "3531a5abb7276b63069f797dd975f02886b6791d",
       "t3code/main/desktop-client-location": "c9ac114e907257a6d73efd51e3eaac364f5d8786",
       "t3code/main/desktop-wake-reconnect": "981e6136e18931051eaeb5ad4d86ada79be2a86f",
       "t3code/main/desktop-window-state": "274a222a747aec1d5d8fb8107b3b053000d4d26f",
@@ -68,13 +68,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-01T22:45:23.722508982+00:00",
+    "generated": "2026-12-01T22:57:02.664413673+00:00",
     "base": "7e2b094714ae86c860590c2961a3f45b4af2613d",
-    "commit": "22d1cce8011a9f252f921774e84af959077d43cf",
-    "pre_provenance_commit": "d0c9b29e062effcd51be05c0822dfbea2b5c68d6",
-    "tree": "2e2d3b503b4769b49229755179d4d107ee69406e",
-    "built_tree": "b1b2b24913eef18d749d5d2f4d69a057431b094d",
-    "previous_tree": "4d1b83c84648aab78e450bef135d655207236732",
+    "commit": "ac8d4ef9079e8a205df2b1a603945e5c9c4e00ec",
+    "pre_provenance_commit": "241ba6a3a76205cd3f1d98466f77fc93ee5dff0c",
+    "tree": "522b34df9675d589fc35390711de02308ecc5c9c",
+    "built_tree": "5bf12a69e66250a9ced37f07b0c7fc019ca91e45",
+    "previous_tree": "165782e71a293dd8b2f4028185add901cc14453d",
     "tree_changed": true,
     "conflicts": 21,
     "manifest_entries": [
@@ -254,14 +254,14 @@
         "name": "t3code/main/declarative-settings",
         "kind": "branch",
         "source": "fork:t3code/main/declarative-settings",
-        "pin": "0141eaf5dddd38cd08bd700fe983466070ff59a4"
+        "pin": "3531a5abb7276b63069f797dd975f02886b6791d"
       },
       {
         "name": "t3code/main/mobile-tailscale-fleet",
         "kind": "branch",
         "source": "fork:t3code/main/mobile-tailscale-fleet",
         "pin": "1ffd1e1d81cf8666fd5e2287c479a36c96e8b5b5",
-        "fixup": "fb3a94a182ea5ef2e223e1859d03f9cc057a86ab"
+        "fixup": "221abd081f200055ab722cdb759e5901a2d96501"
       },
       {
         "name": "t3code/main/composer-control-shortcuts",
@@ -298,7 +298,7 @@
         "name": "t3code/main/agent-profiles",
         "kind": "branch",
         "source": "fork:t3code/main/agent-profiles",
-        "pin": "c457071130cf2177d2c8f63592af59b54a5d9f02"
+        "pin": "e95c8b3cd9a3877cfa14cd19f15649adc1fa189b"
       },
       {
         "name": "t3code/main/usage-host-accounts",
@@ -693,7 +693,7 @@
       },
       {
         "name": "t3code/main/declarative-settings",
-        "oid": "0141eaf5dddd38cd08bd700fe983466070ff59a4",
+        "oid": "3531a5abb7276b63069f797dd975f02886b6791d",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -719,7 +719,7 @@
           "617663dc1bf664bee2a922ff86f169c5915f7f3b",
           "ba282f61eb6ca137076ff4b6a580e98e7cf918e8"
         ],
-        "fixup": "fb3a94a182ea5ef2e223e1859d03f9cc057a86ab"
+        "fixup": "221abd081f200055ab722cdb759e5901a2d96501"
       },
       {
         "name": "t3code/main/composer-control-shortcuts",
@@ -765,7 +765,7 @@
       },
       {
         "name": "t3code/main/agent-profiles",
-        "oid": "c457071130cf2177d2c8f63592af59b54a5d9f02",
+        "oid": "e95c8b3cd9a3877cfa14cd19f15649adc1fa189b",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
