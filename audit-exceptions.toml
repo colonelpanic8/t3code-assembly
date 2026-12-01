@@ -12,7 +12,7 @@ reason = "desktopWindowStatePath moved out of DesktopEnvironment into DesktopSta
 entry = "t3code/main/desktop-client-location"
 missing_count = 41
 missing_sha256 = "18869d0e882d7c348dbea336285fc0a7222119d3f9985856d21543b1a06e0928"
-reason = "Client path lines are rewritten by #4437, which is stacked on a merge containing this pin and lacks them in its own tree: resolveDesktopClientPaths now takes the storage layout's configDir/stateDir and a Pick<StoragePathOperations> instead of t3Home/isDevelopment/joinPath/resolvePath, and expands `~` through the shared resolveT3ConfiguredPath instead of the local normalizeConfiguredDir/expandHomeDir; DesktopEnvironment and DesktopEarlyElectronStartup feed it the selected storage roots. --client-dir and T3CODE_CLIENT_DIR precedence and every client file name are unchanged. The last is desktop-window-state's main.ts DesktopWindowState layer line, inherited and combined into the client suite's DesktopRunningLocalServers pipe. Client-directory and inherited window-state test fixtures retain the same values in expanded formatting."
+reason = "The XDG storage topic replaces base-dir helpers with storage layout selection and passes the selected config and state directories to resolveDesktopClientPaths. The early Electron startup still honors the client directory flag and environment variable. DesktopWindowState and DesktopAppSettings are provided through the composed DesktopRunningLocalServers layer."
 
 [[exception]]
 entry = "t3code/main/server-location-overrides"
@@ -52,9 +52,9 @@ reason = "Inherited from shared-server-settings through this stacked branch: pro
 
 [[exception]]
 entry = "t3code/main/client-storage-separation"
-missing_count = 3
-missing_sha256 = "c7533b3bab739f6b257cc4c36f9ce087648dfab545a92c46b8939e4d3a330590"
-reason = "Inherited from desktop-window-state through #4437: main.ts's `DesktopWindowState.layer.pipe(Layer.provideMerge(DesktopAppSettings.layer))`, combined into the client suite's DesktopRunningLocalServers pipe, where DesktopWindowState.layer is provide-merged ahead of DesktopAppSettings.layer. The #4437 SSH fixture writes server-runtime.json once listening in either storage layout. The test shell environment type now explicitly requires HOME so it can supply an isolated XDG_RUNTIME_DIR."
+missing_count = 1
+missing_sha256 = "08bf0b9a35c93608b871d41b676282b61063b827682e6cf01495f31dd758552a"
+reason = "DesktopWindowState is provided by the composed DesktopRunningLocalServers layer, with DesktopAppSettings provided in the same layer pipeline."
 
 [[exception]]
 entry = "t3code/main/managed-fleet"
@@ -76,15 +76,15 @@ reason = "usage-summary-cache's coherence fixup narrows the disconnected error t
 
 [[exception]]
 entry = "t3code/main/usage-breakdowns"
-missing_count = 47
-missing_sha256 = "c3ae3edb71715f38963ab6a71559194b5b7ec1025e364cf0e6cb1edc9ea99430"
-reason = "usage-host-accounts extends USAGE_DIMENSIONS and RowFields with host/account, expands merged entries to retain source attribution, and extends duplicate series-name disambiguation from models to accounts. The saved-view test now round-trips host/account alongside existing dimensions. These replace six original lines while retaining the original dimensions, contribution buckets, label behavior, and preference persistence. usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The readable-usage-refresh patch replaces opacity changes in the web chart, tooltip, totals, and breakdown table with a visible refresh status. It preserves the chart and table values, chart placeholders, and provider toggles."
+missing_count = 8
+missing_sha256 = "d4a922ad47d3bedc256b68afc200236013c0b510ffcf3a5452b775c9a12a1546"
+reason = "usage-host-accounts extends USAGE_DIMENSIONS and RowFields with host/account, expands merged entries to retain source attribution, and extends duplicate series-name disambiguation from models to accounts. The saved-view test now round-trips host/account alongside existing dimensions. These replace six original lines while retaining the original dimensions, contribution buckets, label behavior, and preference persistence. usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default."
 
 [[exception]]
 entry = "t3code/main/usage-chart-provider-toggle"
-missing_count = 46
-missing_sha256 = "23e3925b4e53759288d23e68b0439a57d5c7ac1118bbc407be956f640182a50e"
-reason = "Inherited from usage-breakdowns through this stacked branch: the six lines usage-host-accounts replaces when it adds host/account to USAGE_DIMENSIONS and RowFields, source attribution to merged entries, account series-name disambiguation, and host/account to the saved-view test. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The readable-usage-refresh patch replaces opacity changes in the web chart, tooltip, totals, and breakdown table with a visible refresh status. It preserves the chart and table values, chart placeholders, and provider toggles."
+missing_count = 8
+missing_sha256 = "9ca3fd05d3046e58faa16cac7cf9f032eaef55d58c3f689e09cf16373a53c9fd"
+reason = "Inherited from usage-breakdowns through this stacked branch: the six lines usage-host-accounts replaces when it adds host/account to USAGE_DIMENSIONS and RowFields, source attribution to merged entries, account series-name disambiguation, and host/account to the saved-view test. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The chart-scale test passes the cost precision explicitly."
 
 [[exception]]
 entry = "t3code/main/mobile-settings-feed"
@@ -94,30 +94,18 @@ reason = "Inherited unchanged from mobile-tailscale-fleet, which this branch is 
 
 [[exception]]
 entry = "t3code/main/usage-host-accounts"
-missing_count = 41
-missing_sha256 = "13fc348f8e90c419892d5651e6cdc54224ac5e5e0fe14b0ae7c127dd242d89be"
-reason = "Inherited from usage-breakdowns through this stacked branch: usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The readable-usage-refresh patch replaces opacity changes in the web chart, tooltip, totals, and breakdown table with a visible refresh status. It preserves the chart and table values, chart placeholders, and provider toggles."
+missing_count = 3
+missing_sha256 = "4fa0ba5ec83df328ffab972b4ff37bd9701462da004fbc6313cdc86758afc073"
+reason = "Inherited from usage-breakdowns through this stacked branch: usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The chart-scale test passes the cost precision explicitly."
 
 [[exception]]
 entry = "t3code/main/mobile-usage-breakdowns"
-missing_count = 40
-missing_sha256 = "e99365267019e1685935e1f2dad75e6fb36ec815074040f8c44975455234ccc7"
-reason = "Inherited from usage-breakdowns through usage-host-accounts, which this branch is stacked on: usage-chart-provider-toggle passes the web chart `plottedSeries` in place of `series={chartSeries}`. The readable-usage-refresh patch replaces opacity changes in the web chart, tooltip, totals, and breakdown table with a visible refresh status. It preserves the chart and table values, chart placeholders, and provider toggles."
+missing_count = 4
+missing_sha256 = "ad66ec3b276fed07d10f4d0a954509dce4fcb1e1321690ac73c77f43c5f41e40"
+reason = "Inherited from usage-breakdowns through usage-host-accounts, which this branch is stacked on: usage-chart-provider-toggle passes the web chart `plottedSeries` in place of `series={chartSeries}`. The chart-scale test passes the cost precision explicitly. Legacy Grok transcript attribution reads the provider instance ID from the settings map key, and omits the optional refreshing flag after a completed read."
 
 [[exception]]
 entry = "t3code/main/managed-peer-links"
 missing_count = 5
 missing_sha256 = "77a060fa1cb1f975e0533fd226257bfb474c7ad38f90de202298a21ddca218bd"
 reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
-
-[[exception]]
-entry = "t3code/main/usage-summary-cache"
-missing_count = 1
-missing_sha256 = "7fd22b1380369c387a3f18e0e6bd4fe94d99171dfcb62a27d0c20eae5297865c"
-reason = "The readable-usage-refresh patch makes the browser test fixture configurable for a slow host, retaining the existing midnight rollover test and its window assertions."
-
-[[exception]]
-entry = "t3code/main/mobile-usage-summary-cache"
-missing_count = 1
-missing_sha256 = "7fd22b1380369c387a3f18e0e6bd4fe94d99171dfcb62a27d0c20eae5297865c"
-reason = "The readable-usage-refresh patch makes the browser test fixture configurable for a slow host, retaining the existing midnight rollover test and its window assertions."

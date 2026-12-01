@@ -51,9 +51,45 @@ recorded = "2026-10-15T04:33:57.078321787+00:00"
 
 [[resolution]]
 entry = "t3code/main/declarative-settings"
+hash = "0f88e75491f1749b39eae6e6f343c910adc4c396"
+paths = ["apps/server/src/serverSettings.ts"]
+recorded = "2026-12-01T02:06:56.853549284+00:00"
+
+[[resolution]]
+entry = "t3code/main/declarative-settings"
+hash = "1f4e0ac29250325f6a09ee5019c5cf9ee8e32809"
+paths = ["apps/server/src/cli/config.test.ts"]
+recorded = "2026-12-01T02:06:56.853551141+00:00"
+
+[[resolution]]
+entry = "t3code/main/declarative-settings"
+hash = "4cdce8665fa98e4c0a86e4e74740290067298898"
+paths = ["apps/server/src/cli/project.ts"]
+recorded = "2026-12-01T02:06:56.853551593+00:00"
+
+[[resolution]]
+entry = "t3code/main/declarative-settings"
+hash = "507e0f275ed4a69873a4d29f6881b0c8b17ea8ee"
+paths = ["apps/server/src/serverSettings.test.ts"]
+recorded = "2026-12-01T02:06:56.853551855+00:00"
+
+[[resolution]]
+entry = "t3code/main/declarative-settings"
 hash = "508ca13a2e2781f3a6942aec3b446cfb13aa09b1"
 paths = ["packages/contracts/src/ipc.ts"]
 recorded = "2026-11-06T05:47:25.933347885+00:00"
+
+[[resolution]]
+entry = "t3code/main/declarative-settings"
+hash = "5522c6b98ccf57b2e81d5d00100b2b29a10fc0d5"
+paths = ["apps/server/src/cli/config.ts"]
+recorded = "2026-12-01T02:06:56.853552096+00:00"
+
+[[resolution]]
+entry = "t3code/main/declarative-settings"
+hash = "67460335153ba4772d1485ad801ed7a18b9c454f"
+paths = ["apps/server/src/cli/feedback.test.ts"]
+recorded = "2026-12-01T02:06:56.853552316+00:00"
 
 [[resolution]]
 entry = "t3code/main/declarative-settings"
@@ -63,21 +99,15 @@ recorded = "2026-10-28T13:24:32.357750905+00:00"
 
 [[resolution]]
 entry = "t3code/main/declarative-settings"
+hash = "8485c62cf7dca68c926ad007a21a935408917c3d"
+paths = ["apps/server/src/config.ts"]
+recorded = "2026-12-01T02:06:56.853552530+00:00"
+
+[[resolution]]
+entry = "t3code/main/declarative-settings"
 hash = "853f1b41e48faa7b6f346164628ab926e363fa18"
 paths = ["apps/desktop/src/app/DesktopEnvironment.ts"]
 recorded = "2026-11-09T22:50:20.259124+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
-hash = "b9f79fb22889a2212c91a06cda2a1895d142e16f"
-paths = ["apps/server/src/cli/config.ts"]
-recorded = "2026-11-23T03:29:47.304178074+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
-hash = "c061edc63a8a5029786fa61bf3a2bcfc51f4bfb8"
-paths = ["apps/server/src/serverSettings.ts"]
-recorded = "2026-11-30T06:14:49.294754332+00:00"
 
 [[resolution]]
 entry = "t3code/main/environment-groups"
@@ -177,15 +207,15 @@ recorded = "2026-11-23T03:28:50.154287436+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
-hash = "6b0f7a54c3c0183bf922655022fb0646f705d565"
+hash = "6ec28cf7a0d863ea385a9d287fa614aa6af83eb4"
 paths = ["apps/desktop/src/app/DesktopConfig.ts"]
-recorded = "2026-11-30T06:14:00.761996841+00:00"
+recorded = "2026-12-01T02:14:17.685256645+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
 hash = "73c7a69de95e99c13b3ee12ff2723adc435e5df2"
 paths = ["apps/desktop/src/app/DesktopEnvironment.ts"]
-recorded = "2026-11-23T03:28:50.154288578+00:00"
+recorded = "2026-12-01T02:14:17.685258555+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
@@ -197,7 +227,7 @@ recorded = "2026-11-23T03:28:50.154289073+00:00"
 entry = "t3code/main/pr-4437"
 hash = "db84368ac2a158f1046fb2ea99649333b880e6b9"
 paths = ["apps/desktop/src/app/DesktopEnvironment.test.ts"]
-recorded = "2026-11-23T03:28:50.154289547+00:00"
+recorded = "2026-12-01T02:14:17.685258864+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-6507"
@@ -282,6 +312,12 @@ entry = "t3code/main/usage-chart-provider-toggle"
 hash = "9dbe03220b929377962c50054b66ce1084a97c13"
 paths = ["apps/web/src/components/usage/usageSeries.test.ts"]
 recorded = "2026-10-29T20:30:49.704483654+00:00"
+
+[[resolution]]
+entry = "t3code/main/usage-refresh-contrast"
+hash = "9cbe676d17ebed356693283b50c26185d35d3e1c"
+paths = ["apps/web/src/components/usage/UsagePage.tsx"]
+recorded = "2026-12-01T02:07:18.341105449+00:00"
 
 [[resolution]]
 entry = "t3code/main/usage-summary-cache"

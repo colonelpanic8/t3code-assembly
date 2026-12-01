@@ -1,23 +1,22 @@
 {
   "version": 1,
   "pins": {
-    "base": "bede1303c571f486c3bb3e095d9631ca7053c574",
+    "base": "f03e5116b2da8cbbeb4d47a19eeca549b28e0d65",
     "entries": {
-      "readable-usage-refresh": "5d82ce0a603a9ccef1c5780f7c20decd4988bc75",
       "show-connected-server-versions": "5474580ac8da7bad5dd86c1793217ac24ba6d104",
-      "t3code/main/about-assembly-build": "94c6010c2b7c462d24e603b8bf5adf0786d10f30",
-      "t3code/main/agent-profiles": "e11ed751d9ed746dc14a1b821dd81e5b097170ab",
+      "t3code/main/about-assembly-build": "2d1fcca05af2cd196e3271a67297f892f7d72c3c",
+      "t3code/main/agent-profiles": "44cfaf7c7145556d539eba7e31a06bcfef6196cb",
       "t3code/main/agent-verification": "fce8e406bd6ac25a888d441a17358aef30186e2e",
       "t3code/main/android-intents": "7da85c5762d3827ef3449e80d52ff9e080945686",
       "t3code/main/assembly-update-notice": "9e6ecbc8accc914ace6a96e0058d6a6b9fea6b4c",
       "t3code/main/client-environment-suite": "e195a0a444a0c379ddabde87f2857ae0706b1de9",
-      "t3code/main/client-storage-separation": "b0d83998996e082796dc4521d172a6d6afc205c7",
+      "t3code/main/client-storage-separation": "fc2b18525b21f733e8bd7779e011b3f97083eb44",
       "t3code/main/codex-archived-sessions": "788f1a62a772d7f8bcbe67ddae5b4f54b9c31d39",
       "t3code/main/composer-control-shortcuts": "f58b390ad6b1fe2337081dfdeaf44f823400510f",
       "t3code/main/copy-thread-markdown": "eadc39c11a0132f1d368784a8c009e54c16d0a2a",
-      "t3code/main/declarative-settings": "7fe8404529eac791d6e848f0cd3370529b4fb6f7",
+      "t3code/main/declarative-settings": "227671a2086a1419915d7a4f81e099fd8ac225fd",
       "t3code/main/desktop-client-location": "c9ac114e907257a6d73efd51e3eaac364f5d8786",
-      "t3code/main/desktop-wake-reconnect": "d5220cf052a3ff2427984a542b77b822863a1a1c",
+      "t3code/main/desktop-wake-reconnect": "a085dd999347f8061dd60947a7143caf869df569",
       "t3code/main/desktop-window-state": "274a222a747aec1d5d8fb8107b3b053000d4d26f",
       "t3code/main/environment-groups": "fd4825ade6969dae2abb1f6619e8a5ee7634df17",
       "t3code/main/eva-extension": "ab770bbd6224c0f60c811c402a8aff31cb6e3e72",
@@ -29,16 +28,16 @@
       "t3code/main/migration-schema-repair": "ab667e65597da08498d54d957453cb6884c02042",
       "t3code/main/mobile-settings-feed": "bf80959389d519814657e0d7d4bf3b06f664c844",
       "t3code/main/mobile-tailscale-fleet": "1ffd1e1d81cf8666fd5e2287c479a36c96e8b5b5",
-      "t3code/main/mobile-usage-breakdowns": "f79538d58889bedf35c16187b36f0774c8e3ff0a",
-      "t3code/main/mobile-usage-summary-cache": "105d56c540e3b83fd9dab47ea3f416071a2bfb0a",
+      "t3code/main/mobile-usage-breakdowns": "35a722c7572793e02c412fc586c4e6cda8781aaa",
+      "t3code/main/mobile-usage-summary-cache": "1b36c2961a3162159e42b10579dc4cba041b6977",
       "t3code/main/pr-4257": "dbc84036eadd4b907f4a2a590b4c5a3729304bcd",
       "t3code/main/pr-4318": "5170b5843ab257e68dace42fd5322ce9e18ace64",
       "t3code/main/pr-4324": "e272fb31290a3dff341ca7e12a62bb57c4e6a0a9",
-      "t3code/main/pr-4394": "df04daaad0b409f5f6d2ab700f79ecece3cecc63",
+      "t3code/main/pr-4394": "2115f03df79693eecc279de0be3a859697c6e7e0",
       "t3code/main/pr-4405": "7f172553d24829e22da337ee99a8a536f3940e84",
       "t3code/main/pr-4420": "8022fbb064dc5db0584fe122ebf9667f765fa218",
-      "t3code/main/pr-4437": "0ad7868482728ce61d25936ea84dcd489db20076",
-      "t3code/main/pr-4439": "2b6fdc955fd8c6d0d866bded75d5e688e202573c",
+      "t3code/main/pr-4437": "62b3bf435d3030ed36e8c089c234749033e95db7",
+      "t3code/main/pr-4439": "94c2fdd8b4753c98b8061322bbbfe22014a57d24",
       "t3code/main/pr-4447": "78135135ed9af394d0c5b7ddaa677fd39ce05158",
       "t3code/main/pr-4484": "edde41f794e688d6ab97dbb568c710786ef176bf",
       "t3code/main/pr-4593": "879a268b0892cf2febc955db69eda3f3368d2573",
@@ -49,34 +48,35 @@
       "t3code/main/pr-list-hidden-repositories": "0d79de947b2d88f03157ad610abac94a4fa068af",
       "t3code/main/scoped-environment-keys-integration": "ce59020c1f33e49fb1f8628994f856c804f690c5",
       "t3code/main/semver-build-metadata": "6ef9c485409bddb768dd0151d3d314ba252fd143",
-      "t3code/main/server-config-file": "e31dec63b8cb339fd9e1fae57fc91490b7e996d3",
-      "t3code/main/server-location-overrides": "321bc0ea27f5c3dce0337fd02434beadeb1d7dad",
+      "t3code/main/server-config-file": "17f041df3925c0b65d8f206f3cd4e823aec9e421",
+      "t3code/main/server-location-overrides": "50660c4388b73f3fac972f34cff5b39176c6de12",
       "t3code/main/shared-server-settings": "c2faf18aebec518ca7535e536a4f352ea43d0b24",
       "t3code/main/sidebar-one-time-schedules": "dcedd3da6c34a94cc71361008b23da7eb7c9d4d1",
       "t3code/main/sidebar-sort-criteria": "7abc77c91a005046dfc331f70e56a89781de5c89",
       "t3code/main/snooze-day-offsets": "506dacb25a761e898b63ca4bcd6ea0306fb150b9",
       "t3code/main/split-run-context-controls": "9700ed4918849b28820216974921b6a560bd7c78",
-      "t3code/main/thread-pop-out": "90aabb98fa3f1f688d9cf9b1da619693ec3c970c",
+      "t3code/main/thread-pop-out": "59125f37608823881101e557822d7024985ec2a3",
       "t3code/main/typecheck-fixes": "5ccad5440b64c819389070e83273daede0e6ce84",
-      "t3code/main/usage-breakdowns": "6a59f73a3f82617d4d762d72c748a95286e8e227",
-      "t3code/main/usage-chart-provider-toggle": "631b49dc56adfcb54596f736fb636b732a44af91",
-      "t3code/main/usage-host-accounts": "0cbe895dd6ff759211defff76205ef5180ddff48",
-      "t3code/main/usage-host-resilience": "d43e9d28b3b445dbde06949ae625db5db6d77c43",
+      "t3code/main/usage-breakdowns": "11d44977ba4d3ebf1e7b4c7e2ed22555dd8d3d1f",
+      "t3code/main/usage-chart-provider-toggle": "16ce8028e78e2cae1ab5761a6f58bdc73423ac5b",
+      "t3code/main/usage-host-accounts": "46a3d3a080cc068f8282c4229dc9089810726219",
+      "t3code/main/usage-host-resilience": "6eaf6aea4fb4dfa635fa0f6d67fd420856aa92e9",
+      "t3code/main/usage-refresh-contrast": "e0d99dbdd2b8457edf04e62a4089f70187964ef4",
       "t3code/main/usage-scan-backoff": "5566f43403f107c9cb3ed64981260bc1bc92b31b",
-      "t3code/main/usage-summary-cache": "693cdede65d012f19215802ed1fdad263a6b4175"
+      "t3code/main/usage-summary-cache": "3a83df7cb9ffc5c83352d2c6c1992e04dbf2b90d"
     }
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-01T01:38:00.257053984+00:00",
-    "base": "bede1303c571f486c3bb3e095d9631ca7053c574",
-    "commit": "1d713dc2fff40983da53c11432cb6c4b57391eb3",
-    "pre_provenance_commit": "f733a4bb3304176bccb62eabba3891f7f29870e5",
-    "tree": "e002d3c3e58dfa8d81e930c1d931682272ee022d",
-    "built_tree": "55b3a4eca3da5f74d069036e6d2fc8d01c5b5818",
-    "previous_tree": "de945771fb204600b9a9395b1ad11fbccc71484b",
+    "generated": "2026-12-01T02:14:30.577854016+00:00",
+    "base": "f03e5116b2da8cbbeb4d47a19eeca549b28e0d65",
+    "commit": "0f0408027fa9820e5b9df37f1d74743135339318",
+    "pre_provenance_commit": "c24145802a61915b35753926410a9337ac6d15f9",
+    "tree": "4d1b83c84648aab78e450bef135d655207236732",
+    "built_tree": "0a57f808694a17108918eee267991223f8df3d65",
+    "previous_tree": "4e8015831b863b18c60149ce91ecd76fd5c1b077",
     "tree_changed": true,
-    "conflicts": 0,
+    "conflicts": 21,
     "manifest_entries": [
       {
         "name": "t3code/main/pr-4257",
@@ -94,7 +94,7 @@
         "name": "t3code/main/pr-4394",
         "kind": "branch",
         "source": "fork:t3code/main/pr-4394",
-        "pin": "df04daaad0b409f5f6d2ab700f79ecece3cecc63"
+        "pin": "2115f03df79693eecc279de0be3a859697c6e7e0"
       },
       {
         "name": "t3code/main/pr-4405",
@@ -124,7 +124,7 @@
         "name": "t3code/main/pr-4439",
         "kind": "branch",
         "source": "fork:t3code/main/pr-4439",
-        "pin": "2b6fdc955fd8c6d0d866bded75d5e688e202573c"
+        "pin": "94c2fdd8b4753c98b8061322bbbfe22014a57d24"
       },
       {
         "name": "t3code/main/desktop-window-state",
@@ -142,13 +142,13 @@
         "name": "t3code/main/server-location-overrides",
         "kind": "branch",
         "source": "fork:t3code/main/server-location-overrides",
-        "pin": "321bc0ea27f5c3dce0337fd02434beadeb1d7dad"
+        "pin": "50660c4388b73f3fac972f34cff5b39176c6de12"
       },
       {
         "name": "t3code/main/server-config-file",
         "kind": "branch",
         "source": "fork:t3code/main/server-config-file",
-        "pin": "e31dec63b8cb339fd9e1fae57fc91490b7e996d3"
+        "pin": "17f041df3925c0b65d8f206f3cd4e823aec9e421"
       },
       {
         "name": "t3code/main/shared-server-settings",
@@ -161,7 +161,7 @@
         "name": "t3code/main/pr-4437",
         "kind": "branch",
         "source": "fork:t3code/main/pr-4437",
-        "pin": "0ad7868482728ce61d25936ea84dcd489db20076",
+        "pin": "62b3bf435d3030ed36e8c089c234749033e95db7",
         "fixup": "109378b9b8b6d00779dc6d59c9bd9d095db872a8"
       },
       {
@@ -235,7 +235,7 @@
         "name": "t3code/main/usage-host-resilience",
         "kind": "branch",
         "source": "fork:t3code/main/usage-host-resilience",
-        "pin": "d43e9d28b3b445dbde06949ae625db5db6d77c43"
+        "pin": "6eaf6aea4fb4dfa635fa0f6d67fd420856aa92e9"
       },
       {
         "name": "t3code/main/typecheck-fixes",
@@ -247,21 +247,21 @@
         "name": "t3code/main/client-storage-separation",
         "kind": "branch",
         "source": "fork:t3code/main/client-storage-separation",
-        "pin": "b0d83998996e082796dc4521d172a6d6afc205c7",
+        "pin": "fc2b18525b21f733e8bd7779e011b3f97083eb44",
         "fixup": "b651512f1701bcd9b6b9bb572b8e26e6533bdd66"
       },
       {
         "name": "t3code/main/declarative-settings",
         "kind": "branch",
         "source": "fork:t3code/main/declarative-settings",
-        "pin": "7fe8404529eac791d6e848f0cd3370529b4fb6f7"
+        "pin": "227671a2086a1419915d7a4f81e099fd8ac225fd"
       },
       {
         "name": "t3code/main/mobile-tailscale-fleet",
         "kind": "branch",
         "source": "fork:t3code/main/mobile-tailscale-fleet",
         "pin": "1ffd1e1d81cf8666fd5e2287c479a36c96e8b5b5",
-        "fixup": "c7c805a3d5064deff16f89ea929739dfa7720d9a"
+        "fixup": "fb3a94a182ea5ef2e223e1859d03f9cc057a86ab"
       },
       {
         "name": "t3code/main/composer-control-shortcuts",
@@ -273,13 +273,13 @@
         "name": "t3code/main/usage-breakdowns",
         "kind": "branch",
         "source": "fork:t3code/main/usage-breakdowns",
-        "pin": "6a59f73a3f82617d4d762d72c748a95286e8e227"
+        "pin": "11d44977ba4d3ebf1e7b4c7e2ed22555dd8d3d1f"
       },
       {
         "name": "t3code/main/usage-summary-cache",
         "kind": "branch",
         "source": "fork:t3code/main/usage-summary-cache",
-        "pin": "693cdede65d012f19215802ed1fdad263a6b4175",
+        "pin": "3a83df7cb9ffc5c83352d2c6c1992e04dbf2b90d",
         "fixup": "7d3b383c05dc0bf0d7a3a72b2e5a8d49e0e8a3f9"
       },
       {
@@ -298,13 +298,13 @@
         "name": "t3code/main/agent-profiles",
         "kind": "branch",
         "source": "fork:t3code/main/agent-profiles",
-        "pin": "e11ed751d9ed746dc14a1b821dd81e5b097170ab"
+        "pin": "44cfaf7c7145556d539eba7e31a06bcfef6196cb"
       },
       {
         "name": "t3code/main/usage-host-accounts",
         "kind": "branch",
         "source": "fork:t3code/main/usage-host-accounts",
-        "pin": "0cbe895dd6ff759211defff76205ef5180ddff48"
+        "pin": "46a3d3a080cc068f8282c4229dc9089810726219"
       },
       {
         "name": "t3code/main/favicon-refresh-on-click",
@@ -365,7 +365,7 @@
         "kind": "branch",
         "source": "fork:t3code/main/assembly-update-notice",
         "pin": "9e6ecbc8accc914ace6a96e0058d6a6b9fea6b4c",
-        "fixup": "cb90017370954a72fef2c8283e4f927c446fbb2e"
+        "fixup": "8d336b3343d030f9c200540c17b9b075c3ca816c"
       },
       {
         "name": "t3code/main/split-run-context-controls",
@@ -377,19 +377,19 @@
         "name": "t3code/main/usage-chart-provider-toggle",
         "kind": "branch",
         "source": "fork:t3code/main/usage-chart-provider-toggle",
-        "pin": "631b49dc56adfcb54596f736fb636b732a44af91"
+        "pin": "16ce8028e78e2cae1ab5761a6f58bdc73423ac5b"
       },
       {
         "name": "t3code/main/mobile-usage-breakdowns",
         "kind": "branch",
         "source": "fork:t3code/main/mobile-usage-breakdowns",
-        "pin": "f79538d58889bedf35c16187b36f0774c8e3ff0a"
+        "pin": "35a722c7572793e02c412fc586c4e6cda8781aaa"
       },
       {
         "name": "t3code/main/mobile-usage-summary-cache",
         "kind": "branch",
         "source": "fork:t3code/main/mobile-usage-summary-cache",
-        "pin": "105d56c540e3b83fd9dab47ea3f416071a2bfb0a"
+        "pin": "1b36c2961a3162159e42b10579dc4cba041b6977"
       },
       {
         "name": "t3code/main/sidebar-sort-criteria",
@@ -401,7 +401,7 @@
         "name": "t3code/main/about-assembly-build",
         "kind": "branch",
         "source": "fork:t3code/main/about-assembly-build",
-        "pin": "94c6010c2b7c462d24e603b8bf5adf0786d10f30",
+        "pin": "2d1fcca05af2cd196e3271a67297f892f7d72c3c",
         "fixup": "a8ad1379b0df9d5f4c0187f723379aa12bfb9bf9"
       },
       {
@@ -421,13 +421,13 @@
         "name": "t3code/main/desktop-wake-reconnect",
         "kind": "branch",
         "source": "fork:t3code/main/desktop-wake-reconnect",
-        "pin": "d5220cf052a3ff2427984a542b77b822863a1a1c"
+        "pin": "a085dd999347f8061dd60947a7143caf869df569"
       },
       {
         "name": "t3code/main/thread-pop-out",
         "kind": "branch",
         "source": "fork:t3code/main/thread-pop-out",
-        "pin": "90aabb98fa3f1f688d9cf9b1da619693ec3c970c"
+        "pin": "59125f37608823881101e557822d7024985ec2a3"
       },
       {
         "name": "show-connected-server-versions",
@@ -448,10 +448,10 @@
         "pin": "506dacb25a761e898b63ca4bcd6ea0306fb150b9"
       },
       {
-        "name": "readable-usage-refresh",
-        "kind": "patch",
-        "source": "patches/readable-usage-refresh.patch",
-        "pin": "5d82ce0a603a9ccef1c5780f7c20decd4988bc75"
+        "name": "t3code/main/usage-refresh-contrast",
+        "kind": "branch",
+        "source": "fork:t3code/main/usage-refresh-contrast",
+        "pin": "e0d99dbdd2b8457edf04e62a4089f70187964ef4"
       }
     ],
     "results": [
@@ -471,7 +471,7 @@
       },
       {
         "name": "t3code/main/pr-4394",
-        "oid": "df04daaad0b409f5f6d2ab700f79ecece3cecc63",
+        "oid": "2115f03df79693eecc279de0be3a859697c6e7e0",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -506,7 +506,7 @@
       },
       {
         "name": "t3code/main/pr-4439",
-        "oid": "2b6fdc955fd8c6d0d866bded75d5e688e202573c",
+        "oid": "94c2fdd8b4753c98b8061322bbbfe22014a57d24",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -527,7 +527,7 @@
       },
       {
         "name": "t3code/main/server-location-overrides",
-        "oid": "321bc0ea27f5c3dce0337fd02434beadeb1d7dad",
+        "oid": "50660c4388b73f3fac972f34cff5b39176c6de12",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -538,7 +538,7 @@
       },
       {
         "name": "t3code/main/server-config-file",
-        "oid": "e31dec63b8cb339fd9e1fae57fc91490b7e996d3",
+        "oid": "17f041df3925c0b65d8f206f3cd4e823aec9e421",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -560,13 +560,13 @@
       },
       {
         "name": "t3code/main/pr-4437",
-        "oid": "0ad7868482728ce61d25936ea84dcd489db20076",
+        "oid": "62b3bf435d3030ed36e8c089c234749033e95db7",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
           "0555ea05338b27a97cc2c9dc58e1abfb4c26bf21",
           "1497246c5db5d4000d43055caf027e85a3d1c52c",
-          "6b0f7a54c3c0183bf922655022fb0646f705d565",
+          "6ec28cf7a0d863ea385a9d287fa614aa6af83eb4",
           "73c7a69de95e99c13b3ee12ff2723adc435e5df2",
           "8ba6e98bf49d2a71af6f187bcf129489e58c0197",
           "db84368ac2a158f1046fb2ea99649333b880e6b9"
@@ -669,7 +669,7 @@
       },
       {
         "name": "t3code/main/usage-host-resilience",
-        "oid": "d43e9d28b3b445dbde06949ae625db5db6d77c43",
+        "oid": "6eaf6aea4fb4dfa635fa0f6d67fd420856aa92e9",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -683,7 +683,7 @@
       },
       {
         "name": "t3code/main/client-storage-separation",
-        "oid": "b0d83998996e082796dc4521d172a6d6afc205c7",
+        "oid": "fc2b18525b21f733e8bd7779e011b3f97083eb44",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -693,16 +693,21 @@
       },
       {
         "name": "t3code/main/declarative-settings",
-        "oid": "7fe8404529eac791d6e848f0cd3370529b4fb6f7",
+        "oid": "227671a2086a1419915d7a4f81e099fd8ac225fd",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
           "0f8074a806da5f2cae2b8bf9b6222ddb98764924",
+          "0f88e75491f1749b39eae6e6f343c910adc4c396",
+          "1f4e0ac29250325f6a09ee5019c5cf9ee8e32809",
+          "4cdce8665fa98e4c0a86e4e74740290067298898",
+          "507e0f275ed4a69873a4d29f6881b0c8b17ea8ee",
           "508ca13a2e2781f3a6942aec3b446cfb13aa09b1",
+          "5522c6b98ccf57b2e81d5d00100b2b29a10fc0d5",
+          "67460335153ba4772d1485ad801ed7a18b9c454f",
           "712ef77d4b281514aa7e6168a801add3d2730221",
-          "853f1b41e48faa7b6f346164628ab926e363fa18",
-          "b9f79fb22889a2212c91a06cda2a1895d142e16f",
-          "c061edc63a8a5029786fa61bf3a2bcfc51f4bfb8"
+          "8485c62cf7dca68c926ad007a21a935408917c3d",
+          "853f1b41e48faa7b6f346164628ab926e363fa18"
         ]
       },
       {
@@ -714,7 +719,7 @@
           "617663dc1bf664bee2a922ff86f169c5915f7f3b",
           "ba282f61eb6ca137076ff4b6a580e98e7cf918e8"
         ],
-        "fixup": "c7c805a3d5064deff16f89ea929739dfa7720d9a"
+        "fixup": "fb3a94a182ea5ef2e223e1859d03f9cc057a86ab"
       },
       {
         "name": "t3code/main/composer-control-shortcuts",
@@ -727,14 +732,14 @@
       },
       {
         "name": "t3code/main/usage-breakdowns",
-        "oid": "6a59f73a3f82617d4d762d72c748a95286e8e227",
+        "oid": "11d44977ba4d3ebf1e7b4c7e2ed22555dd8d3d1f",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
       },
       {
         "name": "t3code/main/usage-summary-cache",
-        "oid": "693cdede65d012f19215802ed1fdad263a6b4175",
+        "oid": "3a83df7cb9ffc5c83352d2c6c1992e04dbf2b90d",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -760,7 +765,7 @@
       },
       {
         "name": "t3code/main/agent-profiles",
-        "oid": "e11ed751d9ed746dc14a1b821dd81e5b097170ab",
+        "oid": "44cfaf7c7145556d539eba7e31a06bcfef6196cb",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -769,7 +774,7 @@
       },
       {
         "name": "t3code/main/usage-host-accounts",
-        "oid": "0cbe895dd6ff759211defff76205ef5180ddff48",
+        "oid": "46a3d3a080cc068f8282c4229dc9089810726219",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -848,7 +853,7 @@
         "status": "merged",
         "conflicted": false,
         "resolutions": [],
-        "fixup": "cb90017370954a72fef2c8283e4f927c446fbb2e"
+        "fixup": "8d336b3343d030f9c200540c17b9b075c3ca816c"
       },
       {
         "name": "t3code/main/split-run-context-controls",
@@ -859,7 +864,7 @@
       },
       {
         "name": "t3code/main/usage-chart-provider-toggle",
-        "oid": "631b49dc56adfcb54596f736fb636b732a44af91",
+        "oid": "16ce8028e78e2cae1ab5761a6f58bdc73423ac5b",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -868,7 +873,7 @@
       },
       {
         "name": "t3code/main/mobile-usage-breakdowns",
-        "oid": "f79538d58889bedf35c16187b36f0774c8e3ff0a",
+        "oid": "35a722c7572793e02c412fc586c4e6cda8781aaa",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -877,7 +882,7 @@
       },
       {
         "name": "t3code/main/mobile-usage-summary-cache",
-        "oid": "105d56c540e3b83fd9dab47ea3f416071a2bfb0a",
+        "oid": "1b36c2961a3162159e42b10579dc4cba041b6977",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -894,7 +899,7 @@
       },
       {
         "name": "t3code/main/about-assembly-build",
-        "oid": "94c6010c2b7c462d24e603b8bf5adf0786d10f30",
+        "oid": "2d1fcca05af2cd196e3271a67297f892f7d72c3c",
         "status": "merged",
         "conflicted": false,
         "resolutions": [],
@@ -919,14 +924,14 @@
       },
       {
         "name": "t3code/main/desktop-wake-reconnect",
-        "oid": "d5220cf052a3ff2427984a542b77b822863a1a1c",
+        "oid": "a085dd999347f8061dd60947a7143caf869df569",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
       },
       {
         "name": "t3code/main/thread-pop-out",
-        "oid": "90aabb98fa3f1f688d9cf9b1da619693ec3c970c",
+        "oid": "59125f37608823881101e557822d7024985ec2a3",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -955,11 +960,13 @@
         "resolutions": []
       },
       {
-        "name": "readable-usage-refresh",
-        "oid": "5d82ce0a603a9ccef1c5780f7c20decd4988bc75",
-        "status": "applied",
-        "conflicted": false,
-        "resolutions": []
+        "name": "t3code/main/usage-refresh-contrast",
+        "oid": "e0d99dbdd2b8457edf04e62a4089f70187964ef4",
+        "status": "merged",
+        "conflicted": true,
+        "resolutions": [
+          "9cbe676d17ebed356693283b50c26185d35d3e1c"
+        ]
       }
     ]
   }

@@ -437,7 +437,8 @@ branch = "fork:t3code/main/snooze-day-offsets"
 summary = "Snooze options for N days from today at a set time"
 
 [[entry]]
-patch = "patches/readable-usage-refresh.patch"
+branch = "fork:t3code/main/usage-refresh-contrast"
+summary = "Keep reported Usage readable while other environments scan"
 
 [[exclude]]
 pr = 32608
