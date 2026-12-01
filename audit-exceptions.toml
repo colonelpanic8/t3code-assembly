@@ -76,15 +76,15 @@ reason = "usage-summary-cache's coherence fixup narrows the disconnected error t
 
 [[exception]]
 entry = "t3code/main/usage-breakdowns"
-missing_count = 8
-missing_sha256 = "d4a922ad47d3bedc256b68afc200236013c0b510ffcf3a5452b775c9a12a1546"
-reason = "usage-host-accounts extends USAGE_DIMENSIONS and RowFields with host/account, expands merged entries to retain source attribution, and extends duplicate series-name disambiguation from models to accounts. The saved-view test now round-trips host/account alongside existing dimensions. These replace six original lines while retaining the original dimensions, contribution buckets, label behavior, and preference persistence. usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default."
+missing_count = 47
+missing_sha256 = "c3ae3edb71715f38963ab6a71559194b5b7ec1025e364cf0e6cb1edc9ea99430"
+reason = "usage-host-accounts extends USAGE_DIMENSIONS and RowFields with host/account, expands merged entries to retain source attribution, and extends duplicate series-name disambiguation from models to accounts. The saved-view test now round-trips host/account alongside existing dimensions. These replace six original lines while retaining the original dimensions, contribution buckets, label behavior, and preference persistence. usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The readable-usage-refresh patch replaces opacity changes in the web chart, tooltip, totals, and breakdown table with a visible refresh status. It preserves the chart and table values, chart placeholders, and provider toggles."
 
 [[exception]]
 entry = "t3code/main/usage-chart-provider-toggle"
-missing_count = 7
-missing_sha256 = "d06687063be1aa3ca4307a82d9d7dfbbfaf9ff6d740d08d337b6b6f117aa7d12"
-reason = "Inherited from usage-breakdowns through this stacked branch: the six lines usage-host-accounts replaces when it adds host/account to USAGE_DIMENSIONS and RowFields, source attribution to merged entries, account series-name disambiguation, and host/account to the saved-view test. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default."
+missing_count = 46
+missing_sha256 = "23e3925b4e53759288d23e68b0439a57d5c7ac1118bbc407be956f640182a50e"
+reason = "Inherited from usage-breakdowns through this stacked branch: the six lines usage-host-accounts replaces when it adds host/account to USAGE_DIMENSIONS and RowFields, source attribution to merged entries, account series-name disambiguation, and host/account to the saved-view test. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The readable-usage-refresh patch replaces opacity changes in the web chart, tooltip, totals, and breakdown table with a visible refresh status. It preserves the chart and table values, chart placeholders, and provider toggles."
 
 [[exception]]
 entry = "t3code/main/mobile-settings-feed"
@@ -94,18 +94,30 @@ reason = "Inherited unchanged from mobile-tailscale-fleet, which this branch is 
 
 [[exception]]
 entry = "t3code/main/usage-host-accounts"
-missing_count = 2
-missing_sha256 = "9567bd29519533f9c398ab32d589b19e20f066b2269e6b55faefcfa9bab1ee99"
-reason = "Inherited from usage-breakdowns through this stacked branch: usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default."
+missing_count = 41
+missing_sha256 = "13fc348f8e90c419892d5651e6cdc54224ac5e5e0fe14b0ae7c127dd242d89be"
+reason = "Inherited from usage-breakdowns through this stacked branch: usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The readable-usage-refresh patch replaces opacity changes in the web chart, tooltip, totals, and breakdown table with a visible refresh status. It preserves the chart and table values, chart placeholders, and provider toggles."
 
 [[exception]]
 entry = "t3code/main/mobile-usage-breakdowns"
-missing_count = 1
-missing_sha256 = "ab7d5b30316403699e94353f4d99aa59af38b8b407b79c5972c6ee23e8b6dde1"
-reason = "Inherited from usage-breakdowns through usage-host-accounts, which this branch is stacked on: usage-chart-provider-toggle passes the web chart `plottedSeries` in place of `series={chartSeries}`."
+missing_count = 40
+missing_sha256 = "e99365267019e1685935e1f2dad75e6fb36ec815074040f8c44975455234ccc7"
+reason = "Inherited from usage-breakdowns through usage-host-accounts, which this branch is stacked on: usage-chart-provider-toggle passes the web chart `plottedSeries` in place of `series={chartSeries}`. The readable-usage-refresh patch replaces opacity changes in the web chart, tooltip, totals, and breakdown table with a visible refresh status. It preserves the chart and table values, chart placeholders, and provider toggles."
 
 [[exception]]
 entry = "t3code/main/managed-peer-links"
 missing_count = 5
 missing_sha256 = "77a060fa1cb1f975e0533fd226257bfb474c7ad38f90de202298a21ddca218bd"
 reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
+
+[[exception]]
+entry = "t3code/main/usage-summary-cache"
+missing_count = 1
+missing_sha256 = "7fd22b1380369c387a3f18e0e6bd4fe94d99171dfcb62a27d0c20eae5297865c"
+reason = "The readable-usage-refresh patch makes the browser test fixture configurable for a slow host, retaining the existing midnight rollover test and its window assertions."
+
+[[exception]]
+entry = "t3code/main/mobile-usage-summary-cache"
+missing_count = 1
+missing_sha256 = "7fd22b1380369c387a3f18e0e6bd4fe94d99171dfcb62a27d0c20eae5297865c"
+reason = "The readable-usage-refresh patch makes the browser test fixture configurable for a slow host, retaining the existing midnight rollover test and its window assertions."

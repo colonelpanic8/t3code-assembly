@@ -3,6 +3,7 @@
   "pins": {
     "base": "bede1303c571f486c3bb3e095d9631ca7053c574",
     "entries": {
+      "readable-usage-refresh": "5d82ce0a603a9ccef1c5780f7c20decd4988bc75",
       "show-connected-server-versions": "5474580ac8da7bad5dd86c1793217ac24ba6d104",
       "t3code/main/about-assembly-build": "94c6010c2b7c462d24e603b8bf5adf0786d10f30",
       "t3code/main/agent-profiles": "e11ed751d9ed746dc14a1b821dd81e5b097170ab",
@@ -67,15 +68,15 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-11-30T07:52:36.019459260+00:00",
+    "generated": "2026-12-01T01:38:00.257053984+00:00",
     "base": "bede1303c571f486c3bb3e095d9631ca7053c574",
-    "commit": "d678e6e597842e9fd6e106cb5f6a3d0bbe9e3ede",
-    "pre_provenance_commit": "f25ea5d7b43e23cee083fc86116b7cf0d8cd8740",
-    "tree": "de945771fb204600b9a9395b1ad11fbccc71484b",
-    "built_tree": "2bc71daa2be817be1dca1897d5cfcf2dc203fd96",
-    "previous_tree": "a0223d4edf0605cd4f61e459270351caffc97fa0",
+    "commit": "1d713dc2fff40983da53c11432cb6c4b57391eb3",
+    "pre_provenance_commit": "f733a4bb3304176bccb62eabba3891f7f29870e5",
+    "tree": "e002d3c3e58dfa8d81e930c1d931682272ee022d",
+    "built_tree": "55b3a4eca3da5f74d069036e6d2fc8d01c5b5818",
+    "previous_tree": "de945771fb204600b9a9395b1ad11fbccc71484b",
     "tree_changed": true,
-    "conflicts": 20,
+    "conflicts": 0,
     "manifest_entries": [
       {
         "name": "t3code/main/pr-4257",
@@ -445,6 +446,12 @@
         "kind": "branch",
         "source": "fork:t3code/main/snooze-day-offsets",
         "pin": "506dacb25a761e898b63ca4bcd6ea0306fb150b9"
+      },
+      {
+        "name": "readable-usage-refresh",
+        "kind": "patch",
+        "source": "patches/readable-usage-refresh.patch",
+        "pin": "5d82ce0a603a9ccef1c5780f7c20decd4988bc75"
       }
     ],
     "results": [
@@ -944,6 +951,13 @@
         "name": "t3code/main/snooze-day-offsets",
         "oid": "506dacb25a761e898b63ca4bcd6ea0306fb150b9",
         "status": "merged",
+        "conflicted": false,
+        "resolutions": []
+      },
+      {
+        "name": "readable-usage-refresh",
+        "oid": "5d82ce0a603a9ccef1c5780f7c20decd4988bc75",
+        "status": "applied",
         "conflicted": false,
         "resolutions": []
       }

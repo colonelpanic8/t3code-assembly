@@ -436,6 +436,9 @@ branch = "fork:t3code/main/sidebar-one-time-schedules"
 branch = "fork:t3code/main/snooze-day-offsets"
 summary = "Snooze options for N days from today at a set time"
 
+[[entry]]
+patch = "patches/readable-usage-refresh.patch"
+
 [[exclude]]
 pr = 32608
 reason = "Closed upstream in favor of #29116, which is carried instead (same desktop wake delivery plus unlock and a post-wake retry)."

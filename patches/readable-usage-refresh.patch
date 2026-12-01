@@ -1,0 +1,670 @@
+diff --git a/apps/web/src/components/usage/UsageBreakdownTable.browser.test.tsx b/apps/web/src/components/usage/UsageBreakdownTable.browser.test.tsx
+index 63e59a3..bab3c29 100644
+--- a/apps/web/src/components/usage/UsageBreakdownTable.browser.test.tsx
++++ b/apps/web/src/components/usage/UsageBreakdownTable.browser.test.tsx
+@@ -47,7 +47,6 @@ describe("UsageBreakdownTable", () => {
+       environmentLabels={new Map()}
+       timeZone="UTC"
+       hour12={true}
+-      loadingProviders={new Set()}
+       onOpenModel={() => {}}
+     />
+   );
+diff --git a/apps/web/src/components/usage/UsageBreakdownTable.tsx b/apps/web/src/components/usage/UsageBreakdownTable.tsx
+index ff44ea0..ed87aeb 100644
+--- a/apps/web/src/components/usage/UsageBreakdownTable.tsx
++++ b/apps/web/src/components/usage/UsageBreakdownTable.tsx
+@@ -177,8 +177,6 @@ interface UsageBreakdownTableProps {
+   readonly environmentLabels: ReadonlyMap<EnvironmentId, string>;
+   readonly timeZone: string;
+   readonly hour12: boolean;
+-  /** Providers whose figures are still coming in. */
+-  readonly loadingProviders: ReadonlySet<UsageProviderKind>;
+   readonly onOpenModel: (row: UsagePivotRow & { readonly model: string }) => void;
+ }
+ 
+@@ -209,7 +207,6 @@ export const UsageBreakdownTable = memo(function UsageBreakdownTable({
+   environmentLabels,
+   timeZone,
+   hour12,
+-  loadingProviders,
+   onOpenModel,
+ }: UsageBreakdownTableProps) {
+   const [showAllRows, setShowAllRows] = useState(false);
+@@ -222,9 +219,6 @@ export const UsageBreakdownTable = memo(function UsageBreakdownTable({
+   );
+   const truncated = !showAllRows && table.rowCount > MAX_VISIBLE_ROWS;
+   const groups = truncated ? firstRows(table.groups, MAX_VISIBLE_ROWS) : table.groups;
+-  const isRowLoading = (row: UsagePivotRow) =>
+-    row.provider === undefined ? loadingProviders.size > 0 : loadingProviders.has(row.provider);
+-
+   const shareMetric = usageShareMetric(sort, metric);
+   const shareOf = (totals: UsageTotals) => modelShare(totals, shareMetric);
+ 
+@@ -307,7 +301,6 @@ export const UsageBreakdownTable = memo(function UsageBreakdownTable({
+                     <UsageFigureCells
+                       totals={group}
+                       share={shareOf(group)}
+-                      loading={group.rows.some(({ row }) => isRowLoading(row))}
+                       className="pt-4 pb-2 font-medium"
+                     />
+                   </tr>
+@@ -342,12 +335,7 @@ export const UsageBreakdownTable = memo(function UsageBreakdownTable({
+                           </button>
+                         )}
+                       </td>
+-                      <UsageFigureCells
+-                        totals={row}
+-                        share={shareOf(row)}
+-                        loading={isRowLoading(row)}
+-                        className="py-2.5"
+-                      />
++                      <UsageFigureCells totals={row} share={shareOf(row)} className="py-2.5" />
+                     </tr>
+                   );
+                 })}
+@@ -389,15 +377,13 @@ function BreakdownNameView({ name }: { readonly name: BreakdownName }) {
+ function UsageFigureCells({
+   totals,
+   share,
+-  loading,
+   className,
+ }: {
+   readonly totals: UsageTotals;
+   readonly share: number | null;
+-  readonly loading: boolean;
+   readonly className: string;
+ }) {
+-  const figures = cn(className, "pl-6 transition-opacity", loading && "opacity-40 delay-150");
++  const figures = cn(className, "pl-6");
+   return (
+     <>
+       <td className={cn(figures, "text-foreground")}>
+diff --git a/apps/web/src/components/usage/UsageChart.tsx b/apps/web/src/components/usage/UsageChart.tsx
+index bb5151d..1d918fa 100644
+--- a/apps/web/src/components/usage/UsageChart.tsx
++++ b/apps/web/src/components/usage/UsageChart.tsx
+@@ -1,9 +1,8 @@
+-import type { EnvironmentId, UsageProviderKind } from "@t3tools/contracts";
++import type { EnvironmentId } from "@t3tools/contracts";
+ import { useLayoutEffect, useRef, useState } from "react";
+ 
+ import { formatTokens, formatUsd } from "@t3tools/shared/usageFormat";
+ import type { UsageStackedColumn, UsageTimeGrouping } from "@t3tools/shared/usagePivot";
+-import { cn } from "~/lib/utils";
+ import { observeResize } from "~/lib/observeResize";
+ import {
+   DIMENSION_NAMES,
+@@ -19,7 +18,6 @@ const VIEW_WIDTH = 960;
+ const VIEW_HEIGHT = 260;
+ const TICK_COUNT = 4;
+ const PLOT_TOP = 8;
+-const NONE_LOADING: ReadonlySet<UsageProviderKind> = new Set();
+ const NO_ENVIRONMENT_LABELS: ReadonlyMap<EnvironmentId, string> = new Map();
+ 
+ export type UsageChartMetric = "tokens" | "cost";
+@@ -29,8 +27,7 @@ interface UsageChartProps {
+   readonly grouping: UsageTimeGrouping;
+   readonly metric: UsageChartMetric;
+   readonly environmentLabels?: ReadonlyMap<EnvironmentId, string>;
+-  /** Providers whose figures are still coming in: their series are muted. */
+-  readonly loadingProviders?: ReadonlySet<UsageProviderKind>;
++  readonly pending?: boolean;
+   readonly referenceTime: string | undefined;
+   readonly timeZone: string;
+   readonly hour12: boolean;
+@@ -91,7 +88,6 @@ interface ChartSeriesEntry {
+   readonly key: string;
+   readonly label: string;
+   readonly color: string;
+-  readonly loading: boolean;
+ }
+ 
+ function UsageChartTooltip({
+@@ -99,14 +95,12 @@ function UsageChartTooltip({
+   label,
+   column,
+   series,
+-  partial,
+   format,
+ }: {
+   readonly tooltipRef: React.Ref<HTMLDivElement>;
+   readonly label: string;
+   readonly column: UsageStackedColumn | undefined;
+   readonly series: readonly ChartSeriesEntry[];
+-  readonly partial: boolean;
+   readonly format: (value: number) => string;
+ }) {
+   return (
+@@ -133,22 +127,13 @@ function UsageChartTooltip({
+               />
+               <span className="truncate">{entry.label}</span>
+             </span>
+-            <span
+-              className={cn(
+-                "tabular-nums",
+-                entry.loading ? "text-muted-foreground" : "text-foreground",
+-              )}
+-            >
+-              {format(value)}
+-            </span>
++            <span className="text-foreground tabular-nums">{format(value)}</span>
+           </div>,
+         ];
+       })}
+       <div className="mt-1 flex items-center justify-between gap-3 border-t border-border pt-1">
+         <span className="text-muted-foreground">Total</span>
+-        <span className={cn("tabular-nums", partial ? "text-muted-foreground" : "text-foreground")}>
+-          {format(column?.total ?? 0)}
+-        </span>
++        <span className="text-foreground tabular-nums">{format(column?.total ?? 0)}</span>
+       </div>
+     </div>
+   );
+@@ -158,7 +143,6 @@ function UsageChartPlot({
+   periods,
+   columns,
+   series,
+-  partial,
+   format,
+   formatTooltipPeriod,
+   children,
+@@ -166,7 +150,6 @@ function UsageChartPlot({
+   readonly periods: readonly string[];
+   readonly columns: readonly UsageStackedColumn[];
+   readonly series: readonly ChartSeriesEntry[];
+-  readonly partial: boolean;
+   readonly format: (value: number) => string;
+   readonly formatTooltipPeriod: (period: string) => string;
+   readonly children: React.ReactNode;
+@@ -265,7 +248,6 @@ function UsageChartPlot({
+           label={formatTooltipPeriod(hoveredPeriod)}
+           column={columns[hoverIndex]}
+           series={series}
+-          partial={partial}
+           format={format}
+         />
+       )}
+@@ -278,13 +260,13 @@ export function UsageChart({
+   grouping,
+   metric,
+   environmentLabels = NO_ENVIRONMENT_LABELS,
+-  loadingProviders = NONE_LOADING,
++  pending = false,
+   referenceTime,
+   timeZone,
+   hour12,
+ }: UsageChartProps) {
+   const { stack, colors, dimensions } = chartSeries;
+-  const scale = chartScale(stack.peak, loadingProviders.size > 0);
++  const scale = chartScale(stack.peak, pending);
+   const labels = usageSeriesLabels(stack.series, dimensions, {
+     environmentLabels,
+     grouping,
+@@ -295,10 +277,6 @@ export function UsageChart({
+     key: entry.key,
+     label: labels[index] ?? "",
+     color: colors.get(entry.key) ?? "",
+-    loading:
+-      entry.row?.provider === undefined
+-        ? loadingProviders.size > 0
+-        : loadingProviders.has(entry.row.provider),
+   }));
+   const columns = stack.columns;
+   const boundaries = stackBoundaries(columns, series.length, scale.max);
+@@ -323,12 +301,9 @@ export function UsageChart({
+   const periods = columns.map((column) => column.period);
+ 
+   const toY = (value: number) => valueToY(value, scale.max);
+-  const seriesClassName = (loading: boolean) =>
+-    cn("transition-opacity", loading && "opacity-40 delay-150");
+   const format = metric === "tokens" ? formatTokens : formatUsd;
+   const formatTooltipPeriod = (period: string) =>
+     formatPeriod(period, grouping, timeZone, referenceTime, hour12);
+-  const partial = loadingProviders.size > 0;
+   const showLegend =
+     series.length > 1 && !(dimensions.length === 1 && dimensions[0] === "provider");
+   const chartLabel = `${GROUPING_ADJECTIVES[grouping]} ${metric === "tokens" ? "processed tokens" : "cost"}${
+@@ -363,7 +338,6 @@ export function UsageChart({
+           periods={periods}
+           columns={columns}
+           series={series}
+-          partial={partial}
+           format={format}
+           formatTooltipPeriod={formatTooltipPeriod}
+         >
+@@ -384,8 +358,8 @@ export function UsageChart({
+             );
+           })}
+ 
+-          {bars.map(({ key, loading, color, segments }) => (
+-            <g key={key} className={seriesClassName(loading)} fill={color}>
++          {bars.map(({ key, color, segments }) => (
++            <g key={key} fill={color}>
+               {segments.map((segment) => (
+                 <rect
+                   key={segment.period}
+@@ -447,7 +421,7 @@ export function UsageChart({
+             <li key={entry.key} className="flex min-w-0 max-w-full items-center gap-1.5">
+               <span
+                 aria-hidden
+-                className={cn("size-2 shrink-0 rounded-full", seriesClassName(entry.loading))}
++                className="size-2 shrink-0 rounded-full"
+                 style={{ backgroundColor: entry.color }}
+               />
+               <span className="truncate">{entry.label}</span>
+diff --git a/apps/web/src/components/usage/UsagePage.refresh.browser.test.tsx b/apps/web/src/components/usage/UsagePage.refresh.browser.test.tsx
+index ffe52fb..17f0237 100644
+--- a/apps/web/src/components/usage/UsagePage.refresh.browser.test.tsx
++++ b/apps/web/src/components/usage/UsagePage.refresh.browser.test.tsx
+@@ -1,6 +1,11 @@
+ import { act, render, fakeTimers } from "../../../test/render";
+ import { RegistryContext } from "@effect/atom-react";
+-import { EnvironmentId, ProviderInstanceId, USAGE_CONTRACT_VERSION } from "@t3tools/contracts";
++import {
++  EnvironmentId,
++  ProviderInstanceId,
++  USAGE_CONTRACT_VERSION,
++  type UsageSummary,
++} from "@t3tools/contracts";
+ import { mergeUsage } from "@t3tools/shared/usageMerge";
+ import type { Atom } from "effect/reactivity";
+ import { StrictMode } from "react";
+@@ -11,6 +16,7 @@ type Presentations = ReadonlyMap<EnvironmentId, Record<string, unknown>>;
+ const state = vi.hoisted(() => ({
+   presentations: null as unknown as Atom.Writable<Presentations>,
+   refreshProviders: vi.fn<(input: unknown) => Promise<undefined>>(),
++  useUsage: null as typeof import("../../state/usage").useUsage | null,
+   windows: [] as Array<{
+     readonly sinceDay: string;
+     readonly untilDay: string;
+@@ -61,13 +67,17 @@ vi.mock(import("../../state/usage"), async (original) => {
+     isPending: false,
+     canReadDiagnostics: true,
+     accessRequests: [],
++    isConnected: true,
++    isConnecting: false,
+     error: null,
+     summary: null,
+   };
++  const actual = await original();
+   return {
+-    ...(await original()),
+-    useUsage: ((window: { readonly sinceDay: string; readonly untilDay: string }) => {
++    ...actual,
++    useUsage: ((window) => {
+       state.windows.push(window);
++      if (state.useUsage !== null) return state.useUsage(window);
+       return {
+         merged: mergeUsage([], USAGE_CONTRACT_VERSION),
+         environments: [environment],
+@@ -77,7 +87,7 @@ vi.mock(import("../../state/usage"), async (original) => {
+         isPartial: false,
+         refresh: async () => undefined,
+       };
+-    }) as never,
++    }) satisfies typeof actual.useUsage,
+   };
+ });
+ import { appAtomRegistry } from "~/rpc/atomRegistry";
+@@ -163,6 +173,7 @@ async function setup() {
+   return {
+     [Symbol.dispose]() {
+       now.mockRestore();
++      state.useUsage = null;
+       if (previous === null) localStorage.removeItem(PREFERENCES_KEY);
+       else localStorage.setItem(PREFERENCES_KEY, previous);
+       appAtomRegistry.set(state.presentations, new Map());
+@@ -194,3 +205,96 @@ it("asks for the new day's window when a page left open overnight comes back", a
+     vi.useRealTimers();
+   }
+ });
++
++it("keeps reported usage readable while another environment is scanning", async () => {
++  using _state = await setup();
++  localStorage.setItem(PREFERENCES_KEY, JSON.stringify({ metric: "cost", windowDays: 30 }));
++  state.useUsage = (window) => {
++    const summary: UsageSummary = {
++      ...window,
++      contractVersion: USAGE_CONTRACT_VERSION,
++      readAt: "2026-09-11T12:00:00Z",
++      buckets: [
++        {
++          day: window.untilDay,
++          provider: "codex",
++          sourcePath: "/test/codex",
++          model: "gpt-5",
++          totals: {
++            uncachedInputTokens: 500,
++            cachedInputTokens: 0,
++            cacheCreationTokens: 0,
++            outputTokens: 100,
++            reasoningTokens: 0,
++          },
++          costUsd: 12.34,
++          cacheSavingsUsd: 0,
++          costSource: "modelPriced",
++          records: 1,
++          unpricedRecords: 0,
++          sessions: 1,
++        },
++      ],
++      sources: [
++        {
++          fingerprint: {
++            hostId: "local",
++            provider: "codex",
++            resolvedHomePath: "/test/codex",
++            volumeId: "test",
++          },
++          status: "ok",
++          scannedFiles: 1,
++          skippedFiles: 0,
++          malformedRecords: 0,
++          distinctSessions: 1,
++          message: null,
++        },
++      ],
++      pricing: { status: "fresh", source: "test", fetchedAt: null, knownModels: 1 },
++      scanDurationMs: 1,
++    };
++    const local = {
++      environmentId,
++      label: "Local",
++      isPending: false,
++      canReadDiagnostics: true,
++      accessRequests: [],
++      isConnected: true,
++      isConnecting: false,
++      error: null,
++      summary,
++    };
++    const slow = {
++      ...local,
++      environmentId: EnvironmentId.make("slow"),
++      label: "Slow host",
++      isPending: true,
++      summary: null,
++    };
++    const environments = [local, slow];
++    const merged = mergeUsage([local], USAGE_CONTRACT_VERSION);
++    return {
++      merged,
++      environments,
++      selectedEnvironments: environments,
++      isPending: false,
++      shown: { window, merged },
++      isPartial: true,
++      refresh: async () => undefined,
++    };
++  };
++  await using _screen = await renderPage();
++
++  const overview = page.getByRole("dialog", { name: "Usage" });
++  const total = overview.getByText("$12.34", { exact: true }).first();
++  expect(getComputedStyle(total.element()).opacity).toBe("1");
++  const breakdown = overview.getByRole("region", { name: "Usage breakdown" });
++  await expect
++    .element(breakdown.getByRole("cell", { name: "$12.34" }))
++    .toHaveStyle({ opacity: "1" });
++  const bar = overview.element().querySelector("svg g[fill]:has(> rect)");
++  expect(bar).not.toBeNull();
++  expect(getComputedStyle(bar!).opacity).toBe("1");
++  await expect.element(overview.getByRole("status")).toHaveTextContent("Updating Slow host…");
++});
+diff --git a/apps/web/src/components/usage/UsagePage.tsx b/apps/web/src/components/usage/UsagePage.tsx
+index 901a222..f4bcf87 100644
+--- a/apps/web/src/components/usage/UsagePage.tsx
++++ b/apps/web/src/components/usage/UsagePage.tsx
+@@ -21,6 +21,7 @@ import {
+   updatingProvidersLabel,
+   usageEnvironmentProgress,
+   usageLoadingState,
++  usageProgress,
+ } from "@t3tools/client-runtime/state/usage-progress";
+ 
+ import { isCompatibleUsageContractVersion, type MergedUsage } from "@t3tools/shared/usageMerge";
+@@ -124,15 +125,6 @@ const providerLabel = (provider: UsageProviderKind) => PROVIDER_PRESENTATION[pro
+ /** A timer that fires a hair before midnight re-arms itself; the slack keeps that rare. */
+ const DAY_ROLLOVER_SLACK_MS = 1000;
+ 
+-/**
+- * Takes the joined members so the compiler caches on a string and the set keeps its identity
+- * while its members stay the same.
+- */
+-function providerSet(key: string): ReadonlySet<UsageProviderKind> {
+-  const members = key.split(",");
+-  return new Set(PROVIDER_ORDER.filter((provider) => members.includes(provider)));
+-}
+-
+ function usageLoading(
+   showingKept: boolean,
+   selectedEnvironments: Parameters<typeof usageLoadingState>[0],
+@@ -140,12 +132,11 @@ function usageLoading(
+   hiddenProviders: ReadonlySet<UsageProviderKind>,
+ ) {
+   if (showingKept) {
+-    return { partial: true, everyProvider: true, providers: new Set<UsageProviderKind>() };
++    return { everyProvider: true, providers: new Set<UsageProviderKind>() };
+   }
+   const state = usageLoadingState(selectedEnvironments, refreshingUsage);
+   const providers = new Set([...state.providers].filter((p) => !hiddenProviders.has(p)));
+   return {
+-    partial: state.everyProvider || providers.size > 0,
+     everyProvider: state.everyProvider,
+     providers,
+   };
+@@ -771,13 +762,10 @@ function UsageOverview({
+     ? ["hour"]
+     : USAGE_DAY_GROUPINGS;
+   const loading = usageLoading(showingKept, selectedEnvironments, refreshingUsage, hiddenProviders);
+-  // Copy the primitive; JSX reads of loading.partial would merge all derivations into one compiler cache
+-  // scope.
+-  const loadingPartial = loading.partial === true;
+-  const loadingProviders = providerSet(
+-    PROVIDER_ORDER.filter(
+-      (provider) => loading.everyProvider || loading.providers.has(provider),
+-    ).join(","),
++  const { label: progressLabel } = usageProgress(
++    selectedEnvironments,
++    { refreshing: refreshingUsage, providerLabel },
++    m,
+   );
+   const providersWithData = new Set(providersWithUsage(merged.providers));
+   // Only loading.providers excludes hidden providers without data. Filter a fresh array so the compiler can
+@@ -785,8 +773,8 @@ function UsageOverview({
+   const activeProviders = [...PROVIDER_ORDER].filter(
+     (provider) => providersWithData.has(provider) || loading.providers.has(provider),
+   );
+-  const chartLoadingProviders = providerSet(
+-    activeProviders.filter((provider) => loadingProviders.has(provider)).join(","),
++  const chartPending = activeProviders.some(
++    (provider) => loading.everyProvider || loading.providers.has(provider),
+   );
+   const sourceMessages = usageSourceMessages(
+     selectedEnvironments.flatMap(
+@@ -800,7 +788,7 @@ function UsageOverview({
+   const rankedProviders = rankProvidersByMetric(activeProviders, merged.providers, metric);
+ 
+   return (
+-    <div aria-busy={loadingPartial} className="flex flex-col gap-6">
++    <div className="flex flex-col gap-6">
+       {sourceMessages.map((message) => (
+         <p key={message} className="mb-4 text-sm text-muted-foreground">
+           {message}
+@@ -809,24 +797,17 @@ function UsageOverview({
+       <section className="grid gap-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+         <div className="flex min-w-0 flex-col gap-5">
+           <div className="flex flex-col gap-1">
+-            <p
+-              className={cn(
+-                "text-4xl font-semibold text-foreground tabular-nums",
+-                figureClass(loadingPartial),
+-              )}
+-            >
++            <p className="text-4xl font-semibold text-foreground tabular-nums">
+               {metric === "cost"
+                 ? formatUsd(merged.costUsd, locale)
+                 : formatTokens(merged.totalTokens)}
+             </p>
+             <p className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+               <span>
+-                <span className={figureClass(loadingPartial)}>
+-                  {gt("{count, plural, one {{formatted} session} other {{formatted} sessions}}", {
+-                    count: merged.sessions,
+-                    formatted: formatCount(merged.sessions, locale),
+-                  })}
+-                </span>
++                {gt("{count, plural, one {{formatted} session} other {{formatted} sessions}}", {
++                  count: merged.sessions,
++                  formatted: formatCount(merged.sessions, locale),
++                })}
+                 {metric === "cost" && ` · ${gt("API estimate")}`}
+               </span>
+               {metric === "cost" && merged.costQuality.unpricedShare > 0 && (
+@@ -847,6 +828,9 @@ function UsageOverview({
+                 </Popover>
+               )}
+             </p>
++            <div role="status" className="text-xs text-muted-foreground">
++              {progressLabel}
++            </div>
+           </div>
+ 
+           {showChatGptSharing ? (
+@@ -866,8 +850,7 @@ function UsageOverview({
+               "{count, plural, one {{formatted} session} other {{formatted} sessions}}",
+               { count: providerSessions, formatted: formatCount(providerSessions, locale) },
+             );
+-            const providerLoading = loadingProviders.has(provider);
+-            const awaitingData = providerLoading && !providersWithData.has(provider);
++            const awaitingData = !providersWithData.has(provider);
+             const plotted = !chartHiddenProviders.has(provider);
+             return (
+               <button
+@@ -895,7 +878,6 @@ function UsageOverview({
+                       <span
+                         className={cn(
+                           "shrink-0 whitespace-nowrap text-2xs text-muted-foreground tabular-nums",
+-                          figureClass(providerLoading),
+                           awaitingData && "invisible",
+                         )}
+                       >
+@@ -903,12 +885,7 @@ function UsageOverview({
+                       </span>
+                     </span>
+                   </dt>
+-                  <dd
+-                    className={cn(
+-                      "shrink-0 text-sm font-medium text-foreground tabular-nums",
+-                      figureClass(providerLoading),
+-                    )}
+-                  >
++                  <dd className="shrink-0 text-sm font-medium text-foreground tabular-nums">
+                     {awaitingData
+                       ? "-"
+                       : metric === "cost"
+@@ -916,13 +893,7 @@ function UsageOverview({
+                         : formatTokens(totals?.totalTokens ?? 0)}
+                   </dd>
+                 </dl>
+-                <p
+-                  className={cn(
+-                    "text-xs text-muted-foreground",
+-                    figureClass(providerLoading),
+-                    awaitingData && "invisible",
+-                  )}
+-                >
++                <p className={cn("text-xs text-muted-foreground", awaitingData && "invisible")}>
+                   {metric === "cost"
+                     ? gt("{share} of cost · {tokens} tokens", {
+                         share: formatPercent(share),
+@@ -985,7 +956,7 @@ function UsageOverview({
+             grouping={grouping}
+             metric={metric}
+             environmentLabels={environmentLabels}
+-            loadingProviders={chartLoadingProviders}
++            pending={chartPending}
+             referenceTime={shownWindow.untilTime}
+             timeZone={shownWindow.timeZone}
+             hour12={hour12}
+@@ -998,28 +969,14 @@ function UsageOverview({
+           <T>Totals</T>
+         </h2>
+         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-1 md:grid-cols-5">
++          <Metric label={gt("Processed tokens")} value={formatTokens(merged.totalTokens)} />
++          <Metric label={gt("Cached input")} value={formatTokens(merged.cachedInputTokens)} />
++          <Metric label={gt("Uncached input")} value={formatTokens(merged.uncachedInputTokens)} />
+           <Metric
+-            loading={loadingPartial}
+-            label={gt("Processed tokens")}
+-            value={formatTokens(merged.totalTokens)}
+-          />
+-          <Metric
+-            loading={loadingPartial}
+-            label={gt("Cached input")}
+-            value={formatTokens(merged.cachedInputTokens)}
+-          />
+-          <Metric
+-            loading={loadingPartial}
+-            label={gt("Uncached input")}
+-            value={formatTokens(merged.uncachedInputTokens)}
+-          />
+-          <Metric
+-            loading={loadingPartial}
+             label={gt("Output", { $context: "output tokens" })}
+             value={formatTokens(merged.outputTokens)}
+           />
+           <Metric
+-            loading={loadingPartial}
+             label={gt("Cache savings")}
+             value={formatUsd(merged.costQuality.cacheSavingsUsd, locale)}
+           />
+@@ -1027,9 +984,7 @@ function UsageOverview({
+       </section>
+ 
+       {merged.totalTokens > 0 ? (
+-        <section
+-          className={cn("grid gap-x-12 gap-y-8 lg:grid-cols-2", figureClass(loadingPartial))}
+-        >
++        <section className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+           {metric === "tokens" ? (
+             <UsageShareBar
+               label={gt("Tokens by type")}
+@@ -1066,34 +1021,17 @@ function UsageOverview({
+         metric={metric}
+         environmentLabels={environmentLabels}
+         timeZone={shownWindow.timeZone}
+-        loadingProviders={loadingProviders}
+         onOpenModel={(row) => onSelectModel(`${row.provider}:${row.model}`)}
+       />
+     </div>
+   );
+ }
+ 
+-function figureClass(loading: boolean) {
+-  return cn("transition-opacity", loading && "opacity-40 delay-150");
+-}
+-
+-function Metric({
+-  label,
+-  value,
+-  loading,
+-}: {
+-  readonly label: string;
+-  readonly value: string;
+-  readonly loading: boolean;
+-}) {
++function Metric({ label, value }: { readonly label: string; readonly value: string }) {
+   return (
+     <div className="flex min-w-0 flex-col gap-0.5">
+       <dt className="text-xs text-muted-foreground">{label}</dt>
+-      <dd
+-        className={cn("text-base font-medium text-foreground tabular-nums", figureClass(loading))}
+-      >
+-        {value}
+-      </dd>
++      <dd className="text-base font-medium text-foreground tabular-nums">{value}</dd>
+     </div>
+   );
+ }
