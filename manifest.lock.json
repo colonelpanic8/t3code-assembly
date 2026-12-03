@@ -8,7 +8,7 @@
       "t3code/main/agent-profiles": "6945bdabbf718ab05590641c6b7110150e215c90",
       "t3code/main/agent-verification": "fce8e406bd6ac25a888d441a17358aef30186e2e",
       "t3code/main/android-intents": "7da85c5762d3827ef3449e80d52ff9e080945686",
-      "t3code/main/antigravity-account-email": "736cb851c745d18f29e03719d2ff7d4d9d337695",
+      "t3code/main/antigravity-account-email": "741e5d515e81b8dd5b22588c125fa70abbef9982",
       "t3code/main/assembly-update-notice": "39061a7a5f18112f57ae41dfcb1803edf3c543d9",
       "t3code/main/client-environment-suite": "ceb2892253b75a46954bf214a1978006864737f2",
       "t3code/main/client-storage-separation": "797a7148dca31be32caac1977f48182cabf58140",
@@ -69,13 +69,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-03T11:01:26.732165930+00:00",
+    "generated": "2026-12-03T11:10:00.811685044+00:00",
     "base": "4fec70c4ba9af6a764d0bad1c9029cc6c032f975",
-    "commit": "a3d92352a24b2c9669d6dd1259a0045ee8cbea8a",
-    "pre_provenance_commit": "b65399b77a079b6fc418fb4dc154e3078a45e251",
-    "tree": "4ae5d47ebbf80d0d02525a816fb31947b0f6b0e5",
-    "built_tree": "fce201dedc49e22fda807f3e1fba1b18aa5740ba",
-    "previous_tree": "e023bf9663b4a00643eeddc87e291c7eccd7a86b",
+    "commit": "a092925f4f73e75a65248c1c978df016294a341b",
+    "pre_provenance_commit": "e211f01bc757889e6ffa3ff1cc45b7f57be98e48",
+    "tree": "975466237466678a9a5ea56862b3ceb04f0dbfae",
+    "built_tree": "915ff2cbeaa2f0fbb7b30784ced7b20452292e16",
+    "previous_tree": "4ae5d47ebbf80d0d02525a816fb31947b0f6b0e5",
     "tree_changed": true,
     "conflicts": 23,
     "manifest_entries": [
@@ -459,7 +459,7 @@
         "name": "t3code/main/antigravity-account-email",
         "kind": "branch",
         "source": "fork:t3code/main/antigravity-account-email",
-        "pin": "736cb851c745d18f29e03719d2ff7d4d9d337695"
+        "pin": "741e5d515e81b8dd5b22588c125fa70abbef9982"
       }
     ],
     "results": [
@@ -1036,7 +1036,7 @@
       },
       {
         "name": "t3code/main/antigravity-account-email",
-        "oid": "736cb851c745d18f29e03719d2ff7d4d9d337695",
+        "oid": "741e5d515e81b8dd5b22588c125fa70abbef9982",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
