@@ -2,7 +2,7 @@ diff --git a/apps/web/src/components/settings/SavedEnvironmentRows.tsx b/apps/we
 --- a/apps/web/src/components/settings/SavedEnvironmentRows.tsx
 +++ b/apps/web/src/components/settings/SavedEnvironmentRows.tsx
 @@ -317,7 +317,8 @@
-       ? ({ label: gt("Restarting"), variant: "warning", detail: null } as const)
+       ? ({ label: gt`Restarting`, variant: "warning", detail: null } as const)
        : status;
    const statusDetail = enabled && statusBadge?.detail ? statusBadge.detail : null;
 -  const mismatchedServerVersion = enabled && versionMismatch ? serverVersion : null;

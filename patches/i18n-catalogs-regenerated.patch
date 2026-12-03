@@ -1,0 +1,2082 @@
+diff --git a/apps/mobile/src/i18n/translations/de.json b/apps/mobile/src/i18n/translations/de.json
+index 1aaaf1f752..670fe3660d 100644
+--- a/apps/mobile/src/i18n/translations/de.json
++++ b/apps/mobile/src/i18n/translations/de.json
+@@ -7911,6 +7911,8 @@
+   "a648ff3ea5ccb1f3": "Kopieren fehlgeschlagen",
+   "45b16a19c8aea76a": "Dieser Prompt enthielt versteckte Zeichen und ist möglicherweise bösartig. Sie wurden entfernt. Lies ihn, bevor du ihn sendest.",
+   "d177d2651b64a130": "Dieser Prompt stammt aus einem Link. Lies ihn, bevor du ihn sendest.",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "Das angeforderte Modell ist nicht verfügbar, daher wird dein Standard verwendet.",
+   "2f9a4eb9ec72f586": [
+     "Pull Request #",
+@@ -10852,8 +10854,6 @@
+     " hat kein verfügbares Modell. Installiere dort einen Anbieter oder melde dich an, um eines zu wählen."
+   ],
+   "3a3930717d8d73b4": "Dein Entwurf ist auf diesem Gerät gespeichert. Verbinde dich mit einer Umgebung, um ihr erstes Modell zu wählen.",
+-  "8110118e77641eb1": "Füge eine Umgebung hinzu, bevor du eine Aufgabe erstellst.",
+-  "bcac0eb9a240997a": "Projekte werden aus der gespeicherten Umgebung geladen.",
+   "985e9f1dac7c604e": "Projekte durchsuchen",
+   "ead55509946ea5e7": "Wähle ein Projekt für das, was du geteilt hast",
+   "993aae06fd910ae5": "Wähle ein Projekt für das geteilte Bild",
+@@ -12097,8 +12097,9 @@
+   "1517292c613e1db1": "Letzte 90 Tage",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " Gespeicherte Summen werden angezeigt."],
+-  "8307e928c5f662f2": "Getrennt · gespeicherte Nutzung wird angezeigt",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "Warte auf Verbindung…",
+   "ee01a488c3181a26": "Nutzung wird geladen…",
+   "76e9afff0ee7238b": "Nutzung wird aktualisiert…",
+diff --git a/apps/mobile/src/i18n/translations/en.json b/apps/mobile/src/i18n/translations/en.json
+index a23a0f840c..e9dbfa8426 100644
+--- a/apps/mobile/src/i18n/translations/en.json
++++ b/apps/mobile/src/i18n/translations/en.json
+@@ -7689,6 +7689,8 @@
+   "a648ff3ea5ccb1f3": "Could not copy",
+   "45b16a19c8aea76a": "This prompt had hidden characters, it may be malicious. They were removed. Read it before you send.",
+   "d177d2651b64a130": "This prompt came from a link. Read it before you send.",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "The requested model is not available, so your default is used.",
+   "2f9a4eb9ec72f586": [
+     "Pull request #",
+@@ -10644,8 +10646,6 @@
+     " has no model available. Install or sign in to a provider there to choose one."
+   ],
+   "3a3930717d8d73b4": "Your draft is saved on this device. Connect to an environment to choose its first model.",
+-  "8110118e77641eb1": "Add an environment before creating a task.",
+-  "bcac0eb9a240997a": "Loading projects from the saved environment.",
+   "985e9f1dac7c604e": "Search projects",
+   "ead55509946ea5e7": "Choose a project for what you shared",
+   "993aae06fd910ae5": "Choose a project for the image you shared",
+@@ -11859,8 +11859,9 @@
+   "1517292c613e1db1": "Past 90 days",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " Showing saved totals."],
+-  "8307e928c5f662f2": "Disconnected · showing saved usage",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "Waiting for connection…",
+   "ee01a488c3181a26": "Loading usage…",
+   "76e9afff0ee7238b": "Updating usage…",
+diff --git a/apps/mobile/src/i18n/translations/es.json b/apps/mobile/src/i18n/translations/es.json
+index d53a5194d7..51c64dd5ff 100644
+--- a/apps/mobile/src/i18n/translations/es.json
++++ b/apps/mobile/src/i18n/translations/es.json
+@@ -7843,6 +7843,8 @@
+   "a648ff3ea5ccb1f3": "No se pudo copiar",
+   "45b16a19c8aea76a": "Este prompt tenía caracteres ocultos y podría ser malicioso. Se quitaron. Léelo antes de enviarlo.",
+   "d177d2651b64a130": "Este prompt viene de un enlace. Léelo antes de enviarlo.",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "El modelo solicitado no está disponible, así que se usa tu modelo predeterminado.",
+   "2f9a4eb9ec72f586": [
+     "No se pudo cargar la pull request #",
+@@ -10831,8 +10833,6 @@
+     " no tiene ningún modelo disponible. Instala un proveedor o inicia sesión en uno allí para elegir uno."
+   ],
+   "3a3930717d8d73b4": "Tu borrador está guardado en este dispositivo. Conéctate a un entorno para elegir su primer modelo.",
+-  "8110118e77641eb1": "Añade un entorno antes de crear una tarea.",
+-  "bcac0eb9a240997a": "Cargando proyectos del entorno guardado.",
+   "985e9f1dac7c604e": "Buscar proyectos",
+   "ead55509946ea5e7": "Elige un proyecto para lo que compartiste",
+   "993aae06fd910ae5": "Elige un proyecto para la imagen que compartiste",
+@@ -12063,8 +12063,9 @@
+   "1517292c613e1db1": "Últimos 90 días",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " Se muestran los totales guardados."],
+-  "8307e928c5f662f2": "Desconectado · se muestra el uso guardado",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "Esperando la conexión…",
+   "ee01a488c3181a26": "Cargando el uso…",
+   "76e9afff0ee7238b": "Actualizando el uso…",
+diff --git a/apps/mobile/src/i18n/translations/fr.json b/apps/mobile/src/i18n/translations/fr.json
+index a77c69b1d4..02cfe27e50 100644
+--- a/apps/mobile/src/i18n/translations/fr.json
++++ b/apps/mobile/src/i18n/translations/fr.json
+@@ -7884,6 +7884,8 @@
+   "a648ff3ea5ccb1f3": "Copie impossible",
+   "45b16a19c8aea76a": "Ce prompt contenait des caractères masqués, il est peut-être malveillant. Ils ont été retirés. Lisez-le avant de l’envoyer.",
+   "d177d2651b64a130": "Ce prompt provient d’un lien. Lisez-le avant de l’envoyer.",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "Le modèle demandé n’est pas disponible, votre modèle par défaut est donc utilisé.",
+   "2f9a4eb9ec72f586": [
+     "La pull request #",
+@@ -10877,8 +10879,6 @@
+     " n’a aucun modèle disponible. Installez un fournisseur ou connectez-vous à l’un d’eux sur cet environnement pour en choisir un."
+   ],
+   "3a3930717d8d73b4": "Votre brouillon est enregistré sur cet appareil. Connectez-vous à un environnement pour choisir son premier modèle.",
+-  "8110118e77641eb1": "Ajoutez un environnement avant de créer une tâche.",
+-  "bcac0eb9a240997a": "Chargement des projets depuis l’environnement enregistré.",
+   "985e9f1dac7c604e": "Rechercher des projets",
+   "ead55509946ea5e7": "Choisissez un projet pour ce que vous avez partagé",
+   "993aae06fd910ae5": "Choisissez un projet pour l’image que vous avez partagée",
+@@ -12104,8 +12104,9 @@
+   "1517292c613e1db1": "90 derniers jours",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " Affichage des totaux enregistrés."],
+-  "8307e928c5f662f2": "Déconnecté · utilisation enregistrée affichée",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "En attente de connexion…",
+   "ee01a488c3181a26": "Chargement de l’utilisation…",
+   "76e9afff0ee7238b": "Mise à jour de l’utilisation…",
+diff --git a/apps/mobile/src/i18n/translations/ja.json b/apps/mobile/src/i18n/translations/ja.json
+index b9bce2f5b1..00b7915fc0 100644
+--- a/apps/mobile/src/i18n/translations/ja.json
++++ b/apps/mobile/src/i18n/translations/ja.json
+@@ -7373,6 +7373,8 @@
+   "a648ff3ea5ccb1f3": "コピーできませんでした",
+   "45b16a19c8aea76a": "このプロンプトには隠し文字が含まれており、悪意がある可能性があります。隠し文字は削除しました。送信する前に内容を確認してください。",
+   "d177d2651b64a130": "このプロンプトはリンクから取得されました。送信する前に内容を確認してください。",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "リクエストされたモデルは利用できないため、デフォルトのモデルを使用します。",
+   "2f9a4eb9ec72f586": [
+     "プルリクエスト #",
+@@ -10201,8 +10203,6 @@
+     " には利用できるモデルがありません。モデルを選ぶには、そこでプロバイダーをインストールするかサインインしてください。"
+   ],
+   "3a3930717d8d73b4": "下書きはこのデバイスに保存されています。最初のモデルを選ぶには環境に接続してください。",
+-  "8110118e77641eb1": "タスクを作成する前に環境を追加してください。",
+-  "bcac0eb9a240997a": "保存されている環境からプロジェクトを読み込んでいます。",
+   "985e9f1dac7c604e": "プロジェクトを検索",
+   "ead55509946ea5e7": "共有した内容のプロジェクトを選択",
+   "993aae06fd910ae5": "共有した画像のプロジェクトを選択",
+@@ -11393,8 +11393,9 @@
+   "1517292c613e1db1": "過去 90 日間",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " 保存済みの合計を表示しています。"],
+-  "8307e928c5f662f2": "切断中 · 保存済みの使用量を表示",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "接続を待っています…",
+   "ee01a488c3181a26": "使用量を読み込んでいます…",
+   "76e9afff0ee7238b": "使用量を更新しています…",
+diff --git a/apps/mobile/src/i18n/translations/ko.json b/apps/mobile/src/i18n/translations/ko.json
+index 4990e78194..9f8a84252a 100644
+--- a/apps/mobile/src/i18n/translations/ko.json
++++ b/apps/mobile/src/i18n/translations/ko.json
+@@ -7251,6 +7251,8 @@
+   "a648ff3ea5ccb1f3": "복사할 수 없습니다",
+   "45b16a19c8aea76a": "이 프롬프트에 숨겨진 문자가 있어 악의적일 수 있습니다. 숨겨진 문자는 제거되었습니다. 보내기 전에 읽어 보세요.",
+   "d177d2651b64a130": "이 프롬프트는 링크에서 가져왔습니다. 보내기 전에 읽어 보세요.",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "요청한 모델을 사용할 수 없어 기본 모델을 사용합니다.",
+   "2f9a4eb9ec72f586": [
+     "풀 리퀘스트 #",
+@@ -10117,8 +10119,6 @@
+     "에서 사용할 수 있는 모델이 없습니다. 모델을 선택하려면 그곳에서 제공자를 설치하거나 로그인하세요."
+   ],
+   "3a3930717d8d73b4": "초안이 이 기기에 저장되었습니다. 첫 모델을 선택하려면 환경에 연결하세요.",
+-  "8110118e77641eb1": "작업을 만들기 전에 환경을 추가하세요.",
+-  "bcac0eb9a240997a": "저장된 환경에서 프로젝트를 불러오는 중입니다.",
+   "985e9f1dac7c604e": "프로젝트 검색",
+   "ead55509946ea5e7": "공유한 항목의 프로젝트를 선택하세요",
+   "993aae06fd910ae5": "공유한 이미지의 프로젝트를 선택하세요",
+@@ -11304,8 +11304,9 @@
+   "1517292c613e1db1": "지난 90일",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " 저장된 합계를 표시합니다."],
+-  "8307e928c5f662f2": "연결 끊김 · 저장된 사용량 표시 중",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "연결 대기 중…",
+   "ee01a488c3181a26": "사용량 불러오는 중…",
+   "76e9afff0ee7238b": "사용량 업데이트 중…",
+diff --git a/apps/mobile/src/i18n/translations/pl.json b/apps/mobile/src/i18n/translations/pl.json
+index fcd020aa5d..796a520438 100644
+--- a/apps/mobile/src/i18n/translations/pl.json
++++ b/apps/mobile/src/i18n/translations/pl.json
+@@ -8752,6 +8752,8 @@
+   "a648ff3ea5ccb1f3": "Nie udało się skopiować",
+   "45b16a19c8aea76a": "Ten prompt miał ukryte znaki, może być złośliwy. Zostały usunięte. Przeczytaj go przed wysłaniem.",
+   "d177d2651b64a130": "Ten prompt pochodzi z linku. Przeczytaj go przed wysłaniem.",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "Żądany model nie jest dostępny, więc używany jest Twój domyślny.",
+   "2f9a4eb9ec72f586": [
+     "Nie udało się wczytać pull requesta #",
+@@ -11809,8 +11811,6 @@
+     " nie ma dostępnego modelu. Zainstaluj lub zaloguj się tam do dostawcy, aby wybrać model."
+   ],
+   "3a3930717d8d73b4": "Twój szkic jest zapisany na tym urządzeniu. Połącz się ze środowiskiem, aby wybrać jego pierwszy model.",
+-  "8110118e77641eb1": "Dodaj środowisko przed utworzeniem zadania.",
+-  "bcac0eb9a240997a": "Ładowanie projektów z zapisanego środowiska.",
+   "985e9f1dac7c604e": "Wyszukaj projekty",
+   "ead55509946ea5e7": "Wybierz projekt dla udostępnionej treści",
+   "993aae06fd910ae5": "Wybierz projekt dla udostępnionego obrazu",
+@@ -13092,8 +13092,9 @@
+   "1517292c613e1db1": "Ostatnie 90 dni",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " Wyświetlam zapisane sumy."],
+-  "8307e928c5f662f2": "Rozłączono · wyświetlanie zapisanego użycia",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "Oczekiwanie na połączenie…",
+   "ee01a488c3181a26": "Ładowanie użycia…",
+   "76e9afff0ee7238b": "Aktualizowanie użycia…",
+diff --git a/apps/mobile/src/i18n/translations/pt-BR.json b/apps/mobile/src/i18n/translations/pt-BR.json
+index 8e9f3bec39..21e77fe604 100644
+--- a/apps/mobile/src/i18n/translations/pt-BR.json
++++ b/apps/mobile/src/i18n/translations/pt-BR.json
+@@ -7833,6 +7833,8 @@
+   "a648ff3ea5ccb1f3": "Não foi possível copiar",
+   "45b16a19c8aea76a": "Este prompt tinha caracteres ocultos e pode ser malicioso. Eles foram removidos. Leia antes de enviar.",
+   "d177d2651b64a130": "Este prompt veio de um link. Leia antes de enviar.",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "O modelo solicitado não está disponível, então o seu padrão é usado.",
+   "2f9a4eb9ec72f586": [
+     "Não foi possível carregar o pull request #",
+@@ -10823,8 +10825,6 @@
+     " não tem nenhum modelo disponível. Instale um provedor ou entre em um lá para escolher um."
+   ],
+   "3a3930717d8d73b4": "Seu rascunho está salvo neste dispositivo. Conecte-se a um ambiente para escolher o primeiro modelo.",
+-  "8110118e77641eb1": "Adicione um ambiente antes de criar uma tarefa.",
+-  "bcac0eb9a240997a": "Carregando projetos do ambiente salvo.",
+   "985e9f1dac7c604e": "Pesquisar projetos",
+   "ead55509946ea5e7": "Escolha um projeto para o que você compartilhou",
+   "993aae06fd910ae5": "Escolha um projeto para a imagem que você compartilhou",
+@@ -12059,8 +12059,9 @@
+   "1517292c613e1db1": "Últimos 90 dias",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " Mostrando os totais salvos."],
+-  "8307e928c5f662f2": "Desconectado · mostrando o uso salvo",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "Aguardando conexão…",
+   "ee01a488c3181a26": "Carregando uso…",
+   "76e9afff0ee7238b": "Atualizando uso…",
+diff --git a/apps/mobile/src/i18n/translations/ru.json b/apps/mobile/src/i18n/translations/ru.json
+index 36662bbe67..0766aba159 100644
+--- a/apps/mobile/src/i18n/translations/ru.json
++++ b/apps/mobile/src/i18n/translations/ru.json
+@@ -8582,6 +8582,8 @@
+   "a648ff3ea5ccb1f3": "Не удалось скопировать",
+   "45b16a19c8aea76a": "В этом промпте были скрытые символы, он может быть вредоносным. Они удалены. Прочитайте его перед отправкой.",
+   "d177d2651b64a130": "Этот промпт пришёл по ссылке. Прочитайте его перед отправкой.",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "Запрошенная модель недоступна, поэтому используется модель по умолчанию.",
+   "2f9a4eb9ec72f586": [
+     "Не удалось загрузить пул-реквест #",
+@@ -11557,8 +11559,6 @@
+     ": нет доступных моделей. Установите провайдера или войдите в него там, чтобы выбрать модель."
+   ],
+   "3a3930717d8d73b4": "Черновик сохранён на этом устройстве. Подключитесь к окружению, чтобы выбрать первую модель.",
+-  "8110118e77641eb1": "Добавьте окружение перед созданием задачи.",
+-  "bcac0eb9a240997a": "Загрузка проектов из сохранённого окружения.",
+   "985e9f1dac7c604e": "Поиск проектов",
+   "ead55509946ea5e7": "Выберите проект для того, чем вы поделились",
+   "993aae06fd910ae5": "Выберите проект для изображения, которым вы поделились",
+@@ -12857,8 +12857,9 @@
+   "1517292c613e1db1": "За 90 дней",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " Показаны сохранённые итоги."],
+-  "8307e928c5f662f2": "Отключено · показано сохранённое использование",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "Ожидание подключения…",
+   "ee01a488c3181a26": "Загрузка использования…",
+   "76e9afff0ee7238b": "Обновление использования…",
+diff --git a/apps/mobile/src/i18n/translations/sv.json b/apps/mobile/src/i18n/translations/sv.json
+index 936078d7f6..0a226bcfd9 100644
+--- a/apps/mobile/src/i18n/translations/sv.json
++++ b/apps/mobile/src/i18n/translations/sv.json
+@@ -7781,6 +7781,8 @@
+   "a648ff3ea5ccb1f3": "Kunde inte kopiera",
+   "45b16a19c8aea76a": "Prompten innehöll dolda tecken och kan vara skadlig. De har tagits bort. Läs den innan du skickar.",
+   "d177d2651b64a130": "Prompten kom från en länk. Läs den innan du skickar.",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "Den begärda modellen är inte tillgänglig, så din standard används.",
+   "2f9a4eb9ec72f586": [
+     "Pull request #",
+@@ -10738,8 +10740,6 @@
+     " har ingen tillgänglig modell. Installera eller logga in hos en leverantör där för att välja en."
+   ],
+   "3a3930717d8d73b4": "Ditt utkast är sparat på den här enheten. Anslut till en miljö för att välja dess första modell.",
+-  "8110118e77641eb1": "Lägg till en miljö innan du skapar en uppgift.",
+-  "bcac0eb9a240997a": "Läser in projekt från den sparade miljön.",
+   "985e9f1dac7c604e": "Sök projekt",
+   "ead55509946ea5e7": "Välj ett projekt för det du delade",
+   "993aae06fd910ae5": "Välj ett projekt för bilden du delade",
+@@ -11957,8 +11957,9 @@
+   "1517292c613e1db1": "Senaste 90 dagarna",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " Visar sparade summor."],
+-  "8307e928c5f662f2": "Frånkopplad · visar sparad användning",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "Väntar på anslutning…",
+   "ee01a488c3181a26": "Läser in användning…",
+   "76e9afff0ee7238b": "Uppdaterar användning…",
+diff --git a/apps/mobile/src/i18n/translations/zh.json b/apps/mobile/src/i18n/translations/zh.json
+index bc437d90b4..6edaf1fd14 100644
+--- a/apps/mobile/src/i18n/translations/zh.json
++++ b/apps/mobile/src/i18n/translations/zh.json
+@@ -7049,6 +7049,8 @@
+   "a648ff3ea5ccb1f3": "无法复制",
+   "45b16a19c8aea76a": "此提示词包含隐藏字符，可能是恶意内容。这些字符已被移除。发送前请先阅读。",
+   "d177d2651b64a130": "此提示词来自链接。发送前请先阅读。",
++  "94f9973ea55f9c17": "The link asked to send it, but sending from links is off in Settings > Thread behavior.",
++  "23cd28d5b8e852cb": "The link was reopened from recent apps, so it was not sent again.",
+   "5e09174604d3bc96": "请求的模型不可用，因此使用你的默认模型。",
+   "2f9a4eb9ec72f586": ["无法加载 pull request #", ["number"], "，因此此任务从你的默认分支开始。"],
+   "fa4ade06b40257a4": "所有活动",
+@@ -9854,8 +9856,6 @@
+     " 没有可用的模型。请在那里安装或登录一个提供方以选择模型。"
+   ],
+   "3a3930717d8d73b4": "你的草稿已保存在此设备上。连接到一个环境以选择其首个模型。",
+-  "8110118e77641eb1": "创建任务前请先添加一个环境。",
+-  "bcac0eb9a240997a": "正在从已保存的环境加载项目。",
+   "985e9f1dac7c604e": "搜索项目",
+   "ead55509946ea5e7": "为你分享的内容选择项目",
+   "993aae06fd910ae5": "为你分享的图片选择项目",
+@@ -11022,8 +11022,9 @@
+   "1517292c613e1db1": "过去 90 天",
+   "59023a48d12ec0f1": "All",
+   "3ab4f889a53e08cf": "All time",
+-  "987fe73f83ddde4a": [["error"], " 正在显示已保存的总计。"],
+-  "8307e928c5f662f2": "已断开连接 · 正在显示已保存的用量",
++  "d3e7e6004d77e15d": [["error"], " Showing last reported usage."],
++  "02ed6086e8125829": "Connecting · showing last reported usage",
++  "b131a0d3596c2755": "Reconnecting · showing last reported usage",
+   "9fbfd08266c021d7": "正在等待连接…",
+   "ee01a488c3181a26": "正在加载用量…",
+   "76e9afff0ee7238b": "正在更新用量…",
+diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
+index 2abee4a410..e6d3879a4a 100644
+--- a/apps/server/src/server.ts
++++ b/apps/server/src/server.ts
+@@ -959,60 +959,62 @@ const layerMakeRoutes = Layer.mergeAll(
+   Layer.effectDiscard(
+     ManagedPeerLinks.ManagedPeerLinks.pipe(Effect.flatMap((managed) => managed.start())),
+   ),
+-).pipe(
+-  Layer.provide(
+-    PullRequestReviewGuideService.layer.pipe(Layer.provide(PullRequestReviewGuides.layer)),
+-  ),
+-  // delegate_task to a linked environment, from /mcp and the follower above.
+-  Layer.provide(RemoteDelegation.layer.pipe(Layer.provide(ProjectionStoreV2.layer))),
+-  // Links agents ask for: shown in a thread from /mcp, answered over WebSocket.
+-  Layer.provide(PeerLinkRequests.layer),
+-  // Moving a thread to a linked environment, from Settings, menus and agents,
+-  // and applying one moved here (t3_thread_import).
+-  Layer.provide(
+-    Layer.merge(
+-      ThreadHandoff.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
+-      HandoffImport.layer,
+-    ).pipe(Layer.provideMerge(HandoffGit.layer)),
+-  ),
+-  Layer.provide(ManagedPeerLinks.layer),
+-  // Layer pipes take at most 20 arguments.
+-).pipe(
+-  // Share the service so HTTP/WS clients single-flight reads and invalidate each other's cached patches.
+-  Layer.provide(layerPullRequestService),
+-  Layer.provide(layerThreadIssueService),
+-  Layer.provide(layerIssueService),
+-  // The same activity instance RunExecutionService reports to, by layer memoization.
+-  Layer.provide(
+-    ServerBrowser.layer.pipe(
+-      Layer.provide(Layer.merge(DesktopBrowserChannel.layer, PreviewAgentActivity.layer)),
++)
++  .pipe(
++    Layer.provide(
++      PullRequestReviewGuideService.layer.pipe(Layer.provide(PullRequestReviewGuides.layer)),
+     ),
+-  ),
+-  Layer.provide(PreviewBrowser.layer),
+-  // Links to other environments, shared by clients (WebSocket) and agents (/mcp).
+-  Layer.provide(
+-    Layer.mergeAll(PeerForwarding.layer, PeerThreadRelay.layer, PeerClientPairing.layer).pipe(
+-      Layer.provideMerge(PeerMcpClient.layer),
+-      Layer.provideMerge(PeerLinks.layer),
++    // delegate_task to a linked environment, from /mcp and the follower above.
++    Layer.provide(RemoteDelegation.layer.pipe(Layer.provide(ProjectionStoreV2.layer))),
++    // Links agents ask for: shown in a thread from /mcp, answered over WebSocket.
++    Layer.provide(PeerLinkRequests.layer),
++    // Moving a thread to a linked environment, from Settings, menus and agents,
++    // and applying one moved here (t3_thread_import).
++    Layer.provide(
++      Layer.merge(
++        ThreadHandoff.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
++        HandoffImport.layer,
++      ).pipe(Layer.provideMerge(HandoffGit.layer)),
+     ),
+-  ),
+-  Layer.provide(
+-    SpeechService.layer.pipe(
+-      Layer.provide(layerServerSettings),
+-      Layer.provide(SpeechModelStore.layer),
++    Layer.provide(ManagedPeerLinks.layer),
++    // Layer pipes take at most 20 arguments.
++  )
++  .pipe(
++    // Share the service so HTTP/WS clients single-flight reads and invalidate each other's cached patches.
++    Layer.provide(layerPullRequestService),
++    Layer.provide(layerThreadIssueService),
++    Layer.provide(layerIssueService),
++    // The same activity instance RunExecutionService reports to, by layer memoization.
++    Layer.provide(
++      ServerBrowser.layer.pipe(
++        Layer.provide(Layer.merge(DesktopBrowserChannel.layer, PreviewAgentActivity.layer)),
++      ),
+     ),
+-  ),
+-  Layer.provide(CloudSpeech.layer.pipe(Layer.provide(SecretResolver.layer))),
+-  Layer.provide(layerServerSettings),
+-  Layer.provide(PreviewAutomationBroker.layer),
+-  // One broker instance serves both the WebSocket voice RPCs and /mcp/voice.
+-  Layer.provide(Layer.merge(VoiceLiveService.layer, VoiceLiveToolExecutor.layer)),
+-  Layer.provide(ServerSelfUpdate.layer.pipe(Layer.provide(layerDesktopAppUpdate))),
+-  Layer.provide(ProviderMaintenanceRunner.layer),
+-  Layer.provide(layerCommandReadiness),
+-  Layer.provide(ServerHttp.layerBrowserApiCors),
+-  Layer.provide(ServerHttp.layerHttpCompression),
+-);
++    Layer.provide(PreviewBrowser.layer),
++    // Links to other environments, shared by clients (WebSocket) and agents (/mcp).
++    Layer.provide(
++      Layer.mergeAll(PeerForwarding.layer, PeerThreadRelay.layer, PeerClientPairing.layer).pipe(
++        Layer.provideMerge(PeerMcpClient.layer),
++        Layer.provideMerge(PeerLinks.layer),
++      ),
++    ),
++    Layer.provide(
++      SpeechService.layer.pipe(
++        Layer.provide(layerServerSettings),
++        Layer.provide(SpeechModelStore.layer),
++      ),
++    ),
++    Layer.provide(CloudSpeech.layer.pipe(Layer.provide(SecretResolver.layer))),
++    Layer.provide(layerServerSettings),
++    Layer.provide(PreviewAutomationBroker.layer),
++    // One broker instance serves both the WebSocket voice RPCs and /mcp/voice.
++    Layer.provide(Layer.merge(VoiceLiveService.layer, VoiceLiveToolExecutor.layer)),
++    Layer.provide(ServerSelfUpdate.layer.pipe(Layer.provide(layerDesktopAppUpdate))),
++    Layer.provide(ProviderMaintenanceRunner.layer),
++    Layer.provide(layerCommandReadiness),
++    Layer.provide(ServerHttp.layerBrowserApiCors),
++    Layer.provide(ServerHttp.layerHttpCompression),
++  );
+ 
+ const layerMakeServer = Layer.unwrap(
+   Effect.gen(function* () {
+diff --git a/apps/web/src/components/ChatView.logic.ts b/apps/web/src/components/ChatView.logic.ts
+index 19727b5494..c0d0204ed6 100644
+--- a/apps/web/src/components/ChatView.logic.ts
++++ b/apps/web/src/components/ChatView.logic.ts
+@@ -1101,9 +1101,7 @@ export async function recoverDraftThreadAfterBootstrap(
+     return true;
+   }
+ 
+-  appAtomRegistry.refresh(
+-    environmentThreadStateAtom(threadRef.environmentId, threadRef.threadId),
+-  );
++  appAtomRegistry.refresh(environmentThreadStateAtom(threadRef.environmentId, threadRef.threadId));
+   return false;
+ }
+ 
+diff --git a/apps/web/src/components/settings/SettingsPanels.tsx b/apps/web/src/components/settings/SettingsPanels.tsx
+index 26fba2bb3b..c4bbdc994e 100644
+--- a/apps/web/src/components/settings/SettingsPanels.tsx
++++ b/apps/web/src/components/settings/SettingsPanels.tsx
+@@ -1031,11 +1031,11 @@ export function GeneralSettingsPanel() {
+         />
+         <SettingsRow
+           {...setting("large-project-icons")}
+-          description={gt("Show larger project icons in sidebar thread rows.")}
++          description={gt`Show larger project icons in sidebar thread rows.`}
+           resetAction={
+             settings.sidebarV2LargeIcons ? (
+               <SettingResetButton
+-                ariaLabel={gt("Reset large project icons to default")}
++                ariaLabel={gt`Reset large project icons to default`}
+                 onClick={() => updateSettings({ sidebarV2LargeIcons: false })}
+               />
+             ) : null
+@@ -1046,7 +1046,7 @@ export function GeneralSettingsPanel() {
+               onCheckedChange={(checked) =>
+                 updateSettings({ sidebarV2LargeIcons: Boolean(checked) })
+               }
+-              aria-label={gt("Large project icons")}
++              aria-label={gt`Large project icons`}
+             />
+           }
+         />
+diff --git a/apps/web/src/components/sidebar/SidebarScheduledTasks.tsx b/apps/web/src/components/sidebar/SidebarScheduledTasks.tsx
+index 3ccc93ec19..4c38f20b66 100644
+--- a/apps/web/src/components/sidebar/SidebarScheduledTasks.tsx
++++ b/apps/web/src/components/sidebar/SidebarScheduledTasks.tsx
+@@ -34,7 +34,7 @@ export const SidebarScheduledTasks = memo(function SidebarScheduledTasks({
+   );
+   if (tasks.length === 0) return null;
+ 
+-  const label = gt("Scheduled tasks");
++  const label = gt`Scheduled tasks`;
+   return (
+     <section aria-label={label} className="mb-2">
+       <h2 className="px-2 py-1 text-xs font-medium text-sidebar-muted-foreground">{label}</h2>
+diff --git a/apps/web/src/i18n/translations/de.json b/apps/web/src/i18n/translations/de.json
+index 818a911a35..c261484741 100644
+--- a/apps/web/src/i18n/translations/de.json
++++ b/apps/web/src/i18n/translations/de.json
+@@ -8383,6 +8383,7 @@
+     " dein eigenes Login und dessen niedrigeres Rate-Limit."
+   ],
+   "00170ec99e166656": "Installieren",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "Kopieren",
+   "c5fc2d75a8e09dbd": "Pfad",
+   "e33e526a47f7ef55": "Branch",
+@@ -8399,6 +8400,7 @@
+   "3c857a9759c68dc6": "Wird neu erzeugt…",
+   "a63790d180d14271": "Titel neu erzeugen",
+   "9d28d58651b90271": "Als ungelesen markieren",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "In ein Projekt verschieben…",
+   "73b1134b02efda15": "Auf einem anderen Rechner fortsetzen…",
+   "c3f232dde5df8094": "Alle Projekte anzeigen",
+@@ -8408,6 +8410,7 @@
+   "b342eb56e62beedd": "Einstellungen folgen",
+   "8f769eaef1b7d7e8": "Nie",
+   "1f8bf7d711574275": "Thread",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "Thread-ID",
+   "875235e18aff9e7e": "Thread archivieren",
+   "22cdd22bba830acc": "Löschen",
+@@ -8698,6 +8701,7 @@
+   "540d71acaee1e158": "T3 Code konnte keinen neuen Thread öffnen.",
+   "6e01e12de3f3f856": "Dieser Rechner kann keine Threads ohne Projekt starten.",
+   "2154e532c4f5d9e7": "Einordnung wird gestartet…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "Thread-Aktionen nicht verfügbar",
+   "26510fdbb3f18bcb": "Dieser Thread wurde noch nicht geladen.",
+   "bc7f37aa902e403d": "Archivieren ist nicht möglich, während der Anbieter aktiv ist.",
+@@ -10645,6 +10649,8 @@
+   "0f8308bcf13f9677": "Kontextübergabe in diesem Chat öffnen",
+   "f1026d907399cab9": "Subagent öffnen",
+   "6742274b2a6874d7": "Übergeordneten Agenten in diesem Chat öffnen",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "Fork in diesem Chat öffnen",
+   "d953677bb0d9bf59": "Übergeordneten Thread in diesem Chat öffnen",
+   "9700c9049eca60f7": "Verwandte Threads",
+@@ -10662,12 +10668,15 @@
+   "a5e8accd9ab1ecdd": "Zurückführen fehlgeschlagen",
+   "23d9cb78e50a71b5": "Agentensitzung konnte nicht getrennt werden",
+   "4366cec76d6e7174": "Subagent konnte nicht gestoppt werden",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "Workflow konnte nicht gestoppt werden",
+   "7816664d19416de2": ["In ", ["parentTitle"], " zurückführen"],
+   "4573882893fc6858": "In die Quellunterhaltung zurückführen",
+   "7de8abc5df9004cc": "Schließe einen Lauf in diesem Fork ab, bevor du ihn zurückführst",
+   "3e43ba38dc317506": ["Diese Unterhaltung in ", ["parentTitle"], " zurückführen"],
+   "74a75caba8d196d3": "Diese Unterhaltung in ihre Quelle zurückführen",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["Subagent ", ["threadTitle"], " stoppen"],
+   "010274c4de338057": ["Abstammung · ", ["runningCount"], " laufen"],
+   "205aebd39280171b": "Abstammung",
+@@ -17137,6 +17146,7 @@
+   "186789c94ac9930b": "Nutzung: Zeitraum: 7 Tage",
+   "c84b603e23d52495": "Nutzung: Zeitraum: 30 Tage",
+   "503511783615a85c": "Nutzung: Zeitraum: 90 Tage",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "Geschlossenen Tab wieder öffnen",
+   "e18fd44f484b3828": "Vorschau: URL fokussieren",
+   "12d674360d35e41c": "Vorschau: Auf Seite suchen",
+@@ -18725,6 +18735,9 @@
+   "dc07aa37cbf0c321": "Projektgruppierung",
+   "2d56fec612cd7754": "Projektreihenfolge auf Standard zurücksetzen",
+   "a5169b903d6a9126": "Bereich „In Arbeit“ auf Standard zurücksetzen",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "Bestätigungen",
+   "4eb6ec087020ac5a": "Bestätigung beim Loslösen auf Standard zurücksetzen",
+   "9bbc5272ef9e9c14": "Loslösen von Threads bestätigen",
+@@ -21715,19 +21728,11 @@
+     ]
+   ],
+   "537e46319d96bb6d": [["share"], " der Tokens · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "Verarbeitete Tokens pro Stunde",
+-  "f1c45cccbcfd7a51": "Kosten pro Stunde",
+-  "0c581a229e4b9f18": "Verarbeitete Tokens pro Tag",
+-  "49d64133cd934a93": "Kosten pro Tag",
+   "1970dd579f8318a4": "Verarbeitete Tokens",
+   "30337227be32fc13": "Gecachte Eingabe",
+   "75c9bfc379dc7215": "Nicht gecachte Eingabe",
+   "4d2f2a8680252882": "Ausgabe",
+   "3871b65032981a52": "Cache-Ersparnis",
+-  "d31a081b889a9bd7": "Nutzungsaufschlüsselung",
+-  "867635f7b1a0258b": "Stunde",
+-  "1a0bf0162853daed": "Tag",
+-  "0aa37dcd9bafb7d8": "Nutzungsaufschlüsselung nach Zeit",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": [
+@@ -21771,18 +21776,12 @@
+   ],
+   "6753deea17e91bf5": "Geteilte ChatGPT-Nutzung",
+   "b3481abb98960bd9": "Summen",
+-  "8a86175b5560c0b4": "Aufschlüsselung",
+-  "f144193ca84271f5": "Kosten",
+-  "fc41173bcd7495a4": "Anteil",
+-  "b4ae29a86f8a6ade": "Tokens",
+-  "49c4cd88ca4d260a": "Keine Aktivität in diesem Zeitraum.",
+-  "0a492183a4c7bb3d": "Ohne Preis",
+-  "7853bd9e23f25bb6": "Gesamt",
+   "873ae13250e5bc5c": "Alle Umgebungen",
+   "e051bdc6c63a0b4b": "Keine Umgebungen verbunden.",
+   "b11af3f3da3d494e": "Die Summen sind unvollständig, während ausgewählte Umgebungen scannen.",
+   "8062808b87ce6032": "Modellpreise",
+   "cf5409d12fc3f53b": "Alle Anbieter",
++  "8a86175b5560c0b4": "Aufschlüsselung",
+   "624edfb10567d447": "Preise nicht geladen",
+   "2614b8d802282577": "Nur Lesezugriff",
+   "2ffd304d8c1d42b1": "Gib eine Modell-ID ein.",
+@@ -21828,10 +21827,6 @@
+       "v": "v"
+     }
+   ],
+-  "5ea59c69eab27009": "Verarbeitete Tokens pro Stunde nach Anbieter",
+-  "c11edf3b18611877": "Kosten pro Stunde nach Anbieter",
+-  "b29c533ced7a7884": "Verarbeitete Tokens pro Tag nach Anbieter",
+-  "5785fd3d7b2b3e8d": "Kosten pro Tag nach Anbieter",
+   "5012753505e77a68": "Eingabe",
+   "28b61d66af6934a2": "Cache-Lesen",
+   "8a51da6d48b38844": "Cache-Schreiben",
+@@ -21854,6 +21849,7 @@
+   "31d67745f32ff01e": "7 Tage",
+   "034099202926ab1d": "30 Tage",
+   "c641e18bae73f231": "90 Tage",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "Ohne Speichern verlassen? Deine Änderungen an dieser Datei gehen verloren.",
+   "b2b0196ed100a298": "Ungespeicherte Änderungen",
+   "e2c568e32501dd8e": "Gespeichert und aktiv",
+diff --git a/apps/web/src/i18n/translations/en.json b/apps/web/src/i18n/translations/en.json
+index fc9f658467..a300ce772e 100644
+--- a/apps/web/src/i18n/translations/en.json
++++ b/apps/web/src/i18n/translations/en.json
+@@ -8179,6 +8179,7 @@
+     " use your own login and its lower rate limit."
+   ],
+   "00170ec99e166656": "Install",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "Copy",
+   "c5fc2d75a8e09dbd": "Path",
+   "e33e526a47f7ef55": "Branch",
+@@ -8195,6 +8196,7 @@
+   "3c857a9759c68dc6": "Regenerating…",
+   "a63790d180d14271": "Regenerate title",
+   "9d28d58651b90271": "Mark unread",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "Move to project…",
+   "73b1134b02efda15": "Continue on another machine…",
+   "c3f232dde5df8094": "Show all projects",
+@@ -8204,6 +8206,7 @@
+   "b342eb56e62beedd": "Follow settings",
+   "8f769eaef1b7d7e8": "Never",
+   "1f8bf7d711574275": "Thread",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "Thread ID",
+   "875235e18aff9e7e": "Archive thread",
+   "22cdd22bba830acc": "Delete",
+@@ -8465,6 +8468,7 @@
+   "540d71acaee1e158": "T3 Code could not open a new thread.",
+   "6e01e12de3f3f856": "This machine cannot start threads without a project.",
+   "2154e532c4f5d9e7": "Starting triage…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "Thread actions unavailable",
+   "26510fdbb3f18bcb": "This thread has not loaded yet.",
+   "bc7f37aa902e403d": "Cannot archive while the provider is active.",
+@@ -10354,6 +10358,8 @@
+   "0f8308bcf13f9677": "Open context transfer in this chat",
+   "f1026d907399cab9": "Open subagent",
+   "6742274b2a6874d7": "Open parent agent in this chat",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "Open fork in this chat",
+   "d953677bb0d9bf59": "Open parent thread in this chat",
+   "9700c9049eca60f7": "Related threads",
+@@ -10367,12 +10373,15 @@
+   "a5e8accd9ab1ecdd": "Could not merge back",
+   "23d9cb78e50a71b5": "Could not disconnect agent session",
+   "4366cec76d6e7174": "Could not stop subagent",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "Could not stop workflow",
+   "7816664d19416de2": ["Merge back to ", ["parentTitle"]],
+   "4573882893fc6858": "Merge back to source conversation",
+   "7de8abc5df9004cc": "Complete a run in this fork before merging it back",
+   "3e43ba38dc317506": ["Merge this conversation back into ", ["parentTitle"]],
+   "74a75caba8d196d3": "Merge this conversation back into its source",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["Stop subagent ", ["threadTitle"]],
+   "010274c4de338057": ["Lineage · ", ["runningCount"], " running"],
+   "205aebd39280171b": "Lineage",
+@@ -16858,6 +16867,7 @@
+   "186789c94ac9930b": "Usage: Period: 7 days",
+   "c84b603e23d52495": "Usage: Period: 30 days",
+   "503511783615a85c": "Usage: Period: 90 days",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "Reopen Closed Tab",
+   "e18fd44f484b3828": "Preview: Focus URL",
+   "12d674360d35e41c": "Preview: Find on Page",
+@@ -18448,6 +18458,9 @@
+   "dc07aa37cbf0c321": "Project grouping",
+   "2d56fec612cd7754": "Reset project order to default",
+   "a5169b903d6a9126": "Reset working section to default",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "Confirmations",
+   "4eb6ec087020ac5a": "Reset unpin confirmation to default",
+   "9bbc5272ef9e9c14": "Confirm thread unpinning",
+@@ -21362,19 +21375,11 @@
+     ]
+   ],
+   "537e46319d96bb6d": [["share"], " of tokens · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "Hourly processed tokens",
+-  "f1c45cccbcfd7a51": "Hourly cost",
+-  "0c581a229e4b9f18": "Daily processed tokens",
+-  "49d64133cd934a93": "Daily cost",
+   "1970dd579f8318a4": "Processed tokens",
+   "30337227be32fc13": "Cached input",
+   "75c9bfc379dc7215": "Uncached input",
+   "4d2f2a8680252882": "Output",
+   "3871b65032981a52": "Cache savings",
+-  "d31a081b889a9bd7": "Usage breakdown",
+-  "867635f7b1a0258b": "Hour",
+-  "1a0bf0162853daed": "Day",
+-  "0aa37dcd9bafb7d8": "Usage breakdown by time",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": [
+@@ -21418,18 +21423,12 @@
+   ],
+   "6753deea17e91bf5": "ChatGPT shared usage",
+   "b3481abb98960bd9": "Totals",
+-  "8a86175b5560c0b4": "Breakdown",
+-  "f144193ca84271f5": "Cost",
+-  "fc41173bcd7495a4": "Share",
+-  "b4ae29a86f8a6ade": "Tokens",
+-  "49c4cd88ca4d260a": "No activity in this window.",
+-  "0a492183a4c7bb3d": "Unpriced",
+-  "7853bd9e23f25bb6": "Total",
+   "873ae13250e5bc5c": "All environments",
+   "e051bdc6c63a0b4b": "No environments connected.",
+   "b11af3f3da3d494e": "Totals are partial while selected environments scan.",
+   "8062808b87ce6032": "Model prices",
+   "cf5409d12fc3f53b": "All providers",
++  "8a86175b5560c0b4": "Breakdown",
+   "624edfb10567d447": "Prices not loaded",
+   "2614b8d802282577": "Read-only access",
+   "2ffd304d8c1d42b1": "Enter a model ID.",
+@@ -21475,10 +21474,6 @@
+       "v": "v"
+     }
+   ],
+-  "5ea59c69eab27009": "Hourly processed tokens by provider",
+-  "c11edf3b18611877": "Hourly cost by provider",
+-  "b29c533ced7a7884": "Daily processed tokens by provider",
+-  "5785fd3d7b2b3e8d": "Daily cost by provider",
+   "5012753505e77a68": "Input",
+   "28b61d66af6934a2": "Cache read",
+   "8a51da6d48b38844": "Cache write",
+@@ -21501,6 +21496,7 @@
+   "31d67745f32ff01e": "7 days",
+   "034099202926ab1d": "30 days",
+   "c641e18bae73f231": "90 days",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "Leave without saving? Your changes to this file are lost.",
+   "b2b0196ed100a298": "Unsaved changes",
+   "e2c568e32501dd8e": "Saved and running",
+diff --git a/apps/web/src/i18n/translations/es.json b/apps/web/src/i18n/translations/es.json
+index ded17a7e02..5c1b20f93d 100644
+--- a/apps/web/src/i18n/translations/es.json
++++ b/apps/web/src/i18n/translations/es.json
+@@ -8329,6 +8329,7 @@
+     " usan tu propio inicio de sesión y su límite de frecuencia más bajo."
+   ],
+   "00170ec99e166656": "Instalar",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "Copiar",
+   "c5fc2d75a8e09dbd": "Ruta",
+   "e33e526a47f7ef55": "Rama",
+@@ -8345,6 +8346,7 @@
+   "3c857a9759c68dc6": "Regenerando…",
+   "a63790d180d14271": "Regenerar título",
+   "9d28d58651b90271": "Marcar como no leído",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "Mover a un proyecto…",
+   "73b1134b02efda15": "Continuar en otra máquina…",
+   "c3f232dde5df8094": "Mostrar todos los proyectos",
+@@ -8354,6 +8356,7 @@
+   "b342eb56e62beedd": "Según los ajustes",
+   "8f769eaef1b7d7e8": "Nunca",
+   "1f8bf7d711574275": "Hilo",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "ID del hilo",
+   "875235e18aff9e7e": "Archivar hilo",
+   "22cdd22bba830acc": "Eliminar",
+@@ -8611,6 +8614,7 @@
+   "540d71acaee1e158": "T3 Code no pudo abrir un hilo nuevo.",
+   "6e01e12de3f3f856": "Esta máquina no puede iniciar hilos sin un proyecto.",
+   "2154e532c4f5d9e7": "Iniciando el análisis…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "Acciones del hilo no disponibles",
+   "26510fdbb3f18bcb": "Este hilo aún no se ha cargado.",
+   "bc7f37aa902e403d": "No se puede archivar mientras el proveedor está activo.",
+@@ -10511,6 +10515,8 @@
+   "0f8308bcf13f9677": "Abrir la transferencia de contexto en este chat",
+   "f1026d907399cab9": "Abrir subagente",
+   "6742274b2a6874d7": "Abrir el agente principal en este chat",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "Abrir la bifurcación en este chat",
+   "d953677bb0d9bf59": "Abrir el hilo principal en este chat",
+   "9700c9049eca60f7": "Hilos relacionados",
+@@ -10524,12 +10530,15 @@
+   "a5e8accd9ab1ecdd": "No se pudo fusionar de vuelta",
+   "23d9cb78e50a71b5": "No se pudo desconectar la sesión del agente",
+   "4366cec76d6e7174": "No se pudo detener el subagente",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "No se pudo detener el flujo de trabajo",
+   "7816664d19416de2": ["Fusionar de vuelta en ", ["parentTitle"]],
+   "4573882893fc6858": "Fusionar de vuelta en la conversación original",
+   "7de8abc5df9004cc": "Completa una ejecución en esta bifurcación antes de fusionarla de vuelta",
+   "3e43ba38dc317506": ["Fusionar esta conversación de vuelta en ", ["parentTitle"]],
+   "74a75caba8d196d3": "Fusionar esta conversación de vuelta en su original",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["Detener el subagente ", ["threadTitle"]],
+   "010274c4de338057": ["Linaje · ", ["runningCount"], " en ejecución"],
+   "205aebd39280171b": "Linaje",
+@@ -17052,6 +17061,7 @@
+   "186789c94ac9930b": "Uso: periodo: 7 días",
+   "c84b603e23d52495": "Uso: periodo: 30 días",
+   "503511783615a85c": "Uso: periodo: 90 días",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "Reabrir pestaña cerrada",
+   "e18fd44f484b3828": "Vista previa: enfocar URL",
+   "12d674360d35e41c": "Vista previa: buscar en la página",
+@@ -18666,6 +18676,9 @@
+   "dc07aa37cbf0c321": "Agrupación de proyectos",
+   "2d56fec612cd7754": "Restablecer el orden de proyectos al valor predeterminado",
+   "a5169b903d6a9126": "Restablecer la sección En curso al valor predeterminado",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "Confirmaciones",
+   "4eb6ec087020ac5a": "Restablecer la confirmación al desfijar al valor predeterminado",
+   "9bbc5272ef9e9c14": "Confirmar al desfijar hilos",
+@@ -21633,19 +21646,11 @@
+     ]
+   ],
+   "537e46319d96bb6d": [["share"], " de los tokens · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "Tokens procesados por hora",
+-  "f1c45cccbcfd7a51": "Coste por hora",
+-  "0c581a229e4b9f18": "Tokens procesados por día",
+-  "49d64133cd934a93": "Coste por día",
+   "1970dd579f8318a4": "Tokens procesados",
+   "30337227be32fc13": "Entrada en caché",
+   "75c9bfc379dc7215": "Entrada sin caché",
+   "4d2f2a8680252882": "Salida",
+   "3871b65032981a52": "Ahorro por caché",
+-  "d31a081b889a9bd7": "Desglose de uso",
+-  "867635f7b1a0258b": "Hora",
+-  "1a0bf0162853daed": "Día",
+-  "0aa37dcd9bafb7d8": "Desglose de uso por tiempo",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": [
+@@ -21689,18 +21694,12 @@
+   ],
+   "6753deea17e91bf5": "Uso compartido de ChatGPT",
+   "b3481abb98960bd9": "Totales",
+-  "8a86175b5560c0b4": "Desglose",
+-  "f144193ca84271f5": "Coste",
+-  "fc41173bcd7495a4": "Proporción",
+-  "b4ae29a86f8a6ade": "Tokens",
+-  "49c4cd88ca4d260a": "No hay actividad en esta ventana.",
+-  "0a492183a4c7bb3d": "Sin precio",
+-  "7853bd9e23f25bb6": "Total",
+   "873ae13250e5bc5c": "Todos los entornos",
+   "e051bdc6c63a0b4b": "No hay entornos conectados.",
+   "b11af3f3da3d494e": "Los totales son parciales mientras se escanean los entornos seleccionados.",
+   "8062808b87ce6032": "Precios de modelos",
+   "cf5409d12fc3f53b": "Todos los proveedores",
++  "8a86175b5560c0b4": "Desglose",
+   "624edfb10567d447": "No se cargaron los precios",
+   "2614b8d802282577": "Acceso de solo lectura",
+   "2ffd304d8c1d42b1": "Introduce un ID de modelo.",
+@@ -21746,10 +21745,6 @@
+       "v": "v"
+     }
+   ],
+-  "5ea59c69eab27009": "Tokens procesados por hora y proveedor",
+-  "c11edf3b18611877": "Coste por hora y proveedor",
+-  "b29c533ced7a7884": "Tokens procesados por día y proveedor",
+-  "5785fd3d7b2b3e8d": "Coste por día y proveedor",
+   "5012753505e77a68": "Entrada",
+   "28b61d66af6934a2": "Lectura de caché",
+   "8a51da6d48b38844": "Escritura de caché",
+@@ -21776,6 +21771,7 @@
+   "31d67745f32ff01e": "7 días",
+   "034099202926ab1d": "30 días",
+   "c641e18bae73f231": "90 días",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "¿Salir sin guardar? Se perderán tus cambios en este archivo.",
+   "b2b0196ed100a298": "Cambios sin guardar",
+   "e2c568e32501dd8e": "Guardado y en ejecución",
+diff --git a/apps/web/src/i18n/translations/fr.json b/apps/web/src/i18n/translations/fr.json
+index 3628fa2ff4..b57ebaa411 100644
+--- a/apps/web/src/i18n/translations/fr.json
++++ b/apps/web/src/i18n/translations/fr.json
+@@ -8376,6 +8376,7 @@
+     " utilisent donc votre propre connexion et sa limite de débit plus basse."
+   ],
+   "00170ec99e166656": "Installer",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "Copier",
+   "c5fc2d75a8e09dbd": "Chemin",
+   "e33e526a47f7ef55": "Branche",
+@@ -8392,6 +8393,7 @@
+   "3c857a9759c68dc6": "Régénération…",
+   "a63790d180d14271": "Régénérer le titre",
+   "9d28d58651b90271": "Marquer comme non lu",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "Déplacer vers un projet…",
+   "73b1134b02efda15": "Continuer sur une autre machine…",
+   "c3f232dde5df8094": "Afficher tous les projets",
+@@ -8401,6 +8403,7 @@
+   "b342eb56e62beedd": "Suivre les paramètres",
+   "8f769eaef1b7d7e8": "Jamais",
+   "1f8bf7d711574275": "Fil",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "ID du fil",
+   "875235e18aff9e7e": "Archiver le fil",
+   "22cdd22bba830acc": "Supprimer",
+@@ -8667,6 +8670,7 @@
+   "540d71acaee1e158": "T3 Code n’a pas pu ouvrir de nouveau fil.",
+   "6e01e12de3f3f856": "Cette machine ne peut pas démarrer de fils sans projet.",
+   "2154e532c4f5d9e7": "Lancement du tri…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "Actions sur le fil indisponibles",
+   "26510fdbb3f18bcb": "Ce fil n’est pas encore chargé.",
+   "bc7f37aa902e403d": "Impossible d’archiver tant que le fournisseur est actif.",
+@@ -10588,6 +10592,8 @@
+   "0f8308bcf13f9677": "Ouvrir le transfert de contexte dans cette discussion",
+   "f1026d907399cab9": "Ouvrir le sous-agent",
+   "6742274b2a6874d7": "Ouvrir l’agent parent dans cette discussion",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "Ouvrir le fork dans cette discussion",
+   "d953677bb0d9bf59": "Ouvrir le fil parent dans cette discussion",
+   "9700c9049eca60f7": "Fils liés",
+@@ -10605,12 +10611,15 @@
+   "a5e8accd9ab1ecdd": "Impossible de fusionner en retour",
+   "23d9cb78e50a71b5": "Impossible de déconnecter la session de l’agent",
+   "4366cec76d6e7174": "Impossible d’arrêter le sous-agent",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "Impossible d’arrêter le workflow",
+   "7816664d19416de2": ["Fusionner dans ", ["parentTitle"]],
+   "4573882893fc6858": "Fusionner dans la conversation source",
+   "7de8abc5df9004cc": "Terminez une exécution dans ce fork avant de le fusionner en retour",
+   "3e43ba38dc317506": ["Fusionner cette conversation dans ", ["parentTitle"]],
+   "74a75caba8d196d3": "Fusionner cette conversation dans sa source",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["Arrêter le sous-agent ", ["threadTitle"]],
+   "010274c4de338057": ["Lignée · ", ["runningCount"], " en cours"],
+   "205aebd39280171b": "Lignée",
+@@ -17144,6 +17153,7 @@
+   "186789c94ac9930b": "Utilisation : période : 7 jours",
+   "c84b603e23d52495": "Utilisation : période : 30 jours",
+   "503511783615a85c": "Utilisation : période : 90 jours",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "Rouvrir l’onglet fermé",
+   "e18fd44f484b3828": "Aperçu : focus sur l’URL",
+   "12d674360d35e41c": "Aperçu : rechercher dans la page",
+@@ -18766,6 +18776,9 @@
+   "dc07aa37cbf0c321": "Regroupement des projets",
+   "2d56fec612cd7754": "Réinitialiser l’ordre des projets à la valeur par défaut",
+   "a5169b903d6a9126": "Réinitialiser la section En cours à la valeur par défaut",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "Confirmations",
+   "4eb6ec087020ac5a": "Réinitialiser la confirmation avant de désépingler à la valeur par défaut",
+   "9bbc5272ef9e9c14": "Confirmer avant de désépingler un fil",
+@@ -21748,19 +21761,11 @@
+     ]
+   ],
+   "537e46319d96bb6d": [["share"], " des tokens · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "Tokens traités par heure",
+-  "f1c45cccbcfd7a51": "Coût par heure",
+-  "0c581a229e4b9f18": "Tokens traités par jour",
+-  "49d64133cd934a93": "Coût par jour",
+   "1970dd579f8318a4": "Tokens traités",
+   "30337227be32fc13": "Entrée en cache",
+   "75c9bfc379dc7215": "Entrée hors cache",
+   "4d2f2a8680252882": "Sortie",
+   "3871b65032981a52": "Économies de cache",
+-  "d31a081b889a9bd7": "Répartition de l’utilisation",
+-  "867635f7b1a0258b": "Heure",
+-  "1a0bf0162853daed": "Jour",
+-  "0aa37dcd9bafb7d8": "Répartition de l’utilisation dans le temps",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": [
+@@ -21804,18 +21809,12 @@
+   ],
+   "6753deea17e91bf5": "Utilisation partagée ChatGPT",
+   "b3481abb98960bd9": "Totaux",
+-  "8a86175b5560c0b4": "Répartition",
+-  "f144193ca84271f5": "Coût",
+-  "fc41173bcd7495a4": "Part",
+-  "b4ae29a86f8a6ade": "Tokens",
+-  "49c4cd88ca4d260a": "Aucune activité dans cette fenêtre.",
+-  "0a492183a4c7bb3d": "Sans prix",
+-  "7853bd9e23f25bb6": "Total",
+   "873ae13250e5bc5c": "Tous les environnements",
+   "e051bdc6c63a0b4b": "Aucun environnement connecté.",
+   "b11af3f3da3d494e": "Les totaux sont partiels pendant l’analyse des environnements sélectionnés.",
+   "8062808b87ce6032": "Prix des modèles",
+   "cf5409d12fc3f53b": "Tous les fournisseurs",
++  "8a86175b5560c0b4": "Répartition",
+   "624edfb10567d447": "Prix non chargés",
+   "2614b8d802282577": "Accès en lecture seule",
+   "2ffd304d8c1d42b1": "Saisissez un ID de modèle.",
+@@ -21861,10 +21860,6 @@
+       "v": "v"
+     }
+   ],
+-  "5ea59c69eab27009": "Tokens traités par heure et par fournisseur",
+-  "c11edf3b18611877": "Coût par heure et par fournisseur",
+-  "b29c533ced7a7884": "Tokens traités par jour et par fournisseur",
+-  "5785fd3d7b2b3e8d": "Coût par jour et par fournisseur",
+   "5012753505e77a68": "Entrée",
+   "28b61d66af6934a2": "Lecture du cache",
+   "8a51da6d48b38844": "Écriture du cache",
+@@ -21891,6 +21886,7 @@
+   "31d67745f32ff01e": "7 jours",
+   "034099202926ab1d": "30 jours",
+   "c641e18bae73f231": "90 jours",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "Quitter sans enregistrer ? Vos modifications de ce fichier seront perdues.",
+   "b2b0196ed100a298": "Modifications non enregistrées",
+   "e2c568e32501dd8e": "Enregistré et en service",
+diff --git a/apps/web/src/i18n/translations/ja.json b/apps/web/src/i18n/translations/ja.json
+index 93a38fcda0..967a845961 100644
+--- a/apps/web/src/i18n/translations/ja.json
++++ b/apps/web/src/i18n/translations/ja.json
+@@ -7871,6 +7871,7 @@
+     " への GitHub リクエストにはあなた自身のログインと、その低いレート制限が使われます。"
+   ],
+   "00170ec99e166656": "インストール",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "コピー",
+   "c5fc2d75a8e09dbd": "パス",
+   "e33e526a47f7ef55": "ブランチ",
+@@ -7887,6 +7888,7 @@
+   "3c857a9759c68dc6": "再生成しています…",
+   "a63790d180d14271": "タイトルを再生成",
+   "9d28d58651b90271": "未読にする",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "プロジェクトに移動…",
+   "73b1134b02efda15": "別のマシンで続ける…",
+   "c3f232dde5df8094": "すべてのプロジェクトを表示",
+@@ -7896,6 +7898,7 @@
+   "b342eb56e62beedd": "設定に従う",
+   "8f769eaef1b7d7e8": "しない",
+   "1f8bf7d711574275": "スレッド",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "スレッド ID",
+   "875235e18aff9e7e": "スレッドをアーカイブ",
+   "22cdd22bba830acc": "削除",
+@@ -8145,6 +8148,7 @@
+   "540d71acaee1e158": "T3 Code は新しいスレッドを開けませんでした。",
+   "6e01e12de3f3f856": "このマシンはプロジェクトなしでスレッドを開始できません。",
+   "2154e532c4f5d9e7": "トリアージを開始しています…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "スレッドの操作を利用できません",
+   "26510fdbb3f18bcb": "このスレッドはまだ読み込まれていません。",
+   "bc7f37aa902e403d": "プロバイダーがアクティブな間はアーカイブできません。",
+@@ -10034,6 +10038,8 @@
+   "0f8308bcf13f9677": "このチャットでコンテキストの引き継ぎを開く",
+   "f1026d907399cab9": "サブエージェントを開く",
+   "6742274b2a6874d7": "このチャットで親エージェントを開く",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "このチャットでフォークを開く",
+   "d953677bb0d9bf59": "このチャットで親スレッドを開く",
+   "9700c9049eca60f7": "関連するスレッド",
+@@ -10047,12 +10053,15 @@
+   "a5e8accd9ab1ecdd": "元に統合できませんでした",
+   "23d9cb78e50a71b5": "エージェントのセッションを切断できませんでした",
+   "4366cec76d6e7174": "サブエージェントを停止できませんでした",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "ワークフローを停止できませんでした",
+   "7816664d19416de2": [["parentTitle"], " に統合"],
+   "4573882893fc6858": "元の会話に統合",
+   "7de8abc5df9004cc": "統合する前に、このフォークで実行を 1 回完了してください",
+   "3e43ba38dc317506": ["この会話を ", ["parentTitle"], " に統合"],
+   "74a75caba8d196d3": "この会話を元の会話に統合",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["サブエージェント ", ["threadTitle"], " を停止"],
+   "010274c4de338057": ["系譜 · ", ["runningCount"], " 件実行中"],
+   "205aebd39280171b": "系譜",
+@@ -16262,6 +16271,7 @@
+   "186789c94ac9930b": "使用量: 期間: 7 日間",
+   "c84b603e23d52495": "使用量: 期間: 30 日間",
+   "503511783615a85c": "使用量: 期間: 90 日間",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "閉じたタブを再度開く",
+   "e18fd44f484b3828": "プレビュー: URL にフォーカス",
+   "12d674360d35e41c": "プレビュー: ページ内を検索",
+@@ -17828,6 +17838,9 @@
+   "dc07aa37cbf0c321": "プロジェクトのグループ化",
+   "2d56fec612cd7754": "プロジェクトの並び順をデフォルトにリセット",
+   "a5169b903d6a9126": "「作業中」セクションをデフォルトにリセット",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "確認ダイアログ",
+   "4eb6ec087020ac5a": "ピン留め解除の確認をデフォルトにリセット",
+   "9bbc5272ef9e9c14": "スレッドのピン留め解除を確認",
+@@ -20712,19 +20725,11 @@
+   "5966626a3cd05f14": "価格不明の使用量の詳細",
+   "a9f93d88f46da966": ["コストの ", ["share"], " · ", ["tokens"], " トークン"],
+   "537e46319d96bb6d": ["トークンの ", ["share"], " · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "1 時間ごとの処理トークン",
+-  "f1c45cccbcfd7a51": "1 時間ごとのコスト",
+-  "0c581a229e4b9f18": "1 日ごとの処理トークン",
+-  "49d64133cd934a93": "1 日ごとのコスト",
+   "1970dd579f8318a4": "処理トークン",
+   "30337227be32fc13": "キャッシュされた入力",
+   "75c9bfc379dc7215": "キャッシュされていない入力",
+   "4d2f2a8680252882": "出力",
+   "3871b65032981a52": "キャッシュによる節約",
+-  "d31a081b889a9bd7": "使用量の内訳",
+-  "867635f7b1a0258b": "時間",
+-  "1a0bf0162853daed": "日",
+-  "0aa37dcd9bafb7d8": "時間別の使用量の内訳",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": [
+@@ -20766,18 +20771,12 @@
+   ],
+   "6753deea17e91bf5": "ChatGPT の共有使用量",
+   "b3481abb98960bd9": "合計",
+-  "8a86175b5560c0b4": "内訳",
+-  "f144193ca84271f5": "コスト",
+-  "fc41173bcd7495a4": "割合",
+-  "b4ae29a86f8a6ade": "トークン",
+-  "49c4cd88ca4d260a": "この期間にアクティビティはありません。",
+-  "0a492183a4c7bb3d": "価格不明",
+-  "7853bd9e23f25bb6": "合計",
+   "873ae13250e5bc5c": "すべての環境",
+   "e051bdc6c63a0b4b": "接続されている環境はありません。",
+   "b11af3f3da3d494e": "選択した環境のスキャン中は、合計は一部のみです。",
+   "8062808b87ce6032": "モデルの価格",
+   "cf5409d12fc3f53b": "すべてのプロバイダー",
++  "8a86175b5560c0b4": "内訳",
+   "624edfb10567d447": "価格が読み込まれていません",
+   "2614b8d802282577": "読み取り専用アクセス",
+   "2ffd304d8c1d42b1": "モデル ID を入力してください。",
+@@ -20823,10 +20822,6 @@
+     },
+     " としてカウント"
+   ],
+-  "5ea59c69eab27009": "プロバイダー別の 1 時間ごとの処理トークン",
+-  "c11edf3b18611877": "プロバイダー別の 1 時間ごとのコスト",
+-  "b29c533ced7a7884": "プロバイダー別の 1 日ごとの処理トークン",
+-  "5785fd3d7b2b3e8d": "プロバイダー別の 1 日ごとのコスト",
+   "5012753505e77a68": "入力",
+   "28b61d66af6934a2": "キャッシュの読み取り",
+   "8a51da6d48b38844": "キャッシュの書き込み",
+@@ -20849,6 +20844,7 @@
+   "31d67745f32ff01e": "7 日間",
+   "034099202926ab1d": "30 日間",
+   "c641e18bae73f231": "90 日間",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "保存せずに移動しますか？このファイルへの変更は失われます。",
+   "b2b0196ed100a298": "未保存の変更",
+   "e2c568e32501dd8e": "保存済み、実行中",
+diff --git a/apps/web/src/i18n/translations/ko.json b/apps/web/src/i18n/translations/ko.json
+index b2291de6b2..4551ac91d7 100644
+--- a/apps/web/src/i18n/translations/ko.json
++++ b/apps/web/src/i18n/translations/ko.json
+@@ -7775,6 +7775,7 @@
+     "에 대한 GitHub 요청에 내 로그인과 그보다 낮은 속도 제한이 적용됩니다."
+   ],
+   "00170ec99e166656": "설치",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "복사",
+   "c5fc2d75a8e09dbd": "경로",
+   "e33e526a47f7ef55": "브랜치",
+@@ -7791,6 +7792,7 @@
+   "3c857a9759c68dc6": "다시 생성하는 중…",
+   "a63790d180d14271": "제목 다시 생성",
+   "9d28d58651b90271": "읽지 않음으로 표시",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "프로젝트로 이동…",
+   "73b1134b02efda15": "다른 머신에서 계속…",
+   "c3f232dde5df8094": "모든 프로젝트 표시",
+@@ -7800,6 +7802,7 @@
+   "b342eb56e62beedd": "설정 따르기",
+   "8f769eaef1b7d7e8": "안 함",
+   "1f8bf7d711574275": "스레드",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "스레드 ID",
+   "875235e18aff9e7e": "스레드 보관",
+   "22cdd22bba830acc": "삭제",
+@@ -8045,6 +8048,7 @@
+   "540d71acaee1e158": "T3 Code에서 새 스레드를 열 수 없습니다.",
+   "6e01e12de3f3f856": "이 머신에서는 프로젝트 없이 스레드를 시작할 수 없습니다.",
+   "2154e532c4f5d9e7": "분류를 시작하는 중…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "스레드 작업을 사용할 수 없음",
+   "26510fdbb3f18bcb": "이 스레드를 아직 불러오지 않았습니다.",
+   "bc7f37aa902e403d": "제공자가 활성 상태인 동안에는 보관할 수 없습니다.",
+@@ -9892,6 +9896,8 @@
+   "0f8308bcf13f9677": "이 채팅에서 컨텍스트 전달 열기",
+   "f1026d907399cab9": "서브에이전트 열기",
+   "6742274b2a6874d7": "이 채팅에서 상위 에이전트 열기",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "이 채팅에서 포크 열기",
+   "d953677bb0d9bf59": "이 채팅에서 상위 스레드 열기",
+   "9700c9049eca60f7": "관련 스레드",
+@@ -9905,12 +9911,15 @@
+   "a5e8accd9ab1ecdd": "다시 병합할 수 없습니다",
+   "23d9cb78e50a71b5": "에이전트 세션 연결을 끊을 수 없습니다",
+   "4366cec76d6e7174": "서브에이전트를 중지할 수 없습니다",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "워크플로를 중지할 수 없습니다",
+   "7816664d19416de2": [["parentTitle"], "(으)로 다시 병합"],
+   "4573882893fc6858": "원본 대화로 다시 병합",
+   "7de8abc5df9004cc": "다시 병합하기 전에 이 포크에서 실행을 완료하세요",
+   "3e43ba38dc317506": ["이 대화를 ", ["parentTitle"], "(으)로 다시 병합"],
+   "74a75caba8d196d3": "이 대화를 원본으로 다시 병합",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["서브에이전트 ", ["threadTitle"], " 중지"],
+   "010274c4de338057": ["계보 · ", ["runningCount"], "개 실행 중"],
+   "205aebd39280171b": "계보",
+@@ -16170,6 +16179,7 @@
+   "186789c94ac9930b": "사용량: 기간: 7일",
+   "c84b603e23d52495": "사용량: 기간: 30일",
+   "503511783615a85c": "사용량: 기간: 90일",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "닫은 탭 다시 열기",
+   "e18fd44f484b3828": "미리 보기: URL에 포커스",
+   "12d674360d35e41c": "미리 보기: 페이지에서 찾기",
+@@ -17722,6 +17732,9 @@
+   "dc07aa37cbf0c321": "프로젝트 그룹화",
+   "2d56fec612cd7754": "프로젝트 순서 기본값으로 재설정",
+   "a5169b903d6a9126": "작업 중 섹션 기본값으로 재설정",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "확인 요청",
+   "4eb6ec087020ac5a": "고정 해제 확인 기본값으로 재설정",
+   "9bbc5272ef9e9c14": "스레드 고정 해제 확인",
+@@ -20567,19 +20580,11 @@
+   "5966626a3cd05f14": "가격 없는 사용량 세부 정보",
+   "a9f93d88f46da966": ["비용의 ", ["share"], " · 토큰 ", ["tokens"], "개"],
+   "537e46319d96bb6d": ["토큰의 ", ["share"], " · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "시간별 처리 토큰",
+-  "f1c45cccbcfd7a51": "시간별 비용",
+-  "0c581a229e4b9f18": "일별 처리 토큰",
+-  "49d64133cd934a93": "일별 비용",
+   "1970dd579f8318a4": "처리된 토큰",
+   "30337227be32fc13": "캐시된 입력",
+   "75c9bfc379dc7215": "캐시되지 않은 입력",
+   "4d2f2a8680252882": "출력",
+   "3871b65032981a52": "캐시 절감액",
+-  "d31a081b889a9bd7": "사용량 분석",
+-  "867635f7b1a0258b": "시간",
+-  "1a0bf0162853daed": "일",
+-  "0aa37dcd9bafb7d8": "시간별 사용량 분석",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": [
+@@ -20621,18 +20626,12 @@
+   ],
+   "6753deea17e91bf5": "ChatGPT 공유 사용량",
+   "b3481abb98960bd9": "합계",
+-  "8a86175b5560c0b4": "분석",
+-  "f144193ca84271f5": "비용",
+-  "fc41173bcd7495a4": "비율",
+-  "b4ae29a86f8a6ade": "토큰",
+-  "49c4cd88ca4d260a": "이 기간에 활동이 없습니다.",
+-  "0a492183a4c7bb3d": "가격 없음",
+-  "7853bd9e23f25bb6": "합계",
+   "873ae13250e5bc5c": "모든 환경",
+   "e051bdc6c63a0b4b": "연결된 환경이 없습니다.",
+   "b11af3f3da3d494e": "선택한 환경을 스캔하는 동안에는 합계가 일부만 표시됩니다.",
+   "8062808b87ce6032": "모델 가격",
+   "cf5409d12fc3f53b": "모든 제공자",
++  "8a86175b5560c0b4": "분석",
+   "624edfb10567d447": "가격을 불러오지 않음",
+   "2614b8d802282577": "읽기 전용 액세스",
+   "2ffd304d8c1d42b1": "모델 ID를 입력하세요.",
+@@ -20678,10 +20677,6 @@
+     },
+     "(으)로 집계됨"
+   ],
+-  "5ea59c69eab27009": "제공자별 시간당 처리 토큰",
+-  "c11edf3b18611877": "제공자별 시간당 비용",
+-  "b29c533ced7a7884": "제공자별 일일 처리 토큰",
+-  "5785fd3d7b2b3e8d": "제공자별 일일 비용",
+   "5012753505e77a68": "입력",
+   "28b61d66af6934a2": "캐시 읽기",
+   "8a51da6d48b38844": "캐시 쓰기",
+@@ -20704,6 +20699,7 @@
+   "31d67745f32ff01e": "7일",
+   "034099202926ab1d": "30일",
+   "c641e18bae73f231": "90일",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "저장하지 않고 나갈까요? 이 파일의 변경 사항이 사라집니다.",
+   "b2b0196ed100a298": "저장되지 않은 변경 사항",
+   "e2c568e32501dd8e": "저장되어 실행 중",
+diff --git a/apps/web/src/i18n/translations/pl.json b/apps/web/src/i18n/translations/pl.json
+index e5c7041217..1d59638e86 100644
+--- a/apps/web/src/i18n/translations/pl.json
++++ b/apps/web/src/i18n/translations/pl.json
+@@ -9214,6 +9214,7 @@
+     " korzystają z Twojego własnego loginu i jego niższego limitu żądań."
+   ],
+   "00170ec99e166656": "Zainstaluj",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "Kopiuj",
+   "c5fc2d75a8e09dbd": "Ścieżka",
+   "e33e526a47f7ef55": "Gałąź",
+@@ -9230,6 +9231,7 @@
+   "3c857a9759c68dc6": "Ponowne generowanie…",
+   "a63790d180d14271": "Wygeneruj ponownie tytuł",
+   "9d28d58651b90271": "Oznacz jako nieprzeczytane",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "Przenieś do projektu…",
+   "73b1134b02efda15": "Kontynuuj na innym komputerze…",
+   "c3f232dde5df8094": "Pokaż wszystkie projekty",
+@@ -9239,6 +9241,7 @@
+   "b342eb56e62beedd": "Zgodnie z ustawieniami",
+   "8f769eaef1b7d7e8": "Nigdy",
+   "1f8bf7d711574275": "Wątek",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "Identyfikator wątku",
+   "875235e18aff9e7e": "Zarchiwizuj wątek",
+   "22cdd22bba830acc": "Usuń",
+@@ -9535,6 +9538,7 @@
+   "540d71acaee1e158": "T3 Code nie mógł otworzyć nowego wątku.",
+   "6e01e12de3f3f856": "Ten komputer nie może rozpoczynać wątków bez projektu.",
+   "2154e532c4f5d9e7": "Rozpoczynanie triażu…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "Działania na wątkach niedostępne",
+   "26510fdbb3f18bcb": "Ten wątek nie został jeszcze wczytany.",
+   "bc7f37aa902e403d": "Nie można archiwizować, gdy dostawca jest aktywny.",
+@@ -11494,6 +11498,8 @@
+   "0f8308bcf13f9677": "Otwórz transfer kontekstu w tym czacie",
+   "f1026d907399cab9": "Otwórz subagenta",
+   "6742274b2a6874d7": "Otwórz agenta nadrzędnego w tym czacie",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "Otwórz fork w tym czacie",
+   "d953677bb0d9bf59": "Otwórz wątek nadrzędny w tym czacie",
+   "9700c9049eca60f7": "Powiązane wątki",
+@@ -11511,12 +11517,15 @@
+   "a5e8accd9ab1ecdd": "Nie udało się scalić z powrotem",
+   "23d9cb78e50a71b5": "Nie udało się rozłączyć sesji agenta",
+   "4366cec76d6e7174": "Nie udało się zatrzymać subagenta",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "Nie udało się zatrzymać przepływu pracy",
+   "7816664d19416de2": ["Scal z powrotem do ", ["parentTitle"]],
+   "4573882893fc6858": "Scal z powrotem do rozmowy źródłowej",
+   "7de8abc5df9004cc": "Zakończ uruchomienie w tym forku przed scaleniem z powrotem",
+   "3e43ba38dc317506": ["Scal tę rozmowę z powrotem z ", ["parentTitle"]],
+   "74a75caba8d196d3": "Scal tę rozmowę z powrotem z jej źródłem",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["Zatrzymaj subagenta ", ["threadTitle"]],
+   "010274c4de338057": ["Pochodzenie · ", ["runningCount"], " w toku"],
+   "205aebd39280171b": "Pochodzenie",
+@@ -18454,6 +18463,7 @@
+   "186789c94ac9930b": "Użycie: Okres: 7 dni",
+   "c84b603e23d52495": "Użycie: Okres: 30 dni",
+   "503511783615a85c": "Użycie: Okres: 90 dni",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "Ponownie otwórz zamkniętą kartę",
+   "e18fd44f484b3828": "Podgląd: Przejdź do adresu URL",
+   "12d674360d35e41c": "Podgląd: Znajdź na stronie",
+@@ -20088,6 +20098,9 @@
+   "dc07aa37cbf0c321": "Grupowanie projektów",
+   "2d56fec612cd7754": "Zresetuj kolejność projektów do domyślnej",
+   "a5169b903d6a9126": "Zresetuj sekcję roboczą do domyślnej",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "Potwierdzenia",
+   "4eb6ec087020ac5a": "Zresetuj potwierdzenie odpięcia do domyślnego",
+   "9bbc5272ef9e9c14": "Potwierdzaj odpinanie wątków",
+@@ -23238,19 +23251,11 @@
+     ]
+   ],
+   "537e46319d96bb6d": [["share"], " tokenów · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "Godzinowo przetworzone tokeny",
+-  "f1c45cccbcfd7a51": "Koszt godzinowy",
+-  "0c581a229e4b9f18": "Dziennie przetworzone tokeny",
+-  "49d64133cd934a93": "Koszt dzienny",
+   "1970dd579f8318a4": "Przetworzone tokeny",
+   "30337227be32fc13": "Wejście z cache",
+   "75c9bfc379dc7215": "Wejście bez cache",
+   "4d2f2a8680252882": "Wyjście",
+   "3871b65032981a52": "Oszczędności cache",
+-  "d31a081b889a9bd7": "Podział użycia",
+-  "867635f7b1a0258b": "Godzina",
+-  "1a0bf0162853daed": "Dzień",
+-  "0aa37dcd9bafb7d8": "Podział użycia w czasie",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": [
+@@ -23298,18 +23303,12 @@
+   ],
+   "6753deea17e91bf5": "Współdzielone użycie ChatGPT",
+   "b3481abb98960bd9": "Sumy",
+-  "8a86175b5560c0b4": "Podział",
+-  "f144193ca84271f5": "Koszt",
+-  "fc41173bcd7495a4": "Udział",
+-  "b4ae29a86f8a6ade": "Tokeny",
+-  "49c4cd88ca4d260a": "Brak aktywności w tym oknie.",
+-  "0a492183a4c7bb3d": "Bez ceny",
+-  "7853bd9e23f25bb6": "Razem",
+   "873ae13250e5bc5c": "Wszystkie środowiska",
+   "e051bdc6c63a0b4b": "Brak połączonych środowisk.",
+   "b11af3f3da3d494e": "Sumy są częściowe, dopóki wybrane środowiska się skanują.",
+   "8062808b87ce6032": "Ceny modeli",
+   "cf5409d12fc3f53b": "Wszyscy dostawcy",
++  "8a86175b5560c0b4": "Podział",
+   "624edfb10567d447": "Ceny nie zostały wczytane",
+   "2614b8d802282577": "Dostęp tylko do odczytu",
+   "2ffd304d8c1d42b1": "Podaj identyfikator modelu.",
+@@ -23355,10 +23354,6 @@
+       "v": "v"
+     }
+   ],
+-  "5ea59c69eab27009": "Godzinowo przetworzone tokeny według dostawcy",
+-  "c11edf3b18611877": "Koszt godzinowy według dostawcy",
+-  "b29c533ced7a7884": "Dziennie przetworzone tokeny według dostawcy",
+-  "5785fd3d7b2b3e8d": "Koszt dzienny według dostawcy",
+   "5012753505e77a68": "Wejście",
+   "28b61d66af6934a2": "Odczyt cache",
+   "8a51da6d48b38844": "Zapis cache",
+@@ -23381,6 +23376,7 @@
+   "31d67745f32ff01e": "7 dni",
+   "034099202926ab1d": "30 dni",
+   "c641e18bae73f231": "90 dni",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "Wyjść bez zapisywania? Twoje zmiany w tym pliku zostaną utracone.",
+   "b2b0196ed100a298": "Niezapisane zmiany",
+   "e2c568e32501dd8e": "Zapisane i uruchomione",
+diff --git a/apps/web/src/i18n/translations/pt-BR.json b/apps/web/src/i18n/translations/pt-BR.json
+index c6ba79398e..a962b92be2 100644
+--- a/apps/web/src/i18n/translations/pt-BR.json
++++ b/apps/web/src/i18n/translations/pt-BR.json
+@@ -8357,6 +8357,7 @@
+     " usam seu próprio login e o limite de taxa menor dele."
+   ],
+   "00170ec99e166656": "Instalar",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "Copiar",
+   "c5fc2d75a8e09dbd": "Caminho",
+   "e33e526a47f7ef55": "Branch",
+@@ -8373,6 +8374,7 @@
+   "3c857a9759c68dc6": "Gerando novamente…",
+   "a63790d180d14271": "Gerar título novamente",
+   "9d28d58651b90271": "Marcar como não lida",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "Mover para projeto…",
+   "73b1134b02efda15": "Continuar em outra máquina…",
+   "c3f232dde5df8094": "Mostrar todos os projetos",
+@@ -8382,6 +8384,7 @@
+   "b342eb56e62beedd": "Seguir as configurações",
+   "8f769eaef1b7d7e8": "Nunca",
+   "1f8bf7d711574275": "Thread",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "ID da thread",
+   "875235e18aff9e7e": "Arquivar thread",
+   "22cdd22bba830acc": "Excluir",
+@@ -8648,6 +8651,7 @@
+   "540d71acaee1e158": "O T3 Code não conseguiu abrir uma nova thread.",
+   "6e01e12de3f3f856": "Esta máquina não pode iniciar threads sem projeto.",
+   "2154e532c4f5d9e7": "Iniciando a triagem…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "Ações de thread indisponíveis",
+   "26510fdbb3f18bcb": "Esta thread ainda não foi carregada.",
+   "bc7f37aa902e403d": "Não é possível arquivar enquanto o provedor está ativo.",
+@@ -10551,6 +10555,8 @@
+   "0f8308bcf13f9677": "Abrir a transferência de contexto neste chat",
+   "f1026d907399cab9": "Abrir subagente",
+   "6742274b2a6874d7": "Abrir o agente principal neste chat",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "Abrir o fork neste chat",
+   "d953677bb0d9bf59": "Abrir a thread principal neste chat",
+   "9700c9049eca60f7": "Threads relacionadas",
+@@ -10568,12 +10574,15 @@
+   "a5e8accd9ab1ecdd": "Não foi possível mesclar de volta",
+   "23d9cb78e50a71b5": "Não foi possível desconectar a sessão do agente",
+   "4366cec76d6e7174": "Não foi possível parar o subagente",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "Não foi possível parar o workflow",
+   "7816664d19416de2": ["Mesclar de volta em ", ["parentTitle"]],
+   "4573882893fc6858": "Mesclar de volta na conversa de origem",
+   "7de8abc5df9004cc": "Conclua uma execução neste fork antes de mesclá-lo de volta",
+   "3e43ba38dc317506": ["Mesclar esta conversa de volta em ", ["parentTitle"]],
+   "74a75caba8d196d3": "Mesclar esta conversa de volta na origem",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["Parar o subagente ", ["threadTitle"]],
+   "010274c4de338057": ["Linhagem · ", ["runningCount"], " em execução"],
+   "205aebd39280171b": "Linhagem",
+@@ -17095,6 +17104,7 @@
+   "186789c94ac9930b": "Uso: período: 7 dias",
+   "c84b603e23d52495": "Uso: período: 30 dias",
+   "503511783615a85c": "Uso: período: 90 dias",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "Reabrir aba fechada",
+   "e18fd44f484b3828": "Pré-visualização: focar URL",
+   "12d674360d35e41c": "Pré-visualização: localizar na página",
+@@ -18696,6 +18706,9 @@
+   "dc07aa37cbf0c321": "Agrupamento de projetos",
+   "2d56fec612cd7754": "Redefinir a ordem dos projetos para o padrão",
+   "a5169b903d6a9126": "Redefinir a seção Trabalhando para o padrão",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "Confirmações",
+   "4eb6ec087020ac5a": "Redefinir a confirmação ao desafixar para o padrão",
+   "9bbc5272ef9e9c14": "Confirmar ao desafixar threads",
+@@ -21657,19 +21670,11 @@
+     ]
+   ],
+   "537e46319d96bb6d": [["share"], " dos tokens · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "Tokens processados por hora",
+-  "f1c45cccbcfd7a51": "Custo por hora",
+-  "0c581a229e4b9f18": "Tokens processados por dia",
+-  "49d64133cd934a93": "Custo por dia",
+   "1970dd579f8318a4": "Tokens processados",
+   "30337227be32fc13": "Entrada em cache",
+   "75c9bfc379dc7215": "Entrada sem cache",
+   "4d2f2a8680252882": "Saída",
+   "3871b65032981a52": "Economia com cache",
+-  "d31a081b889a9bd7": "Detalhamento do uso",
+-  "867635f7b1a0258b": "Hora",
+-  "1a0bf0162853daed": "Dia",
+-  "0aa37dcd9bafb7d8": "Detalhamento do uso por tempo",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": [
+@@ -21713,18 +21718,12 @@
+   ],
+   "6753deea17e91bf5": "Uso compartilhado do ChatGPT",
+   "b3481abb98960bd9": "Totais",
+-  "8a86175b5560c0b4": "Detalhamento",
+-  "f144193ca84271f5": "Custo",
+-  "fc41173bcd7495a4": "Participação",
+-  "b4ae29a86f8a6ade": "Tokens",
+-  "49c4cd88ca4d260a": "Nenhuma atividade nesta janela.",
+-  "0a492183a4c7bb3d": "Sem preço",
+-  "7853bd9e23f25bb6": "Total",
+   "873ae13250e5bc5c": "Todos os ambientes",
+   "e051bdc6c63a0b4b": "Nenhum ambiente conectado.",
+   "b11af3f3da3d494e": "Os totais são parciais enquanto os ambientes selecionados são verificados.",
+   "8062808b87ce6032": "Preços dos modelos",
+   "cf5409d12fc3f53b": "Todos os provedores",
++  "8a86175b5560c0b4": "Detalhamento",
+   "624edfb10567d447": "Preços não carregados",
+   "2614b8d802282577": "Acesso somente leitura",
+   "2ffd304d8c1d42b1": "Informe o ID de um modelo.",
+@@ -21770,10 +21769,6 @@
+       "v": "v"
+     }
+   ],
+-  "5ea59c69eab27009": "Tokens processados por hora, por provedor",
+-  "c11edf3b18611877": "Custo por hora, por provedor",
+-  "b29c533ced7a7884": "Tokens processados por dia, por provedor",
+-  "5785fd3d7b2b3e8d": "Custo por dia, por provedor",
+   "5012753505e77a68": "Entrada",
+   "28b61d66af6934a2": "Leitura de cache",
+   "8a51da6d48b38844": "Gravação de cache",
+@@ -21796,6 +21791,7 @@
+   "31d67745f32ff01e": "7 dias",
+   "034099202926ab1d": "30 dias",
+   "c641e18bae73f231": "90 dias",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "Sair sem salvar? Suas alterações neste arquivo serão perdidas.",
+   "b2b0196ed100a298": "Alterações não salvas",
+   "e2c568e32501dd8e": "Salvo e em execução",
+diff --git a/apps/web/src/i18n/translations/ru.json b/apps/web/src/i18n/translations/ru.json
+index ef4a1a005f..f6253f3045 100644
+--- a/apps/web/src/i18n/translations/ru.json
++++ b/apps/web/src/i18n/translations/ru.json
+@@ -9140,6 +9140,7 @@
+     " идут от вашего логина с более низким лимитом."
+   ],
+   "00170ec99e166656": "Установить",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "Копировать",
+   "c5fc2d75a8e09dbd": "Путь",
+   "e33e526a47f7ef55": "Ветку",
+@@ -9156,6 +9157,7 @@
+   "3c857a9759c68dc6": "Генерация…",
+   "a63790d180d14271": "Сгенерировать название заново",
+   "9d28d58651b90271": "Отметить непрочитанным",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "Переместить в проект…",
+   "73b1134b02efda15": "Продолжить на другой машине…",
+   "c3f232dde5df8094": "Показать все проекты",
+@@ -9165,6 +9167,7 @@
+   "b342eb56e62beedd": "Как в настройках",
+   "8f769eaef1b7d7e8": "Никогда",
+   "1f8bf7d711574275": "Тред",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "ID треда",
+   "875235e18aff9e7e": "Архивировать тред",
+   "22cdd22bba830acc": "Удалить",
+@@ -9451,6 +9454,7 @@
+   "540d71acaee1e158": "T3 Code не удалось открыть новый тред.",
+   "6e01e12de3f3f856": "Эта машина не может начинать треды без проекта.",
+   "2154e532c4f5d9e7": "Запуск разбора проблемы…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "Действия с тредом недоступны",
+   "26510fdbb3f18bcb": "Этот тред ещё не загрузился.",
+   "bc7f37aa902e403d": "Нельзя архивировать, пока провайдер активен.",
+@@ -11414,6 +11418,8 @@
+   "0f8308bcf13f9677": "Открыть передачу контекста в этом чате",
+   "f1026d907399cab9": "Открыть субагента",
+   "6742274b2a6874d7": "Открыть родительского агента в этом чате",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "Открыть ответвление в этом чате",
+   "d953677bb0d9bf59": "Открыть родительский тред в этом чате",
+   "9700c9049eca60f7": "Связанные треды",
+@@ -11431,12 +11437,15 @@
+   "a5e8accd9ab1ecdd": "Не удалось влить обратно",
+   "23d9cb78e50a71b5": "Не удалось отключить сеанс агента",
+   "4366cec76d6e7174": "Не удалось остановить субагента",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "Не удалось остановить воркфлоу",
+   "7816664d19416de2": ["Влить обратно в ", ["parentTitle"]],
+   "4573882893fc6858": "Влить обратно в исходную беседу",
+   "7de8abc5df9004cc": "Завершите запуск в этом ответвлении, прежде чем вливать его обратно",
+   "3e43ba38dc317506": ["Влить эту беседу обратно в ", ["parentTitle"]],
+   "74a75caba8d196d3": "Влить эту беседу обратно в исходную",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["Остановить субагента ", ["threadTitle"]],
+   "010274c4de338057": ["Родословная · выполняется: ", ["runningCount"]],
+   "205aebd39280171b": "Родословная",
+@@ -18298,6 +18307,7 @@
+   "186789c94ac9930b": "Использование: период: 7 дней",
+   "c84b603e23d52495": "Использование: период: 30 дней",
+   "503511783615a85c": "Использование: период: 90 дней",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "Открыть закрытую вкладку",
+   "e18fd44f484b3828": "Предпросмотр: фокус на URL",
+   "12d674360d35e41c": "Предпросмотр: поиск на странице",
+@@ -19947,6 +19957,9 @@
+   "dc07aa37cbf0c321": "Группировка проектов",
+   "2d56fec612cd7754": "Сбросить порядок проектов к значению по умолчанию",
+   "a5169b903d6a9126": "Сбросить раздел «В работе» к значению по умолчанию",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "Подтверждения",
+   "4eb6ec087020ac5a": "Сбросить подтверждение открепления к значению по умолчанию",
+   "9bbc5272ef9e9c14": "Подтверждать открепление тредов",
+@@ -23110,19 +23123,11 @@
+     ]
+   ],
+   "537e46319d96bb6d": [["share"], " токенов · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "Обработанные токены по часам",
+-  "f1c45cccbcfd7a51": "Стоимость по часам",
+-  "0c581a229e4b9f18": "Обработанные токены по дням",
+-  "49d64133cd934a93": "Стоимость по дням",
+   "1970dd579f8318a4": "Обработанные токены",
+   "30337227be32fc13": "Кешированный ввод",
+   "75c9bfc379dc7215": "Некешированный ввод",
+   "4d2f2a8680252882": "Вывод",
+   "3871b65032981a52": "Экономия на кеше",
+-  "d31a081b889a9bd7": "Разбивка использования",
+-  "867635f7b1a0258b": "Час",
+-  "1a0bf0162853daed": "День",
+-  "0aa37dcd9bafb7d8": "Разбивка использования по времени",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": [
+@@ -23170,18 +23175,12 @@
+   ],
+   "6753deea17e91bf5": "Общее использование ChatGPT",
+   "b3481abb98960bd9": "Итоги",
+-  "8a86175b5560c0b4": "Разбивка",
+-  "f144193ca84271f5": "Стоимость",
+-  "fc41173bcd7495a4": "Доля",
+-  "b4ae29a86f8a6ade": "Токены",
+-  "49c4cd88ca4d260a": "Нет активности в этом окне.",
+-  "0a492183a4c7bb3d": "Без цены",
+-  "7853bd9e23f25bb6": "Всего",
+   "873ae13250e5bc5c": "Все окружения",
+   "e051bdc6c63a0b4b": "Нет подключённых окружений.",
+   "b11af3f3da3d494e": "Итоги неполные, пока выбранные окружения сканируются.",
+   "8062808b87ce6032": "Цены моделей",
+   "cf5409d12fc3f53b": "Все провайдеры",
++  "8a86175b5560c0b4": "Разбивка",
+   "624edfb10567d447": "Цены не загружены",
+   "2614b8d802282577": "Доступ только для чтения",
+   "2ffd304d8c1d42b1": "Введите ID модели.",
+@@ -23227,10 +23226,6 @@
+       "v": "v"
+     }
+   ],
+-  "5ea59c69eab27009": "Обработанные токены по часам и провайдерам",
+-  "c11edf3b18611877": "Стоимость по часам и провайдерам",
+-  "b29c533ced7a7884": "Обработанные токены по дням и провайдерам",
+-  "5785fd3d7b2b3e8d": "Стоимость по дням и провайдерам",
+   "5012753505e77a68": "Ввод",
+   "28b61d66af6934a2": "Чтение кеша",
+   "8a51da6d48b38844": "Запись кеша",
+@@ -23253,6 +23248,7 @@
+   "31d67745f32ff01e": "7 дней",
+   "034099202926ab1d": "30 дней",
+   "c641e18bae73f231": "90 дней",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "Уйти без сохранения? Изменения в этом файле будут потеряны.",
+   "b2b0196ed100a298": "Несохранённые изменения",
+   "e2c568e32501dd8e": "Сохранено и работает",
+diff --git a/apps/web/src/i18n/translations/sv.json b/apps/web/src/i18n/translations/sv.json
+index f877634aa8..5b945c463d 100644
+--- a/apps/web/src/i18n/translations/sv.json
++++ b/apps/web/src/i18n/translations/sv.json
+@@ -8275,6 +8275,7 @@
+     " använder din egen inloggning och dess lägre hastighetsgräns."
+   ],
+   "00170ec99e166656": "Installera",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "Kopiera",
+   "c5fc2d75a8e09dbd": "Sökväg",
+   "e33e526a47f7ef55": "Gren",
+@@ -8291,6 +8292,7 @@
+   "3c857a9759c68dc6": "Genererar om…",
+   "a63790d180d14271": "Generera om titel",
+   "9d28d58651b90271": "Markera som oläst",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "Flytta till projekt…",
+   "73b1134b02efda15": "Fortsätt på en annan dator…",
+   "c3f232dde5df8094": "Visa alla projekt",
+@@ -8300,6 +8302,7 @@
+   "b342eb56e62beedd": "Följ inställningarna",
+   "8f769eaef1b7d7e8": "Aldrig",
+   "1f8bf7d711574275": "Tråd",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "Tråd-ID",
+   "875235e18aff9e7e": "Arkivera tråd",
+   "22cdd22bba830acc": "Ta bort",
+@@ -8564,6 +8567,7 @@
+   "540d71acaee1e158": "T3 Code kunde inte öppna en ny tråd.",
+   "6e01e12de3f3f856": "Den här datorn kan inte starta trådar utan ett projekt.",
+   "2154e532c4f5d9e7": "Startar felsökning…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "Trådåtgärder är inte tillgängliga",
+   "26510fdbb3f18bcb": "Den här tråden har inte lästs in än.",
+   "bc7f37aa902e403d": "Kan inte arkivera medan leverantören är aktiv.",
+@@ -10476,6 +10480,8 @@
+   "0f8308bcf13f9677": "Öppna kontextöverföringen i den här chatten",
+   "f1026d907399cab9": "Öppna subagent",
+   "6742274b2a6874d7": "Öppna den överordnade agenten i den här chatten",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "Öppna forken i den här chatten",
+   "d953677bb0d9bf59": "Öppna den överordnade tråden i den här chatten",
+   "9700c9049eca60f7": "Relaterade trådar",
+@@ -10493,12 +10499,15 @@
+   "a5e8accd9ab1ecdd": "Kunde inte merga tillbaka",
+   "23d9cb78e50a71b5": "Kunde inte koppla från agentsessionen",
+   "4366cec76d6e7174": "Kunde inte stoppa subagenten",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "Kunde inte stoppa arbetsflödet",
+   "7816664d19416de2": ["Merga tillbaka till ", ["parentTitle"]],
+   "4573882893fc6858": "Merga tillbaka till källkonversationen",
+   "7de8abc5df9004cc": "Slutför en körning i den här forken innan du mergar tillbaka den",
+   "3e43ba38dc317506": ["Merga tillbaka den här konversationen till ", ["parentTitle"]],
+   "74a75caba8d196d3": "Merga tillbaka den här konversationen till källan",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["Stoppa subagenten ", ["threadTitle"]],
+   "010274c4de338057": ["Härkomst · ", ["runningCount"], " körs"],
+   "205aebd39280171b": "Härkomst",
+@@ -16983,6 +16992,7 @@
+   "186789c94ac9930b": "Användning: period: 7 dagar",
+   "c84b603e23d52495": "Användning: period: 30 dagar",
+   "503511783615a85c": "Användning: period: 90 dagar",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "Öppna stängd flik igen",
+   "e18fd44f484b3828": "Förhandsvisning: fokusera URL",
+   "12d674360d35e41c": "Förhandsvisning: sök på sidan",
+@@ -18576,6 +18586,9 @@
+   "dc07aa37cbf0c321": "Projektgruppering",
+   "2d56fec612cd7754": "Återställ projektordning till standard",
+   "a5169b903d6a9126": "Återställ avsnittet Arbetar till standard",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "Bekräftelser",
+   "4eb6ec087020ac5a": "Återställ bekräftelse vid lossning till standard",
+   "9bbc5272ef9e9c14": "Bekräfta lossning av trådar",
+@@ -21511,19 +21524,11 @@
+   "5966626a3cd05f14": "Detaljer om användning utan pris",
+   "a9f93d88f46da966": [["share"], " av kostnaden · ", ["tokens"], " token"],
+   "537e46319d96bb6d": [["share"], " av token · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "Bearbetade token per timme",
+-  "f1c45cccbcfd7a51": "Kostnad per timme",
+-  "0c581a229e4b9f18": "Bearbetade token per dag",
+-  "49d64133cd934a93": "Kostnad per dag",
+   "1970dd579f8318a4": "Bearbetade token",
+   "30337227be32fc13": "Cachad indata",
+   "75c9bfc379dc7215": "Ej cachad indata",
+   "4d2f2a8680252882": "Utdata",
+   "3871b65032981a52": "Cachebesparingar",
+-  "d31a081b889a9bd7": "Användningsfördelning",
+-  "867635f7b1a0258b": "Timme",
+-  "1a0bf0162853daed": "Dag",
+-  "0aa37dcd9bafb7d8": "Användningsfördelning över tid",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": ["Räknas en gång för miljöer som delar en transkriptkatalog: ", ["sources"]],
+@@ -21564,18 +21569,12 @@
+   ],
+   "6753deea17e91bf5": "Delad användning i ChatGPT",
+   "b3481abb98960bd9": "Totalt",
+-  "8a86175b5560c0b4": "Fördelning",
+-  "f144193ca84271f5": "Kostnad",
+-  "fc41173bcd7495a4": "Andel",
+-  "b4ae29a86f8a6ade": "Token",
+-  "49c4cd88ca4d260a": "Ingen aktivitet i det här fönstret.",
+-  "0a492183a4c7bb3d": "Utan pris",
+-  "7853bd9e23f25bb6": "Totalt",
+   "873ae13250e5bc5c": "Alla miljöer",
+   "e051bdc6c63a0b4b": "Inga miljöer anslutna.",
+   "b11af3f3da3d494e": "Summorna är ofullständiga medan valda miljöer genomsöks.",
+   "8062808b87ce6032": "Modellpriser",
+   "cf5409d12fc3f53b": "Alla leverantörer",
++  "8a86175b5560c0b4": "Fördelning",
+   "624edfb10567d447": "Priserna har inte lästs in",
+   "2614b8d802282577": "Skrivskyddad åtkomst",
+   "2ffd304d8c1d42b1": "Ange ett modell-id.",
+@@ -21621,10 +21620,6 @@
+       "v": "v"
+     }
+   ],
+-  "5ea59c69eab27009": "Bearbetade token per timme per leverantör",
+-  "c11edf3b18611877": "Kostnad per timme per leverantör",
+-  "b29c533ced7a7884": "Bearbetade token per dag per leverantör",
+-  "5785fd3d7b2b3e8d": "Kostnad per dag per leverantör",
+   "5012753505e77a68": "Indata",
+   "28b61d66af6934a2": "Cacheläsning",
+   "8a51da6d48b38844": "Cacheskrivning",
+@@ -21647,6 +21642,7 @@
+   "31d67745f32ff01e": "7 dagar",
+   "034099202926ab1d": "30 dagar",
+   "c641e18bae73f231": "90 dagar",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "Lämna utan att spara? Dina ändringar i filen går förlorade.",
+   "b2b0196ed100a298": "Osparade ändringar",
+   "e2c568e32501dd8e": "Sparad och körs",
+diff --git a/apps/web/src/i18n/translations/zh.json b/apps/web/src/i18n/translations/zh.json
+index d3ad65a5fa..855c54d1e1 100644
+--- a/apps/web/src/i18n/translations/zh.json
++++ b/apps/web/src/i18n/translations/zh.json
+@@ -7588,6 +7588,7 @@
+     " 的 GitHub 请求会使用你自己的登录身份，受较低的速率限制。"
+   ],
+   "00170ec99e166656": "安装",
++  "bc3081622d754cb0": "Wait for it to finish or stop it first",
+   "6a8b89b94e69fc3b": "复制",
+   "c5fc2d75a8e09dbd": "路径",
+   "e33e526a47f7ef55": "分支",
+@@ -7604,6 +7605,7 @@
+   "3c857a9759c68dc6": "正在重新生成…",
+   "a63790d180d14271": "重新生成标题",
+   "9d28d58651b90271": "标为未读",
++  "c2dfef76d41696fa": "Pop out to top level",
+   "37217296b2d03faf": "移至项目…",
+   "73b1134b02efda15": "在另一台机器上继续…",
+   "c3f232dde5df8094": "显示所有项目",
+@@ -7613,6 +7615,7 @@
+   "b342eb56e62beedd": "跟随设置",
+   "8f769eaef1b7d7e8": "从不",
+   "1f8bf7d711574275": "会话",
++  "32ba0349629e3705": "Thread as Markdown",
+   "53f81ff92ff07943": "会话 ID",
+   "875235e18aff9e7e": "归档会话",
+   "22cdd22bba830acc": "删除",
+@@ -7846,6 +7849,7 @@
+   "540d71acaee1e158": "T3 Code 无法打开新会话。",
+   "6e01e12de3f3f856": "本机没有项目就无法启动会话。",
+   "2154e532c4f5d9e7": "正在开始问题排查…",
++  "822c9bd1468ccea8": "Failed to pop out thread",
+   "73a5d7d37a9886ae": "会话操作不可用",
+   "26510fdbb3f18bcb": "此会话尚未加载。",
+   "bc7f37aa902e403d": "提供方仍在运行时无法归档。",
+@@ -9675,6 +9679,8 @@
+   "0f8308bcf13f9677": "在此对话中打开上下文转移",
+   "f1026d907399cab9": "打开子智能体",
+   "6742274b2a6874d7": "在此对话中打开父智能体",
++  "ea5212bf93f90549": "Popped out",
++  "fa2776f385c68f3f": "Former parent",
+   "2f99392641dd648d": "在此对话中打开分叉",
+   "d953677bb0d9bf59": "在此对话中打开父会话",
+   "9700c9049eca60f7": "相关会话",
+@@ -9688,12 +9694,15 @@
+   "a5e8accd9ab1ecdd": "无法合并回去",
+   "23d9cb78e50a71b5": "无法断开智能体会话",
+   "4366cec76d6e7174": "无法停止子智能体",
++  "f043b62d904321fd": "Could not pop out thread",
+   "82da957e7e4f0b27": "无法停止工作流",
+   "7816664d19416de2": ["合并回 ", ["parentTitle"]],
+   "4573882893fc6858": "合并回原对话",
+   "7de8abc5df9004cc": "请先在这个分叉中完成一次运行，再合并回去",
+   "3e43ba38dc317506": ["将此对话合并回 ", ["parentTitle"]],
+   "74a75caba8d196d3": "把这段对话合并回原对话",
++  "0445ef25c6ee2234": ["Pop out ", ["threadTitle"], " to top level"],
++  "10c414d7137575ec": "Pop out to top level. Wait for it to finish or stop it first.",
+   "70072b424c800470": ["停止子智能体 ", ["threadTitle"]],
+   "010274c4de338057": ["会话关系 · ", ["runningCount"], " 个运行中"],
+   "205aebd39280171b": "会话关系",
+@@ -15879,6 +15888,7 @@
+   "186789c94ac9930b": "用量：时段：7 天",
+   "c84b603e23d52495": "用量：时段：30 天",
+   "503511783615a85c": "用量：时段：90 天",
++  "16d641702b7cfe51": "Usage: Period: All time",
+   "b9dfc7a0e0eda610": "重新打开已关闭的标签页",
+   "e18fd44f484b3828": "预览：聚焦 URL",
+   "12d674360d35e41c": "预览：在页面上查找",
+@@ -17414,6 +17424,9 @@
+   "dc07aa37cbf0c321": "项目分组",
+   "2d56fec612cd7754": "重置项目排序为默认值",
+   "a5169b903d6a9126": "重置“运行中”分区为默认值",
++  "5dcc4a91add78023": "Show larger project icons in sidebar thread rows.",
++  "269ad29907cd7bfb": "Reset large project icons to default",
++  "e4ce33b1872f91bb": "Large project icons",
+   "3ab816eed991790d": "确认操作",
+   "4eb6ec087020ac5a": "重置取消置顶确认为默认值",
+   "9bbc5272ef9e9c14": "确认取消置顶会话",
+@@ -20202,19 +20215,11 @@
+   "5966626a3cd05f14": "未定价用量的详情",
+   "a9f93d88f46da966": ["占费用的 ", ["share"], " · ", ["tokens"], " token"],
+   "537e46319d96bb6d": ["占 token 的 ", ["share"], " · ", ["cost"]],
+-  "68fe54fc4a6d82fb": "每小时处理的 token",
+-  "f1c45cccbcfd7a51": "每小时费用",
+-  "0c581a229e4b9f18": "每天处理的 token",
+-  "49d64133cd934a93": "每天费用",
+   "1970dd579f8318a4": "处理的 token",
+   "30337227be32fc13": "缓存的输入",
+   "75c9bfc379dc7215": "未缓存的输入",
+   "4d2f2a8680252882": "输出",
+   "3871b65032981a52": "缓存节省",
+-  "d31a081b889a9bd7": "用量明细",
+-  "867635f7b1a0258b": "小时",
+-  "1a0bf0162853daed": "天",
+-  "0aa37dcd9bafb7d8": "按时间的用量明细",
+   "fc2d533acaa3c986": " (totals include its last reported usage)",
+   "c6f8c3b8376b2b72": " (excluded from totals)",
+   "59e2cb8caa77614c": ["在共享同一转写目录的环境间只计一次：", ["sources"]],
+@@ -20253,18 +20258,12 @@
+   ],
+   "6753deea17e91bf5": "ChatGPT 共享用量",
+   "b3481abb98960bd9": "总计",
+-  "8a86175b5560c0b4": "明细",
+-  "f144193ca84271f5": "费用",
+-  "fc41173bcd7495a4": "占比",
+-  "b4ae29a86f8a6ade": "token",
+-  "49c4cd88ca4d260a": "此时间范围内没有活动。",
+-  "0a492183a4c7bb3d": "未定价",
+-  "7853bd9e23f25bb6": "总计",
+   "873ae13250e5bc5c": "所有环境",
+   "e051bdc6c63a0b4b": "未连接任何环境。",
+   "b11af3f3da3d494e": "选中的环境仍在扫描，总计暂不完整。",
+   "8062808b87ce6032": "模型价格",
+   "cf5409d12fc3f53b": "所有提供方",
++  "8a86175b5560c0b4": "明细",
+   "624edfb10567d447": "价格未加载",
+   "2614b8d802282577": "只读权限",
+   "2ffd304d8c1d42b1": "请输入模型 ID。",
+@@ -20310,10 +20309,6 @@
+       "v": "v"
+     }
+   ],
+-  "5ea59c69eab27009": "按提供方统计的每小时处理 token",
+-  "c11edf3b18611877": "按提供方统计的每小时费用",
+-  "b29c533ced7a7884": "按提供方统计的每日处理 token",
+-  "5785fd3d7b2b3e8d": "按提供方统计的每日费用",
+   "5012753505e77a68": "输入",
+   "28b61d66af6934a2": "缓存读取",
+   "8a51da6d48b38844": "缓存写入",
+@@ -20333,6 +20328,7 @@
+   "31d67745f32ff01e": "7 天",
+   "034099202926ab1d": "30 天",
+   "c641e18bae73f231": "90 天",
++  "3ab4f889a53e08cf": "All time",
+   "ce090394867122c2": "不保存就离开？对此文件的更改将丢失。",
+   "b2b0196ed100a298": "未保存的更改",
+   "e2c568e32501dd8e": "已保存并生效",
+diff --git a/apps/web/src/state/usage.ts b/apps/web/src/state/usage.ts
+index 1151fda5f9..7f39d9e988 100644
+--- a/apps/web/src/state/usage.ts
++++ b/apps/web/src/state/usage.ts
+@@ -101,7 +101,11 @@ export const usageByWindowAtom = Atom.family((windowKey: string) =>
+             : result._tag === "Failure"
+               ? m(msg("This environment could not report usage."))
+               : !isConnected && !isConnecting && phase !== "reconnecting" && summary !== null
+-                ? m(msg("This environment is not connected. Totals include its last reported usage."))
++                ? m(
++                    msg(
++                      "This environment is not connected. Totals include its last reported usage.",
++                    ),
++                  )
+                 : null,
+         summary,
+       });

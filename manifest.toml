@@ -439,6 +439,7 @@ summary = "Snooze options for N days from today at a set time"
 [[entry]]
 branch = "fork:t3code/main/usage-refresh-contrast"
 summary = "Keep reported Usage readable while other environments scan"
+fixup = "patches/i18n-catalogs-regenerated.patch"
 
 [[exclude]]
 pr = 32608
