@@ -8,6 +8,7 @@
       "t3code/main/agent-profiles": "6945bdabbf718ab05590641c6b7110150e215c90",
       "t3code/main/agent-verification": "fce8e406bd6ac25a888d441a17358aef30186e2e",
       "t3code/main/android-intents": "7da85c5762d3827ef3449e80d52ff9e080945686",
+      "t3code/main/antigravity-account-email": "736cb851c745d18f29e03719d2ff7d4d9d337695",
       "t3code/main/assembly-update-notice": "39061a7a5f18112f57ae41dfcb1803edf3c543d9",
       "t3code/main/client-environment-suite": "ceb2892253b75a46954bf214a1978006864737f2",
       "t3code/main/client-storage-separation": "797a7148dca31be32caac1977f48182cabf58140",
@@ -68,15 +69,15 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-03T03:22:38.158981184+00:00",
+    "generated": "2026-12-03T10:02:05.554323120+00:00",
     "base": "4fec70c4ba9af6a764d0bad1c9029cc6c032f975",
-    "commit": "daf5df2f2d9bd671a2f9c47e47d96e161ef0f7a2",
-    "pre_provenance_commit": "04d4239709a1df043163b748e76d1ed6050e7371",
-    "tree": "39f3b4910207a977bfe3d8d6aa00647146ef48ed",
-    "built_tree": "e57d239ce8aa2bbae7949d29899136a367b71c77",
-    "previous_tree": "90f8a206cb8176c4d8ddf5f677bc59a0f38c7bbb",
+    "commit": "92f75504d73c1c3dcc66e260e5a27a403844b9aa",
+    "pre_provenance_commit": "2f8741cb45bd0e43653145c3882803222b5a7dc2",
+    "tree": "e023bf9663b4a00643eeddc87e291c7eccd7a86b",
+    "built_tree": "54c7ae215768d9d683d2ba683c39d83ba356f63b",
+    "previous_tree": "39f3b4910207a977bfe3d8d6aa00647146ef48ed",
     "tree_changed": true,
-    "conflicts": 23,
+    "conflicts": 0,
     "manifest_entries": [
       {
         "name": "t3code/main/pr-4257",
@@ -453,6 +454,12 @@
         "source": "fork:t3code/main/usage-refresh-contrast",
         "pin": "e0d99dbdd2b8457edf04e62a4089f70187964ef4",
         "fixup": "175bf4b1d37f2cc8b9fe6e027ae13ef52b5e648a"
+      },
+      {
+        "name": "t3code/main/antigravity-account-email",
+        "kind": "branch",
+        "source": "fork:t3code/main/antigravity-account-email",
+        "pin": "736cb851c745d18f29e03719d2ff7d4d9d337695"
       }
     ],
     "results": [
@@ -1026,6 +1033,13 @@
           "9cbe676d17ebed356693283b50c26185d35d3e1c"
         ],
         "fixup": "175bf4b1d37f2cc8b9fe6e027ae13ef52b5e648a"
+      },
+      {
+        "name": "t3code/main/antigravity-account-email",
+        "oid": "736cb851c745d18f29e03719d2ff7d4d9d337695",
+        "status": "merged",
+        "conflicted": false,
+        "resolutions": []
       }
     ]
   }

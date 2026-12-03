@@ -441,6 +441,14 @@ branch = "fork:t3code/main/usage-refresh-contrast"
 summary = "Keep reported Usage readable while other environments scan"
 fixup = "patches/i18n-catalogs-regenerated.patch"
 
+# Reads id_token_email from the instance's antigravity-oauth-token file into
+# provider.auth.email so Usage -> Limits deduplicates Antigravity across hosts
+# and instances sharing a Google account, and clears limits on account switches.
+[[entry]]
+branch = "fork:t3code/main/antigravity-account-email"
+summary = "Populate Antigravity auth email so Usage Limits deduplicates across hosts"
+note = "Workaround for pingdotgg/t3code#47957 while #38097 remains un-rebased; drop once upstream populates Antigravity auth.email."
+
 [[exclude]]
 pr = 32608
 reason = "Closed upstream in favor of #29116, which is carried instead (same desktop wake delivery plus unlock and a post-wake retry)."
