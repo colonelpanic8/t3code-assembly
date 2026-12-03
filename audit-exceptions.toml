@@ -88,15 +88,15 @@ reason = "Inherited from usage-breakdowns through this stacked branch: the six l
 
 [[exception]]
 entry = "t3code/main/mobile-settings-feed"
-missing_count = 9
-missing_sha256 = "17f5b82d52b8d7a2f96eff23c6ec1d42b554c58a540327f9178c6810a38eef5e"
-reason = "Inherited unchanged from mobile-tailscale-fleet, which this branch is stacked on (the same missing-line set): Inherited from managed-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. Since managed-peer-links accepts a fleet enrollment credential as a link's pairing code, it rewrites the EnvironmentAuth assertion that consumeMcpApprovalCode rejects the credential with not_a_pairing_code into two accepted consumeMcpApprovalCode calls. PairingGrantStore's redeemFleetEnrollment call is present, split across lines and also passing upstream's requiredScopes. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
+missing_count = 20
+missing_sha256 = "993df208fc5861fe1d749d6ad8ed88863101e9ec7e04bc2fa6d5ffa78ef4d5cb"
+reason = "Inherited unchanged from mobile-tailscale-fleet, which this branch is stacked on (the same missing-line set): Inherited from managed-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. Since managed-peer-links accepts a fleet enrollment credential as a link's pairing code, it rewrites the EnvironmentAuth assertion that consumeMcpApprovalCode rejects the credential with not_a_pairing_code into two accepted consumeMcpApprovalCode calls. PairingGrantStore's redeemFleetEnrollment call is present, split across lines and also passing upstream's requiredScopes. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions. The branch also carries managed-fleet's pre-tagged-template SavedEnvironmentRows strings (Off, Restarting, Routes and route counts, Switch on/off, Client not supported, Managed by system configuration, Removing) and the QR alert; the assembled tree has managed-fleet's tagged-template versions, and show-connected-server-versions replaces the mismatched-version code with a version shown for every connected environment."
 
 [[exception]]
 entry = "t3code/main/usage-host-accounts"
-missing_count = 3
-missing_sha256 = "4fa0ba5ec83df328ffab972b4ff37bd9701462da004fbc6313cdc86758afc073"
-reason = "Inherited from usage-breakdowns through this stacked branch: usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The chart-scale test passes the cost precision explicitly."
+missing_count = 6
+missing_sha256 = "49e9ec5c04972ceca390c5e15b5241a9356518c8ab7c24b3bb21933b17588a69"
+reason = "Inherited from usage-breakdowns through this stacked branch: usage-chart-provider-toggle passes the chart `plottedSeries` (the series without toggled-off providers) in place of `series={chartSeries}`; the breakdown table still receives chartSeries. mobile-usage-breakdowns adds an optional locale to formatMonthShort and preserves the original month label by default. The chart-scale test passes the cost precision explicitly. The formatter wraps the hours spread in UsageBreakdownTable and niceScale's signature, and the window label's days[0] fallback sits inside the tagged-template gt call."
 
 [[exception]]
 entry = "t3code/main/mobile-usage-breakdowns"
@@ -109,3 +109,33 @@ entry = "t3code/main/managed-peer-links"
 missing_count = 5
 missing_sha256 = "77a060fa1cb1f975e0533fd226257bfb474c7ad38f90de202298a21ddca218bd"
 reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
+
+[[exception]]
+entry = "4324"
+missing_count = 3
+missing_sha256 = "5733598224dfd2d4095ac2e012a6a412de4207da8bc8f9d0c799968872f464e2"
+reason = "Upstream moved i18n to tagged templates, so the assembled tree carries these messages as gt`…`/msg`…` (the merge with upstream converted them); the large project icons row keeps its description, reset label and switch label."
+
+[[exception]]
+entry = "4318"
+missing_count = 1
+missing_sha256 = "36f3e534039337dd9947bbd2d589f52fd0995951d41e7f084e960e2f09170b71"
+reason = "The formatter joins appAtomRegistry.refresh(environmentThreadStateAtom(...)) onto one line; the refresh is unchanged."
+
+[[exception]]
+entry = "t3code/main/usage-summary-cache"
+missing_count = 1
+missing_sha256 = "8f509692738fe46432bf56982cb9456d3c2b5c387ccb46f98aa6566a25635a1c"
+reason = "The formatter wraps the disconnected-with-cached-totals message, m(msg(...)), across lines in usage.ts; the message is unchanged."
+
+[[exception]]
+entry = "t3code/main/mobile-usage-summary-cache"
+missing_count = 1
+missing_sha256 = "8f509692738fe46432bf56982cb9456d3c2b5c387ccb46f98aa6566a25635a1c"
+reason = "Inherited from usage-summary-cache: the formatter wraps the disconnected-with-cached-totals message, m(msg(...)), across lines in usage.ts; the message is unchanged."
+
+[[exception]]
+entry = "t3code/main/sidebar-one-time-schedules"
+missing_count = 1
+missing_sha256 = "90d3f25ef48f68c51a1d6318ac1b89dedbeabd440f99c584e0928562a37d5efc"
+reason = "Upstream moved i18n to tagged templates, so the assembled tree carries these messages as gt`…`/msg`…` (the merge with upstream converted them); the Scheduled tasks label is gt`Scheduled tasks`."
