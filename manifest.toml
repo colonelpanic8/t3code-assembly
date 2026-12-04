@@ -449,6 +449,13 @@ branch = "fork:t3code/main/antigravity-account-email"
 summary = "Populate Antigravity auth email so Usage Limits deduplicates across hosts"
 note = "Workaround for pingdotgg/t3code#47957 while #38097 remains un-rebased; drop once upstream populates Antigravity auth.email."
 
+# Desktop pops server-browser tabs out into a real floating window instead of
+# video Picture-in-Picture, so Take control works from the pop-out.
+[[entry]]
+branch = "fork:t3code/main/desktop-interactive-popout"
+summary = "Interactive pop-out window for server browser tabs on desktop"
+note = "Fixes pingdotgg/t3code#48551. On Linux the window keeps Chromium's \"Picture in picture\" title so Hyprland's PiP rule floats and pins it."
+
 [[exclude]]
 pr = 32608
 reason = "Closed upstream in favor of #29116, which is carried instead (same desktop wake delivery plus unlock and a post-wake retry)."

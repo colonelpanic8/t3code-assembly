@@ -17,6 +17,7 @@
       "t3code/main/copy-thread-markdown": "eadc39c11a0132f1d368784a8c009e54c16d0a2a",
       "t3code/main/declarative-settings": "25d84c4cf9abf90e96786f68cf9cc12e9d237330",
       "t3code/main/desktop-client-location": "c9ac114e907257a6d73efd51e3eaac364f5d8786",
+      "t3code/main/desktop-interactive-popout": "79167b83464f055822e9598dc3cb81f3bb05bbb0",
       "t3code/main/desktop-wake-reconnect": "981e6136e18931051eaeb5ad4d86ada79be2a86f",
       "t3code/main/desktop-window-state": "274a222a747aec1d5d8fb8107b3b053000d4d26f",
       "t3code/main/environment-groups": "fd4825ade6969dae2abb1f6619e8a5ee7634df17",
@@ -69,15 +70,15 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-03T11:10:00.811685044+00:00",
+    "generated": "2026-12-04T03:07:54.440991896+00:00",
     "base": "4fec70c4ba9af6a764d0bad1c9029cc6c032f975",
-    "commit": "a092925f4f73e75a65248c1c978df016294a341b",
-    "pre_provenance_commit": "e211f01bc757889e6ffa3ff1cc45b7f57be98e48",
-    "tree": "975466237466678a9a5ea56862b3ceb04f0dbfae",
-    "built_tree": "915ff2cbeaa2f0fbb7b30784ced7b20452292e16",
-    "previous_tree": "4ae5d47ebbf80d0d02525a816fb31947b0f6b0e5",
+    "commit": "9dd2404e67c8494b95e91ef9aa90ddd0bb560299",
+    "pre_provenance_commit": "9b02f72289d8f043020d9d5ebf828acf12959d24",
+    "tree": "d156b3bfce9a050fdfbee314a7f9d78303725759",
+    "built_tree": "1b797daa3edb6ff8c2021fddd6a691858946643f",
+    "previous_tree": "975466237466678a9a5ea56862b3ceb04f0dbfae",
     "tree_changed": true,
-    "conflicts": 23,
+    "conflicts": 0,
     "manifest_entries": [
       {
         "name": "t3code/main/pr-4257",
@@ -460,6 +461,12 @@
         "kind": "branch",
         "source": "fork:t3code/main/antigravity-account-email",
         "pin": "741e5d515e81b8dd5b22588c125fa70abbef9982"
+      },
+      {
+        "name": "t3code/main/desktop-interactive-popout",
+        "kind": "branch",
+        "source": "fork:t3code/main/desktop-interactive-popout",
+        "pin": "79167b83464f055822e9598dc3cb81f3bb05bbb0"
       }
     ],
     "results": [
@@ -1037,6 +1044,13 @@
       {
         "name": "t3code/main/antigravity-account-email",
         "oid": "741e5d515e81b8dd5b22588c125fa70abbef9982",
+        "status": "merged",
+        "conflicted": false,
+        "resolutions": []
+      },
+      {
+        "name": "t3code/main/desktop-interactive-popout",
+        "oid": "79167b83464f055822e9598dc3cb81f3bb05bbb0",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
