@@ -439,7 +439,6 @@ summary = "Snooze options for N days from today at a set time"
 [[entry]]
 branch = "fork:t3code/main/usage-refresh-contrast"
 summary = "Keep reported Usage readable while other environments scan"
-fixup = "patches/i18n-catalogs-regenerated.patch"
 
 # Reads id_token_email from the instance's antigravity-oauth-token file into
 # provider.auth.email so Usage -> Limits deduplicates Antigravity across hosts
