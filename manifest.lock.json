@@ -4,7 +4,7 @@
     "base": "758c14b397b917d90c09ef0c86db0e12852f5c3f",
     "entries": {
       "show-connected-server-versions": "f4c7ab071a88179c4bec3e08ba830582b8fad293",
-      "t3code/main/about-assembly-build": "17c82bf3c9a661be28aef73f98dbf5996c190c37",
+      "t3code/main/about-assembly-build": "7423b204297c73e5163fde140c838d89ca7153b2",
       "t3code/main/agent-profiles": "8520fad46efd9bd0d1b6d805d503f1821863733b",
       "t3code/main/agent-verification": "7cacae8f619cb8670a16bf1cb5496e67acb44568",
       "t3code/main/android-intents": "9d5bd7b282c54203372e0df6a86bae4f8d606992",
@@ -70,13 +70,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-06T02:15:04.404071375+00:00",
+    "generated": "2026-12-06T02:51:26.527447761+00:00",
     "base": "758c14b397b917d90c09ef0c86db0e12852f5c3f",
-    "commit": "0fe3dbd4cee44fe4c95072e634f32163712ac3b4",
-    "pre_provenance_commit": "c98821baca206faffc1c8a9b0fc7575578f8032e",
-    "tree": "3ccbcc3e0799c072e2ad2f2b2731f1cedc2853f4",
-    "built_tree": "9cac1ad360e2c1f35a8e77f0995d1015edab92ec",
-    "previous_tree": "5f2e3e0069f778d3e93889c7488eebee4763f84f",
+    "commit": "b439ffa33bbc05dac942535486fea3f90cce0dcc",
+    "pre_provenance_commit": "313e45a521cf5ac259727de40634c6cd9fa14e71",
+    "tree": "b437499a45e703e5fe4ca8767363cd87383f1758",
+    "built_tree": "3d40fefb40291686781536d06b876449af2d18b7",
+    "previous_tree": "3ccbcc3e0799c072e2ad2f2b2731f1cedc2853f4",
     "tree_changed": true,
     "conflicts": 24,
     "manifest_entries": [
@@ -403,7 +403,7 @@
         "name": "t3code/main/about-assembly-build",
         "kind": "branch",
         "source": "fork:t3code/main/about-assembly-build",
-        "pin": "17c82bf3c9a661be28aef73f98dbf5996c190c37",
+        "pin": "7423b204297c73e5163fde140c838d89ca7153b2",
         "fixup": "a8ad1379b0df9d5f4c0187f723379aa12bfb9bf9"
       },
       {
@@ -952,15 +952,15 @@
       },
       {
         "name": "t3code/main/about-assembly-build",
-        "oid": "17c82bf3c9a661be28aef73f98dbf5996c190c37",
+        "oid": "7423b204297c73e5163fde140c838d89ca7153b2",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
           "0008c14d7e50e6eeba759a651c69fc91ff199b4e",
           "01ca0ab8bdc2b56c51ccaddd401bc653751ab832",
+          "216663ac3bb5d74aa6092dcf4b29ff7f6df6e0df",
           "31dcf30c576d556eeed857958c65d231f40ac437",
           "33d12e21092c601f3e6322e281adb15c6e610aa5",
-          "33febff5eb315374a8115afcea1e146e7dffef42",
           "3f5cf3c3e8463aa589a123daafcf88db7d1ea900",
           "4ed0f1e8138669d72c2bd0188fd1ee2303eb6d1e",
           "875100f367c07ba5558d8ef36c5c7ed2af432cc8",

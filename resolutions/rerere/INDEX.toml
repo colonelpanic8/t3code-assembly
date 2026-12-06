@@ -15,6 +15,12 @@ recorded = "2026-12-06T01:01:38.276749160+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
+hash = "216663ac3bb5d74aa6092dcf4b29ff7f6df6e0df"
+paths = ["apps/web/src/components/sidebar/SidebarChrome.tsx"]
+recorded = "2026-12-06T02:51:20.627338083+00:00"
+
+[[resolution]]
+entry = "t3code/main/about-assembly-build"
 hash = "31dcf30c576d556eeed857958c65d231f40ac437"
 paths = ["apps/web/src/i18n/translations/sv.json"]
 recorded = "2026-12-06T01:01:38.276749510+00:00"
@@ -24,12 +30,6 @@ entry = "t3code/main/about-assembly-build"
 hash = "33d12e21092c601f3e6322e281adb15c6e610aa5"
 paths = ["apps/web/src/i18n/translations/es.json"]
 recorded = "2026-12-06T01:01:38.276749761+00:00"
-
-[[resolution]]
-entry = "t3code/main/about-assembly-build"
-hash = "33febff5eb315374a8115afcea1e146e7dffef42"
-paths = ["apps/web/src/components/sidebar/SidebarChrome.tsx"]
-recorded = "2026-12-06T01:01:38.276750181+00:00"
 
 [[resolution]]
 entry = "t3code/main/about-assembly-build"
