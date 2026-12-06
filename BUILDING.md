@@ -140,6 +140,15 @@ As soon as the build and syntax gate pass:
    nix build .#nixosConfigurations.ryzen-shine.pkgs.t3code
    ```
 
+   If the pnpm dependency hash is stale, compute each system's value from a
+   clean `git archive` of the assembled commit (never `.worktrees/build`,
+   whose local `node_modules` changes the closure), using that tree's own
+   flake: set the hash to `""` and build `path:<dir>#unwrapped.pnpmDeps`.
+   The aarch64-darwin value must come from a Mac. Consumers must not make
+   the `t3code` input follow their own nixpkgs: the hash depends on the
+   `fetchPnpmDeps` version, so it only matches the flake's pinned nixpkgs.
+   Record both values in `patches/mobile-fleet-pnpm-deps-hash.patch`.
+
 6. Commit the assembly’s manifest, lock, tracked pairs, patches, docs, and
    submodule pin together using explicit paths.
 7. Commit the dotfiles flake pin and lock with explicit paths, preserving
