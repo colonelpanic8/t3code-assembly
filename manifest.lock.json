@@ -1,13 +1,13 @@
 {
   "version": 1,
   "pins": {
-    "base": "2779ec7ad03f80c246a3e9a6cd7a1a16059b8ea8",
+    "base": "758c14b397b917d90c09ef0c86db0e12852f5c3f",
     "entries": {
       "show-connected-server-versions": "f4c7ab071a88179c4bec3e08ba830582b8fad293",
       "t3code/main/about-assembly-build": "17c82bf3c9a661be28aef73f98dbf5996c190c37",
-      "t3code/main/agent-profiles": "289c3543d9b1e1b18e486dbb1dae2c8210fd5d24",
+      "t3code/main/agent-profiles": "8520fad46efd9bd0d1b6d805d503f1821863733b",
       "t3code/main/agent-verification": "7cacae8f619cb8670a16bf1cb5496e67acb44568",
-      "t3code/main/android-intents": "532397fccd45744cb1b661ed85129b2d144fde5a",
+      "t3code/main/android-intents": "9d5bd7b282c54203372e0df6a86bae4f8d606992",
       "t3code/main/antigravity-account-email": "8399fff7e1d6755c5380c949989db1bd36e2f398",
       "t3code/main/assembly-update-notice": "4c79bdd95190a50d3e0b42abd786b5d7e376beb0",
       "t3code/main/client-environment-suite": "e0a4f31c1a14c20c12eee0a3cc04bd17276eb99a",
@@ -57,7 +57,7 @@
       "t3code/main/sidebar-sort-criteria": "ca58c0eed3636c79f9fa036e6ec47cb2fd451666",
       "t3code/main/snooze-day-offsets": "18e953e6d91eb6b56303ffb0d8746a13b46fc525",
       "t3code/main/split-run-context-controls": "9700ed4918849b28820216974921b6a560bd7c78",
-      "t3code/main/thread-pop-out": "bf190b3cf369e42935ed6bc2ca6b8791eca6afed",
+      "t3code/main/thread-pop-out": "c0bbb787feb7e992a2647bf5dbea017a6fbec5c5",
       "t3code/main/typecheck-fixes": "5ccad5440b64c819389070e83273daede0e6ce84",
       "t3code/main/usage-breakdowns": "2bec918d93f7b845334036b7e3ee1b39f3627e32",
       "t3code/main/usage-chart-provider-toggle": "ca7386581c223c85b98ba063e2e6cffc751903d1",
@@ -70,13 +70,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-06T01:13:25.877875308+00:00",
-    "base": "2779ec7ad03f80c246a3e9a6cd7a1a16059b8ea8",
-    "commit": "187daff24a6d0b253f5b0e34fead3c0ae2794935",
-    "pre_provenance_commit": "42c410aa71735151ca8eed542d0f300f18938c0a",
-    "tree": "a4420e0ba3ada6dd3a15c829117da4b1dc8e2c86",
-    "built_tree": "ade4468fe04f94c0b7b1c445cb792c3408ffb513",
-    "previous_tree": "8799858dd8325430c58e15b018a75ea6ea4559d9",
+    "generated": "2026-12-06T02:15:04.404071375+00:00",
+    "base": "758c14b397b917d90c09ef0c86db0e12852f5c3f",
+    "commit": "0fe3dbd4cee44fe4c95072e634f32163712ac3b4",
+    "pre_provenance_commit": "c98821baca206faffc1c8a9b0fc7575578f8032e",
+    "tree": "3ccbcc3e0799c072e2ad2f2b2731f1cedc2853f4",
+    "built_tree": "9cac1ad360e2c1f35a8e77f0995d1015edab92ec",
+    "previous_tree": "5f2e3e0069f778d3e93889c7488eebee4763f84f",
     "tree_changed": true,
     "conflicts": 24,
     "manifest_entries": [
@@ -263,7 +263,7 @@
         "kind": "branch",
         "source": "fork:t3code/main/mobile-tailscale-fleet",
         "pin": "c02317d9a27217948aa57e8cf90734d770b3e76f",
-        "fixup": "3182b142e47f06dbfa8e184d4b74ec5cd3eb969d"
+        "fixup": "e1e986fadb3976a0f5e1429893f30f6131dd9a42"
       },
       {
         "name": "t3code/main/composer-control-shortcuts",
@@ -300,7 +300,7 @@
         "name": "t3code/main/agent-profiles",
         "kind": "branch",
         "source": "fork:t3code/main/agent-profiles",
-        "pin": "289c3543d9b1e1b18e486dbb1dae2c8210fd5d24"
+        "pin": "8520fad46efd9bd0d1b6d805d503f1821863733b"
       },
       {
         "name": "t3code/main/usage-host-accounts",
@@ -324,7 +324,7 @@
         "name": "t3code/main/android-intents",
         "kind": "branch",
         "source": "fork:t3code/main/android-intents",
-        "pin": "532397fccd45744cb1b661ed85129b2d144fde5a"
+        "pin": "9d5bd7b282c54203372e0df6a86bae4f8d606992"
       },
       {
         "name": "t3code/main/eva-extension",
@@ -367,7 +367,7 @@
         "kind": "branch",
         "source": "fork:t3code/main/assembly-update-notice",
         "pin": "4c79bdd95190a50d3e0b42abd786b5d7e376beb0",
-        "fixup": "0ddde37fff692f702cdb234035b89ef56cafbd2e"
+        "fixup": "0198fe49e0f65c3bddd86077fbcde487100f36b7"
       },
       {
         "name": "t3code/main/split-run-context-controls",
@@ -429,7 +429,7 @@
         "name": "t3code/main/thread-pop-out",
         "kind": "branch",
         "source": "fork:t3code/main/thread-pop-out",
-        "pin": "bf190b3cf369e42935ed6bc2ca6b8791eca6afed"
+        "pin": "c0bbb787feb7e992a2647bf5dbea017a6fbec5c5"
       },
       {
         "name": "show-connected-server-versions",
@@ -728,7 +728,7 @@
           "5fa6e4d39bb4c72c2510484f1f1668128aef2983",
           "617663dc1bf664bee2a922ff86f169c5915f7f3b"
         ],
-        "fixup": "3182b142e47f06dbfa8e184d4b74ec5cd3eb969d"
+        "fixup": "e1e986fadb3976a0f5e1429893f30f6131dd9a42"
       },
       {
         "name": "t3code/main/composer-control-shortcuts",
@@ -783,7 +783,7 @@
       },
       {
         "name": "t3code/main/agent-profiles",
-        "oid": "289c3543d9b1e1b18e486dbb1dae2c8210fd5d24",
+        "oid": "8520fad46efd9bd0d1b6d805d503f1821863733b",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -824,7 +824,7 @@
       },
       {
         "name": "t3code/main/android-intents",
-        "oid": "532397fccd45744cb1b661ed85129b2d144fde5a",
+        "oid": "9d5bd7b282c54203372e0df6a86bae4f8d606992",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -894,7 +894,7 @@
           "d4bee0f418250a65de706df3298a050ddd6d64f4",
           "ff26e348533d9e1b30d7d57a0729afdf24ad971d"
         ],
-        "fixup": "0ddde37fff692f702cdb234035b89ef56cafbd2e"
+        "fixup": "0198fe49e0f65c3bddd86077fbcde487100f36b7"
       },
       {
         "name": "t3code/main/split-run-context-controls",
@@ -997,33 +997,33 @@
       },
       {
         "name": "t3code/main/thread-pop-out",
-        "oid": "bf190b3cf369e42935ed6bc2ca6b8791eca6afed",
+        "oid": "c0bbb787feb7e992a2647bf5dbea017a6fbec5c5",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
           "1f3a5ec702789fa1537c19fde1e655e79c149674",
-          "1f6a4cee596cfa8d9cd5c6be3286f2eb4c767fb5",
-          "3ff750e17cdfa8df2c647284f9f067c221c21118",
+          "236b5f8eb902a9270035520156c2647d97db5948",
+          "35afc28fa12e3fc50b6d52a472c84fb57686ac5f",
+          "40a0c71f7b5de62d8c2c3d0f206831a63023f473",
           "4351278a2a9748f36d04066862f47d8f82ce0dac",
           "45226efe0aed08670f28f34aac5153c6d2892f12",
           "4af039a3529258da9bc8124409fabe211dd72a47",
           "4c7f4edfa0bcddeb71c76a5d35fb9cf0f8348d48",
-          "520cfdcaa8d26580fc41343917649214f7ccfff4",
           "5b6579620a289b9ffdd2a28fbc6d2094591e00bc",
+          "63b6681841cfb5a4b17696d287ea6bcbb1a92080",
+          "6d14fe37cd533ba7c13f0800e229d708834cbf60",
           "7f34a485062ce01fb2535115ca4ef7085fb4c6fa",
+          "80ef366399e9d8428b709ec55b238a64aaf827eb",
+          "84b8f5208e8094263085c9f30f0e16cc5ba83ddb",
           "85738aa811b018b1437a6790c47e8b889f0c59b0",
-          "8ada32c6649d43567554253eb4a4a08791b4eff4",
-          "9a7c16e2103ea441c3b857b23de8bc309fb66cbe",
+          "9469ab9b15d0f92a903cc25fb015eb3180d29d06",
+          "9981d2379bfcc5f60179e186ffe2f61c2fbd2ffc",
+          "b8e13746c969794e1665d2c3aa54228ae8a619c6",
           "b92a91165cfd90ec54ba084281e2614ad7c734f3",
           "bbec6afa8f8363b706235e1362a5a2667eb48d7f",
           "bfe6fb460755e697a490303fd60c21a8c4c76b30",
-          "c918bff2fdfcdc1bab2560f26a06634f59282ef3",
           "d80206c28fa5f8e1d5244205dfff8f09c573ef0b",
-          "dc0c6448463ee02e191de8035966980279fc764e",
-          "e24891dce7808e13523f5a5f75813a3589cd6fe8",
-          "ec7f73503a05f8ba4444345fd7f40b1c6888e628",
-          "fcb2a80ec439759aae51976c8049f976ca976b29",
-          "fd17fa86a73595a67520436ade0ff0f4c16d8af8"
+          "ebb293644d82ac2e461a1dbd78ecd285a21bbd68"
         ]
       },
       {
