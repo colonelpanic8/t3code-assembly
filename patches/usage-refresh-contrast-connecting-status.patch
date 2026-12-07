@@ -1,0 +1,12 @@
+diff --git a/packages/client-runtime/src/state/usageProgress.test.ts b/packages/client-runtime/src/state/usageProgress.test.ts
+index d2e42590688..2e2787616a7 100644
+--- a/packages/client-runtime/src/state/usageProgress.test.ts
++++ b/packages/client-runtime/src/state/usageProgress.test.ts
+@@ -71,6 +71,7 @@ function environment(
+   return {
+     label,
+     isConnected: true,
++    isConnecting: false,
+     isPending: false,
+     error: null,
+     summary: summary(),
