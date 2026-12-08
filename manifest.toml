@@ -455,6 +455,7 @@ note = "Workaround for pingdotgg/t3code#47957 while #38097 remains un-rebased; d
 branch = "fork:t3code/main/desktop-interactive-popout"
 summary = "Interactive pop-out window for server browser tabs on desktop"
 note = "Fixes pingdotgg/t3code#48551. On Linux the window keeps Chromium's \"Picture in picture\" title so Hyprland's PiP rule floats and pins it."
+fixup = "patches/i18n-catalogs-regenerated.patch"
 
 [[exclude]]
 pr = 32608

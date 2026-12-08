@@ -109,3 +109,27 @@ entry = "t3code/main/managed-peer-links"
 missing_count = 5
 missing_sha256 = "77a060fa1cb1f975e0533fd226257bfb474c7ad38f90de202298a21ddca218bd"
 reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
+
+[[exception]]
+entry = "4318"
+missing_count = 1
+missing_sha256 = "36f3e534039337dd9947bbd2d589f52fd0995951d41e7f084e960e2f09170b71"
+reason = "The final i18n fixup runs the formatter over ChatView.logic.ts, which joins recoverDraftThreadAfterBootstrap's wrapped appAtomRegistry.refresh(environmentThreadStateAtom(...)) call onto one line; the call is unchanged."
+
+[[exception]]
+entry = "t3code/main/usage-summary-cache"
+missing_count = 2
+missing_sha256 = "f61b3caf0d18a6cfcac28bb472e8f3be6e3860f07b24e2afbd723ae870c8eaa0"
+reason = "The final i18n fixup runs the formatter over the web and mobile-nitro usage atoms: the one-line statuses.push({ environmentId, label, isConnected, isConnecting, ...access, summary: null }) is wrapped one field per line, with the same fields."
+
+[[exception]]
+entry = "t3code/main/mobile-usage-summary-cache"
+missing_count = 2
+missing_sha256 = "f61b3caf0d18a6cfcac28bb472e8f3be6e3860f07b24e2afbd723ae870c8eaa0"
+reason = "Inherited from usage-summary-cache, which this branch carries: the final i18n fixup's formatter wraps the one-line statuses.push({ environmentId, label, isConnected, isConnecting, ...access, summary: null }) one field per line in the web and mobile-nitro usage atoms, with the same fields."
+
+[[exception]]
+entry = "t3code/main/environment-groups"
+missing_count = 1
+missing_sha256 = "bc175745d9c06bf83c3f5bec4ddc3839c736b4a57f20a7a2244fb0868a500e86"
+reason = "The final i18n fixup runs the formatter over apps/web/src/state/threads.ts, which wraps environmentIdsAtom: createLocalKeepAliveEnvironmentIdsAtom(environmentCatalog.unfilteredCatalogValueAtom) across lines; the argument is unchanged."

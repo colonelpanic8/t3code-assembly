@@ -236,12 +236,6 @@ paths = ["apps/desktop/src/window/DesktopWindow.test.ts"]
 recorded = "2026-12-06T00:15:14.795413486+00:00"
 
 [[resolution]]
-entry = "t3code/main/client-storage-separation"
-hash = "4d5573c7da364934395a448e579d240c918e87e6"
-paths = ["apps/desktop/src/app/DesktopEnvironment.ts"]
-recorded = "2026-11-09T22:50:01.035078+00:00"
-
-[[resolution]]
 entry = "t3code/main/declarative-settings"
 hash = "0f8074a806da5f2cae2b8bf9b6222ddb98764924"
 paths = ["apps/desktop/src/app/DesktopConfig.ts"]
@@ -264,18 +258,6 @@ entry = "t3code/main/declarative-settings"
 hash = "853f1b41e48faa7b6f346164628ab926e363fa18"
 paths = ["apps/desktop/src/app/DesktopEnvironment.ts"]
 recorded = "2026-11-09T22:50:20.259124+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
-hash = "b9f79fb22889a2212c91a06cda2a1895d142e16f"
-paths = ["apps/server/src/cli/config.ts"]
-recorded = "2026-12-06T00:15:57.802037809+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
-hash = "c061edc63a8a5029786fa61bf3a2bcfc51f4bfb8"
-paths = ["apps/server/src/serverSettings.ts"]
-recorded = "2026-12-06T00:15:57.802039743+00:00"
 
 [[resolution]]
 entry = "t3code/main/desktop-interactive-popout"
@@ -369,12 +351,6 @@ recorded = "2026-10-15T04:27:34.372859003+00:00"
 
 [[resolution]]
 entry = "t3code/main/managed-fleet"
-hash = "7f96b1c8e92666541ce76e347db1a653c99d0e32"
-paths = ["apps/server/src/cli/config.test.ts"]
-recorded = "2026-11-23T03:48:29.639524955+00:00"
-
-[[resolution]]
-entry = "t3code/main/managed-fleet"
 hash = "82ad4fdc4d96c4b4bdf2339edb9ff6c4cc5bf758"
 paths = ["apps/server/src/cli/config.ts"]
 recorded = "2026-10-15T08:30:52.953696763+00:00"
@@ -390,18 +366,6 @@ entry = "t3code/main/managed-peer-links"
 hash = "dff9a7bbbb4939bae9a538609713266c658fd798"
 paths = ["apps/server/src/server.ts"]
 recorded = "2026-11-30T06:15:10.094813674+00:00"
-
-[[resolution]]
-entry = "t3code/main/mobile-tailscale-fleet"
-hash = "5fa6e4d39bb4c72c2510484f1f1668128aef2983"
-paths = ["apps/server/src/cli/config.test.ts"]
-recorded = "2026-12-06T00:16:12.815963646+00:00"
-
-[[resolution]]
-entry = "t3code/main/mobile-tailscale-fleet"
-hash = "617663dc1bf664bee2a922ff86f169c5915f7f3b"
-paths = ["apps/server/src/cli/config.ts"]
-recorded = "2026-11-23T03:30:05.507863078+00:00"
 
 [[resolution]]
 entry = "t3code/main/mobile-usage-breakdowns"
@@ -504,12 +468,6 @@ entry = "t3code/main/pr-4437"
 hash = "6ec28cf7a0d863ea385a9d287fa614aa6af83eb4"
 paths = ["apps/desktop/src/app/DesktopConfig.ts"]
 recorded = "2026-12-01T02:14:17.685256645+00:00"
-
-[[resolution]]
-entry = "t3code/main/pr-4437"
-hash = "6f5be1de678e021862697b955b34d4c937000a90"
-paths = ["apps/server/src/cli/config.test.ts"]
-recorded = "2026-12-06T00:14:54.807871744+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
@@ -738,12 +696,6 @@ entry = "t3code/main/thread-pop-out"
 hash = "f2ebfbaccdad752908dd4a28443cd98dfe1a1cde"
 paths = ["apps/mobile/src/i18n/translations/es.json"]
 recorded = "2026-12-07T03:15:50.237644255+00:00"
-
-[[resolution]]
-entry = "t3code/main/usage-chart-provider-toggle"
-hash = "9dbe03220b929377962c50054b66ce1084a97c13"
-paths = ["apps/web/src/components/usage/usageSeries.test.ts"]
-recorded = "2026-10-29T20:30:49.704483654+00:00"
 
 [[resolution]]
 entry = "t3code/main/usage-refresh-contrast"

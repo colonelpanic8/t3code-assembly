@@ -1,12 +1,26 @@
 diff --git a/apps/server/src/cli/config.test.ts b/apps/server/src/cli/config.test.ts
-index 25c4c581fdcb536a14b66bfe59bc0645d616e9cb..62efc78e0562c14ee0cce33963d934ea6f9912ac 100644
+index 1ada988..dd6db68 100644
 --- a/apps/server/src/cli/config.test.ts
 +++ b/apps/server/src/cli/config.test.ts
-@@ -87,6 +87,7 @@ const minimalDesktopFlags = (baseDir: string) => ({
-   logWebSocketEvents: Option.none<boolean>(),
-   tailscaleServeEnabled: Option.none<boolean>(),
-   tailscaleServePort: Option.none<number>(),
-+  sharedSettingsFile: Option.none<string>(),
-   lan: Option.none<boolean>(),
- });
+@@ -96,21 +96,6 @@ const liveProcess = Effect.acquireRelease(
+       await exited;
+     }),
+ );
+-const minimalDesktopFlags = (baseDir: string) => ({
+-  mode: Option.some("desktop" as const),
+-  port: Option.some(4888),
+-  host: Option.none<string>(),
+-  baseDir: Option.some(baseDir),
+-  cwd: Option.none<string>(),
+-  devUrl: Option.none<URL>(),
+-  noBrowser: Option.none<boolean>(),
+-  bootstrapFd: Option.none<number>(),
+-  autoBootstrapProjectFromCwd: Option.none<boolean>(),
+-  logWebSocketEvents: Option.none<boolean>(),
+-  tailscaleServeEnabled: Option.none<boolean>(),
+-  tailscaleServePort: Option.none<number>(),
+-  lan: Option.none<boolean>(),
+-});
  it.layer(NodeServices.layer)("cli config resolution", (it) => {
+   const defaultObservabilityConfig = {
+     traceMinLevel: "Info",
