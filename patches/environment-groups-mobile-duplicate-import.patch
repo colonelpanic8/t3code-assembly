@@ -1,0 +1,12 @@
+diff --git a/apps/mobile/src/features/threads/ThreadRouteScreen.tsx b/apps/mobile/src/features/threads/ThreadRouteScreen.tsx
+index 45819698a72..6b2e2252443 100644
+--- a/apps/mobile/src/features/threads/ThreadRouteScreen.tsx
++++ b/apps/mobile/src/features/threads/ThreadRouteScreen.tsx
+@@ -1,7 +1,6 @@
+ import * as Dialog from "../../components/ui/Dialog";
+ import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+ import { useRememberThreadProject } from "./useRememberThreadProject";
+-import { useAtomValue } from "@effect/atom-react";
+ import { environmentCatalog } from "../../connection/catalog";
+ import { useOpenPullRequest } from "../../native/useOpenPullRequest";
+ import { makeTurnCommandMetadata } from "../../lib/commandMetadata";

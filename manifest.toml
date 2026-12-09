@@ -110,7 +110,7 @@ note = "Stacked on server-location-overrides. Discussion pingdotgg/t3code#19592;
 branch = "fork:t3code/main/shared-server-settings"
 summary = "Optional read-only shared settings file beneath settings.json"
 note = "Discussion pingdotgg/t3code#19594; fork PR colonelpanic8/t3code#5. declarative-settings is stacked on it."
-fixup = "patches/shared-server-settings-cli-test-flag.patch"
+fixup = "patches/shared-server-settings-fixture-dedup.patch"
 
 # Splits the server's single ~/.t3 tree into XDG config/data/state/cache/runtime
 # roots for new installs, while existing ~/.t3 installs keep the legacy layout.
@@ -242,6 +242,7 @@ fixup = "patches/client-storage-separation-unused-dev-url.patch"
 branch = "fork:t3code/main/declarative-settings"
 summary = "Nix-managed read-only settings, keybindings, and client settings layers"
 note = "T3CODE_MANAGED_{SETTINGS,KEYBINDINGS,CLIENT_SETTINGS}_FILE override user values, render as managed in the UI, and reject writes. Stacked on shared-server-settings: defaults < shared < settings.json < managed. The Home Manager options live in the pr-4699 entry."
+fixup = "patches/declarative-settings-install-doc-dedup.patch"
 
 # One age-encrypted bundle carries a reusable enrollment credential for each
 # fleet host; the phone redeems each at its own host, so no host depends on
@@ -334,6 +335,7 @@ branch = "fork:t3code/main/agent-verification"
 branch = "fork:t3code/main/environment-groups"
 summary = "Declarative environment groups with session visibility controls"
 note = "Hidden groups stay connected; reload restores each group’s declared default visibility."
+fixup = "patches/environment-groups-mobile-duplicate-import.patch"
 
 # Electron's updater cannot run in a Nix install. Instead the desktop app polls
 # the fork's assembled branch and shows a published newer build as an update
