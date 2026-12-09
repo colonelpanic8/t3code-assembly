@@ -126,14 +126,12 @@ export class ServerConfig extends Context.Service<
     readonly desktopBootstrapSecret?: string | undefined;
     readonly desktopReadinessSecret?: string | undefined;
     readonly shellEnvironmentPrepared?: boolean | undefined;
-<<<<<<<
     readonly managedAccessToken: string | undefined;
     readonly environmentIdOverride: string | undefined;
+<<<<<<<
     /** Non-secret JSON list of the fleet's environments, read by `t3 auth enrollment export`. */
     readonly fleetManifestPath?: string | undefined;
 =======
-    readonly managedAccessToken: string | undefined;
-    readonly environmentIdOverride: string | undefined;
     /** Non-secret JSON list of the fleet's environments, read by `t3 auth enrollment export`. */
     readonly fleetManifestPath?: string | undefined;
     /** JSON list of linked environments this server keeps linked; see ManagedPeerLinks. */

@@ -233,7 +233,6 @@ const EnvServerConfig = Config.all({
   ),
   port: Config.Port("T3CODE_PORT").pipe(Config.option, Config.map(Option.getOrUndefined)),
   host: Config.String("T3CODE_HOST").pipe(Config.option, Config.map(Option.getOrUndefined)),
-<<<<<<<
   managedAccessToken: Config.String("T3CODE_MANAGED_ACCESS_TOKEN").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
@@ -246,29 +245,17 @@ const EnvServerConfig = Config.all({
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
+<<<<<<<
+  fleetManifestFile: Config.String("T3CODE_FLEET_MANIFEST_FILE").pipe(
+    Config.option,
+    Config.map(Option.getOrUndefined),
+  ),
+=======
   managedSettingsFile: Config.String("T3CODE_MANAGED_SETTINGS_FILE").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
   managedKeybindingsFile: Config.String("T3CODE_MANAGED_KEYBINDINGS_FILE").pipe(
-    Config.option,
-    Config.map(Option.getOrUndefined),
-  ),
-=======
-  t3Home: Config.String("T3CODE_HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
-  managedAccessToken: Config.String("T3CODE_MANAGED_ACCESS_TOKEN").pipe(
-    Config.option,
-    Config.map(Option.getOrUndefined),
-  ),
-  managedAccessTokenFile: Config.String("T3CODE_MANAGED_ACCESS_TOKEN_FILE").pipe(
-    Config.option,
-    Config.map(Option.getOrUndefined),
-  ),
-  environmentIdOverride: Config.String("T3CODE_ENVIRONMENT_ID").pipe(
-    Config.option,
-    Config.map(Option.getOrUndefined),
-  ),
-  fleetManifestFile: Config.String("T3CODE_FLEET_MANIFEST_FILE").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
@@ -1083,19 +1070,14 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   const desktopBootstrapSecret = bootstrap?.desktopBootstrapSecret;
   const desktopReadinessSecret = bootstrap?.desktopReadinessSecret;
   const shellEnvironmentPrepared = bootstrap?.shellEnvironmentPrepared;
-<<<<<<<
   const managedAccessToken = yield* resolveManagedAccessToken(
     env.managedAccessToken,
     env.managedAccessTokenFile,
   );
   const environmentIdOverride = env.environmentIdOverride?.trim() || undefined;
+<<<<<<<
   const fleetManifestPath = env.fleetManifestFile?.trim() || undefined;
 =======
-  const managedAccessToken = yield* resolveManagedAccessToken(
-    env.managedAccessToken,
-    env.managedAccessTokenFile,
-  );
-  const environmentIdOverride = env.environmentIdOverride?.trim() || undefined;
   const managedSettingsPath = env.managedSettingsFile?.trim() || undefined;
   const managedKeybindingsPath = env.managedKeybindingsFile?.trim() || undefined;
 >>>>>>>
@@ -1277,14 +1259,9 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
     ...(desktopBootstrapSecret === undefined ? {} : { desktopBootstrapSecret }),
     ...(desktopReadinessSecret === undefined ? {} : { desktopReadinessSecret }),
     ...(shellEnvironmentPrepared === undefined ? {} : { shellEnvironmentPrepared }),
-<<<<<<<
-    managedAccessToken,
-    environmentIdOverride,
-=======
     managedAccessToken,
     environmentIdOverride,
     ...(fleetManifestPath === undefined ? {} : { fleetManifestPath }),
->>>>>>>
     desktopTelemetryFd,
     desktopTelemetryControlFd,
     ...(desktopAppUpdate === undefined ? {} : { desktopAppUpdate }),

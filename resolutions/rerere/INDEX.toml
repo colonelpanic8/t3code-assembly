@@ -417,15 +417,15 @@ recorded = "2026-10-15T04:27:34.372863331+00:00"
 
 [[resolution]]
 entry = "t3code/main/managed-peer-links"
-hash = "4db1fdb2321cf2fe388b9941f67c2ad3146ca1e1"
-paths = ["apps/server/src/auth/PairingGrantStore.ts"]
-recorded = "2026-12-09T02:47:49.365681947+00:00"
+hash = "3b7544fc165f498d8ff2b543195a929699711417"
+paths = ["apps/server/src/config.ts"]
+recorded = "2026-12-09T13:32:42.930552788+00:00"
 
 [[resolution]]
 entry = "t3code/main/managed-peer-links"
-hash = "4e740ee70c3dc59d1a28dbb7e23beca7ad7d497e"
-paths = ["apps/server/src/config.ts"]
-recorded = "2026-12-09T02:47:49.365683970+00:00"
+hash = "4db1fdb2321cf2fe388b9941f67c2ad3146ca1e1"
+paths = ["apps/server/src/auth/PairingGrantStore.ts"]
+recorded = "2026-12-09T02:47:49.365681947+00:00"
 
 [[resolution]]
 entry = "t3code/main/managed-peer-links"
@@ -435,15 +435,21 @@ recorded = "2026-12-09T02:47:49.365684331+00:00"
 
 [[resolution]]
 entry = "t3code/main/managed-peer-links"
-hash = "b4e9a608108cf0d2c98e61eb35d272caede2cafb"
+hash = "8a9c7c8e09530b49895955f6f2bb8adbb577eefe"
 paths = ["apps/server/src/cli/config.ts"]
-recorded = "2026-12-09T02:47:49.365684642+00:00"
+recorded = "2026-12-09T13:32:42.930554902+00:00"
 
 [[resolution]]
 entry = "t3code/main/managed-peer-links"
 hash = "dff9a7bbbb4939bae9a538609713266c658fd798"
 paths = ["apps/server/src/server.ts"]
 recorded = "2026-11-30T06:15:10.094813674+00:00"
+
+[[resolution]]
+entry = "t3code/main/mobile-settings-feed"
+hash = "5437ac3aa7d8c702bbbff24bc65e104f783b5d65"
+paths = ["apps/server/src/cli/config.ts"]
+recorded = "2026-12-09T13:32:21.802942331+00:00"
 
 [[resolution]]
 entry = "t3code/main/mobile-settings-feed"
@@ -458,46 +464,16 @@ paths = ["apps/mobile/src/features/connection/fleetEnrollmentFile.ts"]
 recorded = "2026-12-09T02:46:07.654458927+00:00"
 
 [[resolution]]
-entry = "t3code/main/mobile-settings-feed"
-hash = "be876f360eaf22dc8d6b498f405414d10c1528e1"
-paths = ["apps/server/src/cli/config.ts"]
-recorded = "2026-12-09T02:46:07.654459949+00:00"
-
-[[resolution]]
 entry = "t3code/main/mobile-tailscale-fleet"
-hash = "299615c8a81a1c39e7852725157623c293f903d0"
+hash = "04dbaa460a66d174657ace37d1efb667d6342188"
 paths = ["apps/server/src/cli/config.test.ts"]
-recorded = "2026-12-09T02:44:18.624993109+00:00"
+recorded = "2026-12-09T13:31:27.271853915+00:00"
 
 [[resolution]]
 entry = "t3code/main/mobile-tailscale-fleet"
-hash = "3492b06af8a6928e28ebe6cf9eed2e83fdfc89a1"
+hash = "617663dc1bf664bee2a922ff86f169c5915f7f3b"
 paths = ["apps/server/src/cli/config.ts"]
-recorded = "2026-12-09T02:44:18.624995654+00:00"
-
-[[resolution]]
-entry = "t3code/main/mobile-tailscale-fleet"
-hash = "49e267990a66f994a1399907b7c110203e39030b"
-paths = ["apps/desktop/src/app/DesktopConfig.ts"]
-recorded = "2026-12-09T02:44:18.624996125+00:00"
-
-[[resolution]]
-entry = "t3code/main/mobile-tailscale-fleet"
-hash = "763f88b3849eb541dbf260adefc5de3bfdb9df8b"
-paths = ["apps/server/src/config.ts"]
-recorded = "2026-12-09T02:44:18.624996405+00:00"
-
-[[resolution]]
-entry = "t3code/main/mobile-tailscale-fleet"
-hash = "f2a11435795d14c2e0560af9b868474d0ad5408f"
-paths = ["apps/desktop/src/app/DesktopEnvironment.ts"]
-recorded = "2026-12-09T02:44:18.624996666+00:00"
-
-[[resolution]]
-entry = "t3code/main/mobile-tailscale-fleet"
-hash = "ff04827553321de6ee1cead457bf1272a562af07"
-paths = ["docs/user/remote-access.md"]
-recorded = "2026-12-09T02:44:18.624997127+00:00"
+recorded = "2026-12-09T13:32:10.065020905+00:00"
 
 [[resolution]]
 entry = "t3code/main/mobile-usage-breakdowns"
@@ -717,9 +693,9 @@ recorded = "2026-11-23T03:28:50.154284702+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
-hash = "6ec28cf7a0d863ea385a9d287fa614aa6af83eb4"
+hash = "6b0f7a54c3c0183bf922655022fb0646f705d565"
 paths = ["apps/desktop/src/app/DesktopConfig.ts"]
-recorded = "2026-12-01T02:14:17.685256645+00:00"
+recorded = "2026-12-09T13:26:12.142032657+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
