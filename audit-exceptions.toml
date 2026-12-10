@@ -133,3 +133,9 @@ entry = "t3code/main/environment-groups"
 missing_count = 1
 missing_sha256 = "bc175745d9c06bf83c3f5bec4ddc3839c736b4a57f20a7a2244fb0868a500e86"
 reason = "The final i18n fixup runs the formatter over apps/web/src/state/threads.ts, which wraps environmentIdsAtom: createLocalKeepAliveEnvironmentIdsAtom(environmentCatalog.unfilteredCatalogValueAtom) across lines; the argument is unchanged."
+
+[[exception]]
+entry = "t3code/main/sidebar-one-time-schedules"
+missing_count = 1
+missing_sha256 = "693a568ad9c4cff65e8bd1d9a3ff83fa3021f6fb12c25665af96b2c5c2fe4c66"
+reason = "patches/sidebar-one-time-schedules-environment-scope.patch passes searchConnectedEnvironmentIds instead of connectedEnvironmentIds to SidebarScheduledTasks so scheduled tasks also respect the sidebar environment scope filter."

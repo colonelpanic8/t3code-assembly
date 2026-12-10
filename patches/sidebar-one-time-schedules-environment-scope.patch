@@ -1,0 +1,12 @@
+diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sidebar.tsx
+--- a/apps/web/src/components/Sidebar.tsx
++++ b/apps/web/src/components/Sidebar.tsx
+@@ -3968,7 +3968,7 @@
+         <SidebarGroup className="flex-1" role="presentation">
+           {!isSearchingThreads && (
+             <SidebarScheduledTasks
+-              environmentIds={connectedEnvironmentIds}
++              environmentIds={searchConnectedEnvironmentIds}
+               scopedProjectKeys={scopedProjectKeys}
+               timestampFormat={timestampFormat}
+             />

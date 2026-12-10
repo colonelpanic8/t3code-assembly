@@ -333,8 +333,8 @@ branch = "fork:t3code/main/agent-verification"
 
 [[entry]]
 branch = "fork:t3code/main/environment-groups"
-summary = "Declarative environment groups with session visibility controls"
-note = "Hidden groups stay connected; reload restores each group’s declared default visibility."
+summary = "Declarative environment groups with sidebar environment filtering and session visibility controls"
+note = "Hidden groups stay connected; reload restores each group’s declared default visibility. The sidebar header adds a persisted multi-select environment scope picker with inline group presets and session visibility toggles."
 fixup = "patches/environment-groups-mobile-duplicate-import.patch"
 
 # Electron's updater cannot run in a Nix install. Instead the desktop app polls
@@ -431,6 +431,7 @@ patch = "patches/show-connected-server-versions.patch"
 
 [[entry]]
 branch = "fork:t3code/main/sidebar-one-time-schedules"
+fixup = "patches/sidebar-one-time-schedules-environment-scope.patch"
 
 # Snooze options can wake N calendar days from today at a set local time
 # ("In 3 days, Thu 9:00 AM"); the defaults add 2 and 3 days at 9:00.
