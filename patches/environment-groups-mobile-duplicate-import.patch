@@ -1,9 +1,9 @@
 diff --git a/apps/mobile/src/features/threads/ThreadRouteScreen.tsx b/apps/mobile/src/features/threads/ThreadRouteScreen.tsx
-index 45819698a72..6b2e2252443 100644
+index 46f4bdc0ad5..04d3f2c2895 100644
 --- a/apps/mobile/src/features/threads/ThreadRouteScreen.tsx
 +++ b/apps/mobile/src/features/threads/ThreadRouteScreen.tsx
-@@ -1,7 +1,6 @@
- import * as Dialog from "../../components/ui/Dialog";
+@@ -2,7 +2,6 @@ import * as Dialog from "../../components/ui/Dialog";
+ import { type EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
  import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
  import { useRememberThreadProject } from "./useRememberThreadProject";
 -import { useAtomValue } from "@effect/atom-react";
