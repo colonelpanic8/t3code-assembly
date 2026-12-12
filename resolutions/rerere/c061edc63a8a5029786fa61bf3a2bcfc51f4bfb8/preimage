@@ -58,12 +58,8 @@ import * as SqlClient from "effect/sql/SqlClient";
 import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
 import { redactConfiguredUrl } from "@t3tools/shared/httpObservability";
-<<<<<<<
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { normalizeServerBackgroundActivitySettings } from "@t3tools/shared/backgroundActivitySettings";
-=======
-import { normalizeServerBackgroundActivitySettings } from "@t3tools/shared/backgroundActivitySettings";
->>>>>>>
 import { resolveSymlinkTarget } from "@t3tools/shared/symlink";
 import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
 import * as ServerConfig from "./config.ts";
@@ -601,18 +597,13 @@ const loadSharedSettings = Effect.fn("serverSettings.loadSharedSettings")(functi
  * Reads effective settings without opening a database, watching files, or performing migrations.
  */
 export const readServerSettingsFromDisk = Effect.gen(function* () {
-<<<<<<<
-  const { settingsPath, sharedSettingsPath } = yield* ServerConfig.ServerConfig;
-=======
   const { settingsPath, sharedSettingsPath, managedSettingsPath } =
     yield* ServerConfig.ServerConfig;
->>>>>>>
   const fs = yield* FileSystem.FileSystem;
   const { settings: managed } = yield* ManagedPolicy.ManagedPolicy;
   const shared = yield* loadSharedSettings(fs, sharedSettingsPath, managed);
   const baseline = shared?.baseline ?? managed.defaults;
   const raw = yield* fs.readFileString(settingsPath).pipe(Effect.option);
-<<<<<<<
   const settings = Option.isNone(raw)
     ? baseline
     : decodeSettingsFile(raw.value, managed, shared).settings;
@@ -627,12 +618,6 @@ export const readServerSettingsFromDisk = Effect.gen(function* () {
     yield* loadManagedLayer,
   );
   return managed.applyLocks(state.effective);
-=======
-  const settings = Option.isNone(raw)
-    ? baseline
-    : decodeSettingsFile(raw.value, managed, shared).settings;
-  return managed.applyLocks(settings);
->>>>>>>
 }).pipe(Effect.withSpan("ServerSettings.readServerSettingsFromDisk"));
 
 /** Why the server rejects the settings file on disk and runs on defaults, if it does. */
@@ -1093,7 +1078,6 @@ function stripDefaultServerSettings(
   return Object.is(current, defaults) ? undefined : current;
 }
 
-<<<<<<<
 type SettingsDocument = Record<string, unknown>;
 
 const isSettingsDocument = (value: unknown): value is SettingsDocument =>
@@ -1159,6 +1143,7 @@ function canonicalizeSecretFields(document: SettingsDocument): {
 function layerSettingsDocuments(
   base: SettingsDocument,
   top: SettingsDocument,
+  atomicEntryKeys = ATOMIC_ENTRY_SETTINGS_KEYS,
   inAtomicEntryMap = false,
 ): SettingsDocument {
   const next = { ...base };
@@ -1168,7 +1153,7 @@ function layerSettingsDocuments(
       !isAtomicSettingsValue(key, inAtomicEntryMap) &&
       isSettingsDocument(value) &&
       isSettingsDocument(below)
-        ? layerSettingsDocuments(below, value, ATOMIC_ENTRY_SETTINGS_KEYS.has(key))
+        ? layerSettingsDocuments(below, value, atomicEntryKeys, atomicEntryKeys.has(key))
         : value;
   }
   return next;
@@ -1232,6 +1217,13 @@ function inheritedSecretValues(
     ...baseline,
     providerInstances: unchanged("providerInstances"),
     usageLimitSources: unchanged("usageLimitSources"),
+    // A local host list replaces the entire shared list, including unchanged hosts' credentials.
+    easDeviceHosts: Equal.equals(ours.easDeviceHosts, theirs.easDeviceHosts)
+      ? baseline.easDeviceHosts
+      : [],
+    simlockDeviceHosts: Equal.equals(ours.simlockDeviceHosts, theirs.simlockDeviceHosts)
+      ? baseline.simlockDeviceHosts
+      : [],
   };
   const values = new Map<string, string>();
   mapSettingsSecrets(inherited, (secret) => {
@@ -1257,7 +1249,10 @@ interface SettingsLayer {
   readonly keepLocalKeys: boolean;
 }
 
-/** Managed values are leaves wherever the shared layering would replace instead of merge. */
+// A managed generator must supply its own endpoint and cannot inherit a local API key.
+const MANAGED_ATOMIC_ENTRY_KEYS = new Set([...ATOMIC_ENTRY_SETTINGS_KEYS, "textGenerators"]);
+
+/** Managed values are leaves wherever the managed layer would replace instead of merge. */
 function managedLeafPaths(
   document: SettingsDocument,
   prefix: ReadonlyArray<string> = [],
@@ -1265,7 +1260,7 @@ function managedLeafPaths(
 ): string[][] {
   return Object.entries(document).flatMap(([key, value]) =>
     !isAtomicSettingsValue(key, inAtomicEntryMap) && isSettingsDocument(value)
-      ? managedLeafPaths(value, [...prefix, key], ATOMIC_ENTRY_SETTINGS_KEYS.has(key))
+      ? managedLeafPaths(value, [...prefix, key], MANAGED_ATOMIC_ENTRY_KEYS.has(key))
       : [[...prefix, key]],
   );
 }
@@ -1295,7 +1290,7 @@ function restoreUnmanagedSettings(
         nested,
         isSettingsDocument(below) ? below : undefined,
         value,
-        ATOMIC_ENTRY_SETTINGS_KEYS.has(key),
+        MANAGED_ATOMIC_ENTRY_KEYS.has(key),
       );
       if (Object.keys(child).length === 0 && !settingsHasKey) delete restored[key];
       else restored[key] = child;
@@ -1318,7 +1313,7 @@ interface ManagedEntry {
 /** What the managed layer is checked by: each top-level key, or each whole atomic entry. */
 function managedEntries(document: SettingsDocument): ReadonlyArray<ManagedEntry> {
   return Object.entries(document).flatMap(([key, value]): ManagedEntry[] =>
-    ATOMIC_ENTRY_SETTINGS_KEYS.has(key) && isSettingsDocument(value)
+    MANAGED_ATOMIC_ENTRY_KEYS.has(key) && isSettingsDocument(value)
       ? Object.entries(value).map(([id, entry]) => ({
           key,
           setting: `${key}.${id}`,
@@ -1467,9 +1462,14 @@ function walkManagedSecrets(
   marked: SettingsDocument,
   visit: (secret: SettingsSecret) => void,
 ): void {
-  const hosts = Array.isArray(marked.easDeviceHosts)
-    ? marked.easDeviceHosts.filter(isSettingsDocument)
-    : [];
+  const rawHosts = (value: unknown) =>
+    Array.isArray(value)
+      ? value.filter(isSettingsDocument).map((host, index) => ({
+          ...host,
+          id: typeof host.id === "string" ? host.id : `managed-${index}`,
+        }))
+      : [];
+  const hosts = rawHosts(marked.easDeviceHosts);
   const decoded = {
     easDeviceHosts: hosts.flatMap((host) => Option.toArray(decodeEasDeviceHostOption(host))),
     providerInstances: Object.fromEntries(
@@ -1481,10 +1481,12 @@ function walkManagedSecrets(
     ),
   };
   const raw = {
-    easDeviceHosts: hosts.map((host, index) => ({
-      ...host,
-      id: typeof host.id === "string" ? host.id : `managed-${index}`,
-    })),
+    easDeviceHosts: hosts,
+    simlockDeviceHosts: rawHosts(marked.simlockDeviceHosts),
+    cloudSpeechCredentials: isSettingsDocument(marked.cloudSpeechCredentials)
+      ? marked.cloudSpeechCredentials
+      : {},
+    textGenerators: rawEntries(marked.textGenerators),
     providerInstances: rawEntries(marked.providerInstances, (entry) =>
       isWalkableSecretEntry("providerInstances", entry),
     ),
@@ -1565,176 +1567,6 @@ interface SettingsState extends SettingsLayer {
   readonly managed: ManagedSettingsLayer | undefined;
 }
 
-=======
-type SettingsDocument = Record<string, unknown>;
-
-const isSettingsDocument = (value: unknown): value is SettingsDocument =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-const SECRET_SECTIONS = ["providerInstances", "sourceControlHosts", "usageLimitSources"] as const;
-
-/** Whether `mapSettingsSecrets` can walk a raw entry; the decoder rejects the rest. */
-const isWalkableSecretEntry = (section: string, entry: unknown) =>
-  isSettingsDocument(entry) &&
-  (section !== "providerInstances" ||
-    entry.environment === undefined ||
-    (Array.isArray(entry.environment) &&
-      entry.environment.every(
-        (variable) => isSettingsDocument(variable) && typeof variable.name === "string",
-      )));
-
-/**
- * Rewrites secret fields into the form `mapSettingsSecrets` saves (host keys trimmed and lowercased,
- * `valueRedacted: false` dropped, non-string values removed), so settings.json wins per host it names
- * and inherited shared values match a save. Of several spellings of one host the last wins;
- * `duplicates` counts the rest.
- */
-function canonicalizeSecretFields(document: SettingsDocument): {
-  readonly document: SettingsDocument;
-  readonly duplicates: number;
-} {
-  const sections: Record<string, SettingsDocument> = {};
-  for (const section of SECRET_SECTIONS) {
-    const value = document[section];
-    if (!isSettingsDocument(value)) continue;
-    sections[section] = Object.fromEntries(
-      Object.entries(value).filter(([, entry]) => isWalkableSecretEntry(section, entry)),
-    );
-  }
-  if (Object.keys(sections).length === 0) return { document, duplicates: 0 };
-  const seen = new Set<string>();
-  let duplicates = 0;
-  const canonical = mapSettingsSecrets(
-    {
-      ...DEFAULT_SERVER_SETTINGS,
-      ...sections,
-    } as unknown as ServerSettings,
-    (secret) => {
-      if (secret.kind === "field") {
-        if (seen.has(secret.secretName)) duplicates += 1;
-        seen.add(secret.secretName);
-      }
-      return secret;
-    },
-  ) as unknown as Record<string, SettingsDocument>;
-  const next = { ...document };
-  for (const section of Object.keys(sections)) {
-    next[section] = { ...(document[section] as SettingsDocument), ...canonical[section] };
-  }
-  return { document: next, duplicates };
-}
-
-/**
- * The inverse of `stripDefaultServerSettings`: objects merge key by key, while
- * atomic values, arrays, and scalars from `top` replace what `base` holds.
- */
-function layerSettingsDocuments(
-  base: SettingsDocument,
-  top: SettingsDocument,
-  inAtomicEntryMap = false,
-): SettingsDocument {
-  const next = { ...base };
-  for (const [key, value] of Object.entries(top)) {
-    const below = next[key];
-    next[key] =
-      !isAtomicSettingsValue(key, inAtomicEntryMap) &&
-      isSettingsDocument(value) &&
-      isSettingsDocument(below)
-        ? layerSettingsDocuments(below, value, ATOMIC_ENTRY_SETTINGS_KEYS.has(key))
-        : value;
-  }
-  return next;
-}
-
-/** Adds back every key path `document` holds, taking its value from `settings`. */
-function restoreDocumentKeys(
-  sparse: SettingsDocument,
-  settings: SettingsDocument,
-  document: SettingsDocument,
-  inAtomicEntryMap = false,
-): SettingsDocument {
-  const next = { ...sparse };
-  for (const [key, below] of Object.entries(document)) {
-    if (!Object.hasOwn(settings, key)) continue;
-    const value = settings[key];
-    const kept = next[key];
-    next[key] =
-      !isAtomicSettingsValue(key, inAtomicEntryMap) &&
-      isSettingsDocument(value) &&
-      isSettingsDocument(below)
-        ? restoreDocumentKeys(
-            isSettingsDocument(kept) ? kept : {},
-            value,
-            below,
-            ATOMIC_ENTRY_SETTINGS_KEYS.has(key),
-          )
-        : value;
-  }
-  return next;
-}
-
-/**
- * Plaintext shared-file secrets, keyed by secret name, for entries `settings` still inherits
- * unchanged; an edited entry is saved whole to settings.json, so its secrets go to the store.
- * Redacted secrets compare by their `resolvedValues` value; one it lacks never matches.
- */
-function inheritedSecretValues(
-  settings: ServerSettings,
-  baseline: ServerSettings,
-  resolvedValues: ReadonlyMap<string, string> = new Map(),
-): ReadonlyMap<string, string> {
-  const withPlainSecrets = (value: ServerSettings, stored: ReadonlyMap<string, string>) =>
-    mapSettingsSecrets(value, (secret) => {
-      const resolved =
-        secret.sensitive && secret.redacted ? stored.get(secret.secretName) : undefined;
-      return resolved === undefined ? secret : { value: resolved, redacted: false };
-    });
-  const ours = withPlainSecrets(settings, resolvedValues);
-  const theirs = withPlainSecrets(baseline, new Map());
-  const unchanged = <K extends "providerInstances" | "usageLimitSources">(key: K) =>
-    Object.fromEntries(
-      Object.entries(baseline[key]).filter(([id]) =>
-        Equal.equals(
-          (ours[key] as Record<string, unknown>)[id],
-          (theirs[key] as Record<string, unknown>)[id],
-        ),
-      ),
-    ) as ServerSettings[K];
-  const inherited: ServerSettings = {
-    ...baseline,
-    providerInstances: unchanged("providerInstances"),
-    usageLimitSources: unchanged("usageLimitSources"),
-  };
-  const values = new Map<string, string>();
-  mapSettingsSecrets(inherited, (secret) => {
-    if (secret.sensitive && !secret.redacted && secret.value.length > 0) {
-      values.set(secret.secretName, secret.value);
-    }
-    return secret;
-  });
-  return values;
-}
-
-interface SettingsLayer {
-  /**
-   * What a key missing from settings.json resolves to: the defaults, with the
-   * shared settings file applied when one is configured. settings.json
-   * persists only where `settings` differs from it.
-   */
-  readonly baseline: ServerSettings;
-  /**
-   * The shared file is configured but missing or unusable, so `baseline` may
-   * lack values settings.json overrides; every key settings.json holds is kept.
-   */
-  readonly keepLocalKeys: boolean;
-}
-
-interface SettingsState extends SettingsLayer {
-  readonly parseFailure: Option.Option<unknown>;
-  readonly settings: ServerSettings;
-}
-
->>>>>>>
 const decodeProjectScriptsJson = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Array(ProjectScript)),
 );
@@ -1956,7 +1788,9 @@ const makeManagedSettingsReader = (
     managed: SettingsDocument,
   ): Effect.Effect<ServerSettings, ServerSettingsError> =>
     encodeServerSettings(settings).pipe(
-      Effect.flatMap((encoded) => decodeServerSettings(layerSettingsDocuments(encoded, managed))),
+      Effect.flatMap((encoded) =>
+        decodeServerSettings(layerSettingsDocuments(encoded, managed, MANAGED_ATOMIC_ENTRY_KEYS)),
+      ),
       Effect.mapError(managedFileError),
       Effect.flatMap(normalizeServerSettings),
     );
@@ -2081,12 +1915,8 @@ const makeManagedSettingsReader = (
 };
 
 const make = Effect.gen(function* () {
-<<<<<<<
-  const { settingsPath, sharedSettingsPath } = yield* ServerConfig.ServerConfig;
-=======
   const { settingsPath, sharedSettingsPath, managedSettingsPath } =
     yield* ServerConfig.ServerConfig;
->>>>>>>
   const fs = yield* FileSystem.FileSystem;
   const { loadManagedLayer, settingsStateFor } = makeManagedSettingsReader(
     fs,
@@ -2465,14 +2295,9 @@ const make = Effect.gen(function* () {
         yield* secretStore.remove(move.from).pipe(Effect.ignore);
       }
     }
-<<<<<<<
     return yield* settingsStateFor(layer, migrated, yield* loadManagedLayer, parseFailure);
-=======
-    return { ...layer, settings: migrated, parseFailure } satisfies SettingsState;
->>>>>>>
   });
 
-<<<<<<<
   const settingsBeneathManaged = (
     current: SettingsState,
     updated: ServerSettings,
@@ -2480,11 +2305,12 @@ const make = Effect.gen(function* () {
     const managed = current.managed;
     if (managed === undefined) return Effect.succeed(updated);
     return Effect.gen(function* () {
+      const capabilities = { secretReferences: true, httpUsageLimitSources: true };
       const before = yield* encodeServerSettings(
-        redactServerSettingsForClient(current.effective, { secretReferences: true }),
+        redactServerSettingsForClient(current.effective, capabilities),
       );
       const after = yield* encodeServerSettings(
-        redactServerSettingsForClient(updated, { secretReferences: true }),
+        redactServerSettingsForClient(updated, capabilities),
       );
       const changed = managed.paths.find(
         (path) => !Equal.equals(readSettingsPath(after, path), readSettingsPath(before, path)),
@@ -2513,15 +2339,6 @@ const make = Effect.gen(function* () {
       timeToLive: (exit) => (Exit.isSuccess(exit) ? Duration.infinity : Duration.zero),
     },
   );
-=======
-  const settingsCache = yield* Cache.makeWith<typeof cacheKey, SettingsState, ServerSettingsError>(
-    () => loadSettingsFromDisk,
-    {
-      capacity: 1,
-      timeToLive: (exit) => (Exit.isSuccess(exit) ? Duration.infinity : Duration.zero),
-    },
-  );
->>>>>>>
 
   const getSettingsFromCache = Cache.get(settingsCache, cacheKey).pipe(
     Effect.map((loaded) => loaded.effective),
@@ -2880,7 +2697,7 @@ const make = Effect.gen(function* () {
     writeSemaphore.withPermits(1)(
       Effect.gen(function* () {
         const state = yield* reloadSettings;
-        const { settings: current, parseFailure } = state;
+        const { settings: current, effective, parseFailure } = state;
         if (Option.isSome(parseFailure)) {
           return yield* new ServerSettingsError({
             settingsPath,
@@ -2893,10 +2710,10 @@ const make = Effect.gen(function* () {
         const updated = yield* settingsBeneathManaged(
           state,
           withoutRedirectedSecrets(
-            current,
+            effective,
             withEchoedObservabilityUrls(
-              current,
-              withEchoedSecretReferences(current, yield* update(state.effective)),
+              effective,
+              withEchoedSecretReferences(effective, yield* update(effective)),
             ),
           ),
         );
@@ -2952,20 +2769,11 @@ const make = Effect.gen(function* () {
               yield* rollbackSecretChanges;
               return yield* Effect.failCause(writeExit.cause);
             }
-<<<<<<<
             yield* Cache.set(settingsCache, cacheKey, nextState);
             materialized = {
               source: nextState.effective,
               value: toEffective(materializedExit.value),
             };
-=======
-            yield* Cache.set(settingsCache, cacheKey, {
-              ...state,
-              settings: next,
-              parseFailure: Option.none(),
-            });
-            materialized = { source: next, value: toEffective(materializedExit.value) };
->>>>>>>
             return materialized.value;
           }).pipe(Effect.ensuring(bumpSecretWriteGeneration)),
         );

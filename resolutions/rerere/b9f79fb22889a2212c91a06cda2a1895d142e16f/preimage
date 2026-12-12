@@ -9,13 +9,6 @@ import {
   type SignalExport,
 } from "@t3tools/shared/observability";
 import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
-<<<<<<<
-import { fromLenientJson } from "@t3tools/shared/schemaJson";
-import {
-  type PersistedServerObservabilitySettings,
-  parsePersistedServerObservabilitySettings,
-} from "@t3tools/shared/serverSettings";
-=======
 import { fromLenientJson } from "@t3tools/shared/schemaJson";
 import {
   type PersistedServerObservabilitySettings,
@@ -41,7 +34,6 @@ import {
   t3StoragePathExists,
   type T3StorageRoots,
 } from "@t3tools/shared/storagePaths";
->>>>>>>
 import { DesktopBackendBootstrap, PortSchema } from "@t3tools/contracts";
 import * as Config from "effect/Config";
 import * as Duration from "effect/Duration";
@@ -1277,15 +1269,11 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
     logWebSocketEvents,
     tailscaleServeEnabled,
     tailscaleServePort,
-<<<<<<<
-    ...(sharedSettingsPath === undefined ? {} : { sharedSettingsPath }),
-=======
     serverConfigFile: { path: serverConfigFile.path, unknownKeys: serverConfigFile.unknownKeys },
     ...(sharedSettingsPath === undefined ? {} : { sharedSettingsPath }),
     ...(storage.shadowedLegacyStateDir === undefined
       ? {}
       : { shadowedLegacyStateDir: storage.shadowedLegacyStateDir }),
->>>>>>>
   };
 
   return config;

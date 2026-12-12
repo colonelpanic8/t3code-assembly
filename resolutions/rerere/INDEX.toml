@@ -243,39 +243,9 @@ recorded = "2026-11-09T22:50:01.035078+00:00"
 
 [[resolution]]
 entry = "t3code/main/declarative-settings"
-hash = "0f88e75491f1749b39eae6e6f343c910adc4c396"
-paths = ["apps/server/src/serverSettings.ts"]
-recorded = "2026-12-11T20:11:31.498427030+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
-hash = "4cdce8665fa98e4c0a86e4e74740290067298898"
-paths = ["apps/server/src/cli/project.ts"]
-recorded = "2026-12-09T02:43:28.438996018+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
-hash = "4e0b6afb191e092c36aa3fa9314727f7f71f0e74"
-paths = ["apps/server/src/serverSettings.test.ts"]
-recorded = "2026-12-09T02:43:28.438996448+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
 hash = "508ca13a2e2781f3a6942aec3b446cfb13aa09b1"
 paths = ["packages/contracts/src/ipc.ts"]
 recorded = "2026-11-06T05:47:25.933347885+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
-hash = "5522c6b98ccf57b2e81d5d00100b2b29a10fc0d5"
-paths = ["apps/server/src/cli/config.ts"]
-recorded = "2026-12-09T02:43:28.438996669+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
-hash = "5f666b3e6e093f73fd257d5be48bbc8fd0e4dd03"
-paths = ["apps/server/src/cli/config.test.ts"]
-recorded = "2026-12-09T02:43:28.438996909+00:00"
 
 [[resolution]]
 entry = "t3code/main/declarative-settings"
@@ -285,21 +255,21 @@ recorded = "2026-10-28T13:24:32.357750905+00:00"
 
 [[resolution]]
 entry = "t3code/main/declarative-settings"
-hash = "8485c62cf7dca68c926ad007a21a935408917c3d"
-paths = ["apps/server/src/config.ts"]
-recorded = "2026-12-09T02:43:28.438997190+00:00"
-
-[[resolution]]
-entry = "t3code/main/declarative-settings"
 hash = "853f1b41e48faa7b6f346164628ab926e363fa18"
 paths = ["apps/desktop/src/app/DesktopEnvironment.ts"]
 recorded = "2026-11-09T22:50:20.259124+00:00"
 
 [[resolution]]
 entry = "t3code/main/declarative-settings"
-hash = "9eed882c519ede2bce9cee8b66c6040c3fd848ba"
-paths = ["apps/server/src/cli/feedback.test.ts"]
-recorded = "2026-12-09T02:43:28.438997470+00:00"
+hash = "b9f79fb22889a2212c91a06cda2a1895d142e16f"
+paths = ["apps/server/src/cli/config.ts"]
+recorded = "2026-12-12T06:25:24.905314509+00:00"
+
+[[resolution]]
+entry = "t3code/main/declarative-settings"
+hash = "c061edc63a8a5029786fa61bf3a2bcfc51f4bfb8"
+paths = ["apps/server/src/serverSettings.ts"]
+recorded = "2026-12-12T06:25:24.905316502+00:00"
 
 [[resolution]]
 entry = "t3code/main/declarative-settings"
@@ -609,6 +579,12 @@ recorded = "2026-10-15T04:10:02.422275455+00:00"
 
 [[resolution]]
 entry = "t3code/main/shared-server-settings"
+hash = "2e49cdb116d5afb8739e0b4ead694d852b73c626"
+paths = ["docs/user/install.md"]
+recorded = "2026-12-12T06:24:56.712521854+00:00"
+
+[[resolution]]
+entry = "t3code/main/shared-server-settings"
 hash = "3b571cc949410219fb477d2201d38f2d68847896"
 paths = ["apps/server/src/config.ts"]
 recorded = "2026-10-15T04:12:11.648444304+00:00"
@@ -636,12 +612,6 @@ entry = "t3code/main/shared-server-settings"
 hash = "c1258d6b9d1579fb2f5c641f7f117fdab2325211"
 paths = ["apps/server/src/serverSettings.ts"]
 recorded = "2026-12-06T00:14:43.899008136+00:00"
-
-[[resolution]]
-entry = "t3code/main/shared-server-settings"
-hash = "f4ee0cd66603d5bc5f2e982c409aaa59ca4118c2"
-paths = ["docs/user/install.md"]
-recorded = "2026-11-30T06:13:40.085493333+00:00"
 
 [[resolution]]
 entry = "t3code/main/sidebar-sort-criteria"
