@@ -69,6 +69,12 @@ missing_sha256 = "17f5b82d52b8d7a2f96eff23c6ec1d42b554c58a540327f9178c6810a38eef
 reason = "Inherited from managed-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. Since managed-peer-links accepts a fleet enrollment credential as a link's pairing code, it rewrites the EnvironmentAuth assertion that consumeMcpApprovalCode rejects the credential with not_a_pairing_code into two accepted consumeMcpApprovalCode calls. PairingGrantStore's redeemFleetEnrollment call is present, split across lines and also passing upstream's requiredScopes. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
 
 [[exception]]
+entry = "4699"
+missing_count = 2
+missing_sha256 = "fc6c75e504ab76575b99d38bc72886829734161e7e39699087e1e3877b9a6c04"
+reason = "In nix/package.nix, the assembly update notice fixup reads the full build record before combining its upstream field with the pinned Nightly release. The mobile fleet fixup replaces the single pnpm dependency hash with per-platform hashes."
+
+[[exception]]
 entry = "t3code/main/usage-host-resilience"
 missing_count = 4
 missing_sha256 = "4730a8602868a04021b6c288dbcc1671a1d9938bbddd82e052b36044e9e97d66"
