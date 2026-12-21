@@ -765,9 +765,9 @@ recorded = "2026-11-23T03:28:50.154284702+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
-hash = "6b0f7a54c3c0183bf922655022fb0646f705d565"
+hash = "6ec28cf7a0d863ea385a9d287fa614aa6af83eb4"
 paths = ["apps/desktop/src/app/DesktopConfig.ts"]
-recorded = "2026-12-20T06:57:45.185030770+00:00"
+recorded = "2026-12-20T21:49:31.441662+00:00"
 
 [[resolution]]
 entry = "t3code/main/pr-4437"
