@@ -69,13 +69,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-21T06:46:37.299768956+00:00",
+    "generated": "2026-12-21T08:14:36.901682690+00:00",
     "base": "8d34f6c7cf732ad36e06792fc9570b120ca6334d",
-    "commit": "a09f2b4179e409ca36302fb21dcfbbbac6436d3a",
-    "pre_provenance_commit": "490d25ab5518ac173dc5e782e77e88edb729fd6b",
-    "tree": "9b1a1dec8b7eb892c73193f029672b7e26c01e1b",
-    "built_tree": "17a94dc1da5fba28fb1739f96e6edbebda9cb24f",
-    "previous_tree": "fead7bd460f437ce307ed180854a31e723ffc5c3",
+    "commit": "47e63ec020f5526c8f48470365b4d96747de85fc",
+    "pre_provenance_commit": "2df795ca8c70407172718836e709e010199966d9",
+    "tree": "542cd52a706d46a94cdfa181eaa059d3d714fc9b",
+    "built_tree": "d183be0d58847b59457dae7958f459e29e28ce79",
+    "previous_tree": "9b1a1dec8b7eb892c73193f029672b7e26c01e1b",
     "tree_changed": true,
     "conflicts": 26,
     "manifest_entries": [
@@ -261,7 +261,7 @@
         "kind": "branch",
         "source": "fork:t3code/main/mobile-tailscale-fleet",
         "pin": "0ec7f85c31fb701d5c1b18a6dee50abf2bdd2f3c",
-        "fixup": "7939e48f9a14b78faf45c19cf811f9972d89800a"
+        "fixup": "e2fd7c3cfeb649c142ae908496385fe1436237b9"
       },
       {
         "name": "t3code/main/composer-control-shortcuts",
@@ -734,7 +734,7 @@
           "4fef955577ba467e14550dd01ba94552dba5befd",
           "617663dc1bf664bee2a922ff86f169c5915f7f3b"
         ],
-        "fixup": "7939e48f9a14b78faf45c19cf811f9972d89800a"
+        "fixup": "e2fd7c3cfeb649c142ae908496385fe1436237b9"
       },
       {
         "name": "t3code/main/composer-control-shortcuts",
