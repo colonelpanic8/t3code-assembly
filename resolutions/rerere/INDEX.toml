@@ -1166,6 +1166,12 @@ paths = ["apps/server/src/auth/EnvironmentAuth.ts"]
 recorded = "2026-12-18T19:43:11.754419945+00:00"
 
 [[resolution]]
+entry = "t3code/main/trust-clusters"
+hash = "34c90331a526b027a579f11cef5967e73fd9d18c"
+paths = ["apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx"]
+recorded = "2026-12-21T01:38:00.000000000+00:00"
+
+[[resolution]]
 entry = "t3code/main/usage-chart-provider-toggle"
 hash = "9dbe03220b929377962c50054b66ce1084a97c13"
 paths = ["apps/web/src/components/usage/usageSeries.test.ts"]

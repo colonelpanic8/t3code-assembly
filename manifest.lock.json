@@ -56,7 +56,7 @@
       "t3code/main/snooze-day-offsets": "5e993b64ea4f4d39f568b428dcac21a459cec5f5",
       "t3code/main/split-run-context-controls": "43cf20302e79ee6dec782ad0d63b9d07c2b021f5",
       "t3code/main/thread-pop-out": "6390f09f48d8184a9640fab6d031e0a078f87dbb",
-      "t3code/main/trust-clusters": "7c7fc11ae7852d6dcefdf8b036d71bd7ab1735c7",
+      "t3code/main/trust-clusters": "501a0aa6f262ac28ac8f8c10f3fb7d9e924ec18a",
       "t3code/main/typecheck-fixes": "a6c45fd7397954cc1755b038c5c954b6fd7c9b3d",
       "t3code/main/usage-breakdowns": "6eb2a3f8ac2206d549ecb09f3bb9a7ef76f96440",
       "t3code/main/usage-chart-provider-toggle": "2f46e8123af8de35773f6b78bc618bfdf6e94f65",
@@ -69,13 +69,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-20T21:51:52.060557+00:00",
+    "generated": "2026-12-21T01:45:04.617131952+00:00",
     "base": "951c532082705dbc3c754bc413de593002b54c2d",
-    "commit": "eadc8b261bf6c41663aa297e99e502d5b60db473",
-    "pre_provenance_commit": "9e65d83be80148f00823283493d65e812c16e681",
-    "tree": "e8af8cc33be4221214de261ea9d99b7baa662880",
-    "built_tree": "193371ceea335466068e18ce7b74b4a85017e2a4",
-    "previous_tree": "c263e393aff375d28b17735be82b792d7ee6ffb1",
+    "commit": "0bdd513c20083102fdc90a1ad61711e625124ed6",
+    "pre_provenance_commit": "18bb71806b304a688ba6e0cf0121e64f92268f43",
+    "tree": "b7e00b601deed2df7e7c23b67927dfd3271afbe3",
+    "built_tree": "5f948dd65f93f54993b8a02e57b642ed054f1989",
+    "previous_tree": "e8af8cc33be4221214de261ea9d99b7baa662880",
     "tree_changed": true,
     "conflicts": 25,
     "manifest_entries": [
@@ -460,7 +460,7 @@
         "name": "t3code/main/trust-clusters",
         "kind": "branch",
         "source": "fork:t3code/main/trust-clusters",
-        "pin": "7c7fc11ae7852d6dcefdf8b036d71bd7ab1735c7",
+        "pin": "501a0aa6f262ac28ac8f8c10f3fb7d9e924ec18a",
         "fixup": "faa4d067648a1cf0b31b39592a098aa1f1a047bd"
       }
     ],
@@ -1112,13 +1112,14 @@
       },
       {
         "name": "t3code/main/trust-clusters",
-        "oid": "7c7fc11ae7852d6dcefdf8b036d71bd7ab1735c7",
+        "oid": "501a0aa6f262ac28ac8f8c10f3fb7d9e924ec18a",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
           "111a5734f52ad7f5906465b63843622d1ffde06a",
           "1fa8f4744e8371483f9d2bb5febf54364d7325fc",
           "28451b9928e672720462a8ee1735b4cd30b2ae05",
+          "34c90331a526b027a579f11cef5967e73fd9d18c",
           "43999d37bf13df6b4492c4354e78b723a331f337",
           "4fba683475137893166d34ce10bd74c3390339e5",
           "5054bb9e5c119f288d4452b49d4a9951a8287757",
