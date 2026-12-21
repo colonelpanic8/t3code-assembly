@@ -11,12 +11,12 @@
       "t3code/main/assembly-update-notice": "ee40991be5a5e8a2cfea1b70bc18dea14b237a0f",
       "t3code/main/client-environment-suite": "8c73240f8ede06acc622fd45ca30454ca37f955f",
       "t3code/main/client-storage-separation": "cc282361c9fc4181767d5c23ceffdd1649aa9477",
-      "t3code/main/composer-control-shortcuts": "9ca96890a6eaa985bef62abc9a8a9da5613c69ce",
+      "t3code/main/composer-control-shortcuts": "7410579283385795771fd95fa3013163b83f0327",
       "t3code/main/copy-thread-markdown": "733290becba221dfbc581e93c996b77098273380",
       "t3code/main/declarative-settings": "3b507129f24728a0c327b0515760aa6e5f8851c0",
       "t3code/main/desktop-client-location": "9555efc596e15c0f6c2ead5fa860cd281c7d71a6",
       "t3code/main/desktop-interactive-popout": "17a3789ea7f12f28741648e06579c453ca025498",
-      "t3code/main/desktop-wake-reconnect": "235263b68c1ee5d0cf7395ce2840033dd6a1af1b",
+      "t3code/main/desktop-wake-reconnect": "5a53b7af450f89b9a90cda2766f70f7bc2e80e7c",
       "t3code/main/desktop-window-state": "b14f92e179369da0f4691912c3a6528407f7e76d",
       "t3code/main/environment-groups": "25b777eff334882d39334112c65496d983920d7f",
       "t3code/main/eva-extension": "a6edbdd850b85fb93f53d87e76632f33b0985bbd",
@@ -29,7 +29,7 @@
       "t3code/main/mobile-settings-feed": "8e26cc077161bffd72a9fb7408a85c947038fc89",
       "t3code/main/mobile-tailscale-fleet": "0ec7f85c31fb701d5c1b18a6dee50abf2bdd2f3c",
       "t3code/main/mobile-usage-breakdowns": "5540948aa0ce4b853fd593809b3c3c93a1c71909",
-      "t3code/main/mobile-usage-summary-cache": "01cbd4ecd165e0ec7e467907e118e395f67196d8",
+      "t3code/main/mobile-usage-summary-cache": "f6a6fbc02f6b5bbbb1a58dd8a12828d9e691d0c2",
       "t3code/main/pr-4257": "dddd89ba6b8aa44cb48a39d831caf0084f6dc086",
       "t3code/main/pr-4318": "c4750e2cc997d9681f7ebe04d2c4a80c56cf5e2c",
       "t3code/main/pr-4324": "417353f4529b97e3214162ac1f3ad2c9c41853e3",
@@ -64,18 +64,18 @@
       "t3code/main/usage-host-resilience": "ab6d41bdee28cc2637424b90915f688b69694344",
       "t3code/main/usage-refresh-contrast": "67d8d5178efdab01f753e89e3e98812d8e276ced",
       "t3code/main/usage-scan-backoff": "61dac78912d9e8242d50556d8bab03eef9e30d26",
-      "t3code/main/usage-summary-cache": "1f4e71b12bcbe4f5939b59c9bd08a7a9379395b1"
+      "t3code/main/usage-summary-cache": "9692b3d5ac7c3f716466bea407b1ed38dde33b62"
     }
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-21T06:29:21.383405063+00:00",
+    "generated": "2026-12-21T06:46:37.299768956+00:00",
     "base": "8d34f6c7cf732ad36e06792fc9570b120ca6334d",
-    "commit": "f1e7f17adebed784219456876d431b910a837bfd",
-    "pre_provenance_commit": "bfefbd814cfe493fb6301894ebf060c9f2bbde98",
-    "tree": "fead7bd460f437ce307ed180854a31e723ffc5c3",
-    "built_tree": "05bb3e53f4b1d7d505c498f808324ddf34862244",
-    "previous_tree": "b7e00b601deed2df7e7c23b67927dfd3271afbe3",
+    "commit": "a09f2b4179e409ca36302fb21dcfbbbac6436d3a",
+    "pre_provenance_commit": "490d25ab5518ac173dc5e782e77e88edb729fd6b",
+    "tree": "9b1a1dec8b7eb892c73193f029672b7e26c01e1b",
+    "built_tree": "17a94dc1da5fba28fb1739f96e6edbebda9cb24f",
+    "previous_tree": "fead7bd460f437ce307ed180854a31e723ffc5c3",
     "tree_changed": true,
     "conflicts": 26,
     "manifest_entries": [
@@ -170,7 +170,7 @@
         "kind": "branch",
         "source": "fork:t3code/main/client-environment-suite",
         "pin": "8c73240f8ede06acc622fd45ca30454ca37f955f",
-        "fixup": "c4a3bd373c460d9f2efd5c4704aa44bdec2256e7"
+        "fixup": "a8aa4da59d0dff04677f3f2142b5d877b3dac1b9"
       },
       {
         "name": "t3code/main/pr-4593",
@@ -267,7 +267,7 @@
         "name": "t3code/main/composer-control-shortcuts",
         "kind": "branch",
         "source": "fork:t3code/main/composer-control-shortcuts",
-        "pin": "9ca96890a6eaa985bef62abc9a8a9da5613c69ce"
+        "pin": "7410579283385795771fd95fa3013163b83f0327"
       },
       {
         "name": "t3code/main/usage-breakdowns",
@@ -279,7 +279,7 @@
         "name": "t3code/main/usage-summary-cache",
         "kind": "branch",
         "source": "fork:t3code/main/usage-summary-cache",
-        "pin": "1f4e71b12bcbe4f5939b59c9bd08a7a9379395b1",
+        "pin": "9692b3d5ac7c3f716466bea407b1ed38dde33b62",
         "fixup": "4886c2702c37fe07125c39960c28b6044895867e"
       },
       {
@@ -383,7 +383,7 @@
         "name": "t3code/main/mobile-usage-summary-cache",
         "kind": "branch",
         "source": "fork:t3code/main/mobile-usage-summary-cache",
-        "pin": "01cbd4ecd165e0ec7e467907e118e395f67196d8"
+        "pin": "f6a6fbc02f6b5bbbb1a58dd8a12828d9e691d0c2"
       },
       {
         "name": "t3code/main/sidebar-sort-criteria",
@@ -415,7 +415,7 @@
         "name": "t3code/main/desktop-wake-reconnect",
         "kind": "branch",
         "source": "fork:t3code/main/desktop-wake-reconnect",
-        "pin": "235263b68c1ee5d0cf7395ce2840033dd6a1af1b"
+        "pin": "5a53b7af450f89b9a90cda2766f70f7bc2e80e7c"
       },
       {
         "name": "t3code/main/thread-pop-out",
@@ -595,7 +595,7 @@
           "e26c26c01e0f41a433f0576ceb195d9dc918a051",
           "edabd1e217a7d4a6ce043922ce8f2fd443d232a8"
         ],
-        "fixup": "c4a3bd373c460d9f2efd5c4704aa44bdec2256e7"
+        "fixup": "a8aa4da59d0dff04677f3f2142b5d877b3dac1b9"
       },
       {
         "name": "t3code/main/pr-4593",
@@ -738,7 +738,7 @@
       },
       {
         "name": "t3code/main/composer-control-shortcuts",
-        "oid": "9ca96890a6eaa985bef62abc9a8a9da5613c69ce",
+        "oid": "7410579283385795771fd95fa3013163b83f0327",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
@@ -752,7 +752,7 @@
       },
       {
         "name": "t3code/main/usage-summary-cache",
-        "oid": "1f4e71b12bcbe4f5939b59c9bd08a7a9379395b1",
+        "oid": "9692b3d5ac7c3f716466bea407b1ed38dde33b62",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -945,7 +945,7 @@
       },
       {
         "name": "t3code/main/mobile-usage-summary-cache",
-        "oid": "01cbd4ecd165e0ec7e467907e118e395f67196d8",
+        "oid": "f6a6fbc02f6b5bbbb1a58dd8a12828d9e691d0c2",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -1023,7 +1023,7 @@
       },
       {
         "name": "t3code/main/desktop-wake-reconnect",
-        "oid": "235263b68c1ee5d0cf7395ce2840033dd6a1af1b",
+        "oid": "5a53b7af450f89b9a90cda2766f70f7bc2e80e7c",
         "status": "merged",
         "conflicted": false,
         "resolutions": []
