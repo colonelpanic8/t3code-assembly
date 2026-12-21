@@ -69,13 +69,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-21T09:29:30.355077400+00:00",
+    "generated": "2026-12-21T10:58:41.848132111+00:00",
     "base": "8d34f6c7cf732ad36e06792fc9570b120ca6334d",
-    "commit": "38059aa84f655b6a15901fdeb886428bf148818a",
-    "pre_provenance_commit": "3e6f703d7c8fe774a39091122ad810f5f936a22b",
-    "tree": "288672a7692eca7955e460a29a90b76e58abb6f9",
-    "built_tree": "0f52664b45aa20fd80ee58f4cfda76bd6109a0d7",
-    "previous_tree": "542cd52a706d46a94cdfa181eaa059d3d714fc9b",
+    "commit": "f87fecb3eea84c9fa1121ac55ca5c935a96836f8",
+    "pre_provenance_commit": "b17e8dbfc32059c2e26075a1e3a5138efb69ddde",
+    "tree": "7350b50ccd16a51257f4ed93452042ffdc72c7e1",
+    "built_tree": "16e2f6b133b5fea42587c066cac00be9293ae811",
+    "previous_tree": "288672a7692eca7955e460a29a90b76e58abb6f9",
     "tree_changed": true,
     "conflicts": 26,
     "manifest_entries": [
@@ -460,7 +460,7 @@
         "kind": "branch",
         "source": "fork:t3code/main/trust-clusters",
         "pin": "573dcb26a27f1f06fe950d620f95528239c39ce2",
-        "fixup": "faa4d067648a1cf0b31b39592a098aa1f1a047bd"
+        "fixup": "25f29fb1bce8072206551849b1a23497671f19fe"
       }
     ],
     "results": [
@@ -1147,7 +1147,7 @@
           "fda86660dd483b0e86bfe8ffeec34f5f586441aa",
           "fe624ec5bd9f1b8c180c5df735a97d1530c01b3f"
         ],
-        "fixup": "faa4d067648a1cf0b31b39592a098aa1f1a047bd"
+        "fixup": "25f29fb1bce8072206551849b1a23497671f19fe"
       }
     ]
   }

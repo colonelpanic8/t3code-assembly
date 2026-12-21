@@ -1,3 +1,61 @@
+diff --git a/apps/mobile/src/features/settings/SettingsClustersRouteScreen.tsx b/apps/mobile/src/features/settings/SettingsClustersRouteScreen.tsx
+index fa71e683996..95366eb9642 100644
+--- a/apps/mobile/src/features/settings/SettingsClustersRouteScreen.tsx
++++ b/apps/mobile/src/features/settings/SettingsClustersRouteScreen.tsx
+@@ -16,6 +16,7 @@ import {
+   clusterRoleWords,
+   clusterStatus,
+ } from "@t3tools/client-runtime/cluster";
++import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+ import type { ClusterId, ClusterInfo, EnvironmentId } from "@t3tools/contracts";
+ import { T, useGT, useMessages, Var } from "gt-react-native";
+ import { type ReactNode, useCallback, useState } from "react";
+@@ -28,7 +29,6 @@ import { Button } from "../../components/ui/Button";
+ import * as Dialog from "../../components/ui/Dialog";
+ import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
+ import { cn } from "../../lib/cn";
+-import { relativeTime } from "../../lib/time";
+ import { appAtomRegistry } from "../../state/atom-registry";
+ import { deviceClusters } from "../../state/clusters";
+ import { environmentClusters, useClusterHosts } from "../../state/environmentClusters";
+@@ -73,7 +73,7 @@ type Host = ClusterOverview["hosts"][number];
+ 
+ const fromEpoch = (seconds: number) => formatEpochMillis(seconds * 1_000);
+ const relativeEpoch = (seconds: number, m: ReturnType<typeof useMessages>) =>
+-  relativeTime(new Date(seconds * 1_000).toISOString(), Date.now(), m);
++  formatRelativeTimeLabel(new Date(seconds * 1_000).toISOString(), m, Date.now());
+ 
+ /** The trust clusters this device and the connected environments are in, one at a time. */
+ export function SettingsClustersRouteScreen() {
+diff --git a/apps/web/src/components/settings/ClustersSettings.tsx b/apps/web/src/components/settings/ClustersSettings.tsx
+index b989692019b..8afdb8c6c47 100644
+--- a/apps/web/src/components/settings/ClustersSettings.tsx
++++ b/apps/web/src/components/settings/ClustersSettings.tsx
+@@ -14,6 +14,7 @@ import {
+   clusterRoleWords,
+   clusterStatus,
+ } from "@t3tools/client-runtime/cluster";
++import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+ import type { ClusterId, ClusterInfo, EnvironmentId } from "@t3tools/contracts";
+ import { MonitorIcon, SmartphoneIcon } from "lucide-react";
+ import { T, useGT, useMessages, Var } from "gt-react";
+@@ -27,7 +28,6 @@ import { useLiveRefresh } from "../../hooks/useLiveRefresh";
+ import { useClientSettings } from "../../hooks/useSettings";
+ import { cn } from "../../lib/utils";
+ import { textDirection } from "../../textDirection";
+-import { formatRelativeTimeLabel } from "../../timestampFormat";
+ import { accessConfig } from "../auth/ConnectAgentSurface";
+ import { Button } from "../ui/button";
+ import {
+@@ -65,7 +65,7 @@ const useFormatEpoch = () => {
+ const useRelativeEpoch = () => {
+   const m = useMessages();
+   return (seconds: number) =>
+-    formatRelativeTimeLabel(new Date(seconds * 1_000).toISOString(), Date.now(), m);
++    formatRelativeTimeLabel(new Date(seconds * 1_000).toISOString(), m, Date.now());
+ };
+ 
+ /** The trust clusters this device and the connected environments are in, one at a time. */
 diff --git a/apps/server/src/cli/cluster.test.ts b/apps/server/src/cli/cluster.test.ts
 index 0d58f043b4f..ba7b6b562d9 100644
 --- a/apps/server/src/cli/cluster.test.ts

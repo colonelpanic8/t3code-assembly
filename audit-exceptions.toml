@@ -130,6 +130,6 @@ reason = "Inherited from usage-summary-cache, which this branch carries: in the 
 
 [[exception]]
 entry = "t3code/main/trust-clusters"
-missing_count = 8
-missing_sha256 = "cc546e715ba2f32a15c91f921b6961eb03d393f8a9db06da94765660ef6a998d"
-reason = "The trust-clusters fixup keeps the live runtime record in the CLI to read the fleet environment ID, derives serverRunning from its presence, and passes the override to layerPeerLinks. PeerLinks.store accepts the optional managed fingerprint from its caller. In ws.ts one Layer.provide supplies both Clusters and ClusterAccess via Layer.merge to stay within the pipe argument limit."
+missing_count = 10
+missing_sha256 = "6129a7eb4821ce1183d8b2c3de1178113b11112ea452a6fa9c12bc6e50f239aa"
+reason = "The trust-clusters fixup keeps the live runtime record in the CLI to read the fleet environment ID, derives serverRunning from its presence, and passes the override to layerPeerLinks. PeerLinks.store accepts the optional managed fingerprint from its caller. In ws.ts one Layer.provide supplies both Clusters and ClusterAccess via Layer.merge to stay within the pipe argument limit. On the assembly's base, relative-time formatting moved into @t3tools/client-runtime/relative-time with swapped (isoDate, resolve, nowMs) arguments, so ClustersSettings.tsx and SettingsClustersRouteScreen.tsx import and call formatRelativeTimeLabel from there instead of timestampFormat and lib/time."
