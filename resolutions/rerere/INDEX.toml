@@ -344,6 +344,12 @@ paths = ["apps/server/src/serverSettings.ts"]
 recorded = "2026-12-17T03:59:29.319181689+00:00"
 
 [[resolution]]
+entry = "t3code/main/desktop-client-location"
+hash = "28173fc2becba505bd2ce25d9856482ad5d1f558"
+paths = ["apps/desktop/src/app/DesktopEnvironment.ts"]
+recorded = "2026-12-21T06:12:44.429274986+00:00"
+
+[[resolution]]
 entry = "t3code/main/desktop-interactive-popout"
 hash = "1e613ecf64881a3a61acfb8aff4fcc2dd292fb29"
 paths = ["apps/web/src/i18n/translations/pl.json"]
@@ -672,6 +678,12 @@ entry = "t3code/main/mobile-usage-breakdowns"
 hash = "4838b14f4c64cfd55acae020ad3f51ff427e2015"
 paths = ["apps/mobile/src/persistence/mobile-preferences.ts"]
 recorded = "2026-11-17T20:10:48.230920318+00:00"
+
+[[resolution]]
+entry = "t3code/main/mobile-usage-breakdowns"
+hash = "f4ae3900170796d992ee17dea70768b5e5784e7b"
+paths = ["apps/web/src/components/usage/usageSeries.test.ts"]
+recorded = "2026-12-21T06:29:06.274594094+00:00"
 
 [[resolution]]
 entry = "t3code/main/mobile-usage-summary-cache"
@@ -1017,6 +1029,12 @@ recorded = "2026-12-18T19:43:11.754411930+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
+hash = "34c90331a526b027a579f11cef5967e73fd9d18c"
+paths = ["apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx"]
+recorded = "2026-12-21T01:38:00.000000000+00:00"
+
+[[resolution]]
+entry = "t3code/main/trust-clusters"
 hash = "43999d37bf13df6b4492c4354e78b723a331f337"
 paths = ["apps/mobile/src/i18n/translations/zh.json"]
 recorded = "2026-12-18T19:43:11.754412320+00:00"
@@ -1164,12 +1182,6 @@ entry = "t3code/main/trust-clusters"
 hash = "f5d41044bd4a326b0e17d6bc3f7a965cefd9d3ac"
 paths = ["apps/server/src/auth/EnvironmentAuth.ts"]
 recorded = "2026-12-18T19:43:11.754419945+00:00"
-
-[[resolution]]
-entry = "t3code/main/trust-clusters"
-hash = "34c90331a526b027a579f11cef5967e73fd9d18c"
-paths = ["apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx"]
-recorded = "2026-12-21T01:38:00.000000000+00:00"
 
 [[resolution]]
 entry = "t3code/main/usage-chart-provider-toggle"

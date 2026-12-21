@@ -425,7 +425,6 @@ patch = "patches/show-connected-server-versions.patch"
 
 [[entry]]
 branch = "fork:t3code/main/sidebar-one-time-schedules"
-fixup = "patches/sidebar-one-time-schedules-environment-scope.patch"
 
 # Snooze options can wake N calendar days from today at a set local time
 # ("In 3 days, Thu 9:00 AM"); the defaults add 2 and 3 days at 9:00.

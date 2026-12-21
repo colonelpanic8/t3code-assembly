@@ -129,12 +129,6 @@ missing_sha256 = "b24a01748aeaaf498c2775dd28852a3b47d19333410e521fa52bc4587138b6
 reason = "Inherited from usage-summary-cache, which this branch carries: in the web usage atom, usage-summary-cache's coherence fixup (patches/usage-cache-host-resilience.patch) puts usage-host-resilience's `!isConnected && summary === null` unavailable check first, so the later last-reported-usage branch drops its now-redundant `summary !== null` term (`!isConnected && !isConnecting && phase !== \"reconnecting\"`), and the formatter wraps its msg(\"This environment is not connected. Totals include its last reported usage.\") call across lines with the same text."
 
 [[exception]]
-entry = "t3code/main/sidebar-one-time-schedules"
-missing_count = 1
-missing_sha256 = "693a568ad9c4cff65e8bd1d9a3ff83fa3021f6fb12c25665af96b2c5c2fe4c66"
-reason = "patches/sidebar-one-time-schedules-environment-scope.patch passes searchConnectedEnvironmentIds instead of connectedEnvironmentIds to SidebarScheduledTasks so scheduled tasks also respect the sidebar environment scope filter."
-
-[[exception]]
 entry = "t3code/main/trust-clusters"
 missing_count = 8
 missing_sha256 = "cc546e715ba2f32a15c91f921b6961eb03d393f8a9db06da94765660ef6a998d"
