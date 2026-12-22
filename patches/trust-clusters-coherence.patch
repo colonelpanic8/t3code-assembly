@@ -27,35 +27,6 @@ index fa71e683996..95366eb9642 100644
  
  /** The trust clusters this device and the connected environments are in, one at a time. */
  export function SettingsClustersRouteScreen() {
-diff --git a/apps/web/src/components/settings/ClustersSettings.tsx b/apps/web/src/components/settings/ClustersSettings.tsx
-index b989692019b..8afdb8c6c47 100644
---- a/apps/web/src/components/settings/ClustersSettings.tsx
-+++ b/apps/web/src/components/settings/ClustersSettings.tsx
-@@ -14,6 +14,7 @@ import {
-   clusterRoleWords,
-   clusterStatus,
- } from "@t3tools/client-runtime/cluster";
-+import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
- import type { ClusterId, ClusterInfo, EnvironmentId } from "@t3tools/contracts";
- import { MonitorIcon, SmartphoneIcon } from "lucide-react";
- import { T, useGT, useMessages, Var } from "gt-react";
-@@ -27,7 +28,6 @@ import { useLiveRefresh } from "../../hooks/useLiveRefresh";
- import { useClientSettings } from "../../hooks/useSettings";
- import { cn } from "../../lib/utils";
- import { textDirection } from "../../textDirection";
--import { formatRelativeTimeLabel } from "../../timestampFormat";
- import { accessConfig } from "../auth/ConnectAgentSurface";
- import { Button } from "../ui/button";
- import {
-@@ -65,7 +65,7 @@ const useFormatEpoch = () => {
- const useRelativeEpoch = () => {
-   const m = useMessages();
-   return (seconds: number) =>
--    formatRelativeTimeLabel(new Date(seconds * 1_000).toISOString(), Date.now(), m);
-+    formatRelativeTimeLabel(new Date(seconds * 1_000).toISOString(), m, Date.now());
- };
- 
- /** The trust clusters this device and the connected environments are in, one at a time. */
 diff --git a/apps/server/src/cli/cluster.test.ts b/apps/server/src/cli/cluster.test.ts
 index 0d58f043b4f..ba7b6b562d9 100644
 --- a/apps/server/src/cli/cluster.test.ts
@@ -106,10 +77,10 @@ index 0d58f043b4f..ba7b6b562d9 100644
  
        yield* cli("list");
 diff --git a/apps/server/src/cli/cluster.ts b/apps/server/src/cli/cluster.ts
-index 3bc89ce2c6c..e8e35a3c03c 100644
+index 94f1d8963ab..428c6304a63 100644
 --- a/apps/server/src/cli/cluster.ts
 +++ b/apps/server/src/cli/cluster.ts
-@@ -43,17 +43,22 @@ const runWithClusters = Effect.fn("cluster.runWithClusters")(function* <A, E>(
+@@ -44,17 +44,22 @@ const runWithClusters = Effect.fn("cluster.runWithClusters")(function* <A, E>(
  ) {
    const logLevel = yield* GlobalFlag.LogLevel;
    const config = yield* resolveCliAuthConfig(flags, logLevel, options);
@@ -136,16 +107,247 @@ index 3bc89ce2c6c..e8e35a3c03c 100644
    );
  });
  
+diff --git a/apps/server/src/peer/ManagedPeerLinks.test.ts b/apps/server/src/peer/ManagedPeerLinks.test.ts
+index 226d5c732c8..47fbb59697a 100644
+--- a/apps/server/src/peer/ManagedPeerLinks.test.ts
++++ b/apps/server/src/peer/ManagedPeerLinks.test.ts
+@@ -10,7 +10,9 @@ import * as FileSystem from "effect/FileSystem";
+ import * as Layer from "effect/Layer";
+ import * as Option from "effect/Option";
+ import * as Redacted from "effect/Redacted";
++import * as FetchHttpClient from "effect/http/FetchHttpClient";
+ 
++import { serveMember } from "../cluster/Clusters.testkit.ts";
+ import * as ServerConfig from "../config.ts";
+ import * as ManagedPeerLinks from "./ManagedPeerLinks.ts";
+ import * as PeerLinks from "./PeerLinks.ts";
+@@ -29,6 +31,12 @@ const box = descriptorOf("fleet:box", "Box");
+ const makeA = (path: string) =>
+   Effect.gen(function* () {
+     const context = yield* layerLinkingEnvironment(laptop).pipe(Layer.build);
++    const links = Context.get(context, PeerLinks.PeerLinks);
++    return { links, reconcile: yield* reconcilerFor(path, links) };
++  });
++
++const reconcilerFor = (path: string, links: PeerLinks.PeerLinks["Service"]) =>
++  Effect.gen(function* () {
+     const config = yield* ServerConfig.ServerConfig.pipe(
+       Effect.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-managed-peers-" })),
+     );
+@@ -36,18 +44,15 @@ const makeA = (path: string) =>
+       Layer.provide(
+         Layer.succeed(ServerConfig.ServerConfig, { ...config, managedPeerLinksPath: path }),
+       ),
+-      Layer.provide(Layer.succeedContext(context)),
++      Layer.provide(Layer.succeed(PeerLinks.PeerLinks, links)),
+       Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
+       Layer.build,
+     );
+-    return {
+-      links: Context.get(context, PeerLinks.PeerLinks),
+-      reconcile: Context.get(managed, ManagedPeerLinks.ManagedPeerLinks).reconcile,
+-    };
++    return Context.get(managed, ManagedPeerLinks.ManagedPeerLinks).reconcile;
+   });
+ 
+ const enrollmentAt = (
+-  peer: ServedPeer,
++  peer: Pick<ServedPeer, "auth">,
+   scopes?: ReadonlyArray<typeof AuthOrchestrationReadScope>,
+ ) =>
+   peer.auth
+@@ -127,3 +132,84 @@ it.effect("keeps the links a managed peer links file lists, and only those", ()
+     }),
+   ).pipe(Effect.provide(Layer.mergeAll(NodeHttpServer.layerTest, NodeServices.layer))),
+ );
++
++it.live(
++  "a trust cluster takes over the file's link, and the file makes it again if that ends",
++  () =>
++    Effect.scoped(
++      Effect.gen(function* () {
++        const fs = yield* FileSystem.FileSystem;
++        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-managed-peers-cluster-" });
++        const path = `${dir}/managed-peer-links.json`;
++        const [a, b] = yield* Effect.all([serveMember(laptop), serveMember(box)]);
++        const pairingCode = yield* enrollmentAt(b);
++        const listWith = (access: AuthMcpClientAccess) =>
++          fs.writeFileString(
++            path,
++            JSON.stringify({
++              version: 1,
++              links: [
++                {
++                  environmentId: box.environmentId,
++                  label: "Box",
++                  urls: [b.url],
++                  access,
++                  pairingCode,
++                },
++              ],
++            }),
++          );
++        const applyFile = yield* reconcilerFor(path, a.links);
++        const accessOf = a.links
++          .get(box.environmentId)
++          .pipe(Effect.map((link) => Option.getOrThrow(link).access));
++        const via = Effect.gen(function* () {
++          const [own] = yield* a.clusters.reports(cluster);
++          return own?.reaches.map((reach) => reach.via);
++        });
++
++        yield* listWith("full-access");
++        expect(yield* applyFile).toMatchObject({ linked: [box.environmentId], failed: [] });
++        const { cluster } = yield* a.clusters.create({ name: "personal" });
++        const invite = yield* a.clusters.invite({
++          cluster,
++          kind: "server",
++          serve: true,
++          reach: true,
++          admit: false,
++          access: "full-access",
++        });
++
++        // A member that offers less than the file's link gives leaves that link in place.
++        yield* b.clusters.join({ invite: invite.token, offer: "read-only" });
++        yield* a.clusters.reconcile;
++        expect(yield* via).toEqual(["fleet"]);
++        expect(yield* accessOf).toBe("full-access");
++
++        yield* b.clusters.configure({ cluster, offer: "full-access" });
++        yield* b.clusters.reconcile;
++        yield* a.clusters.reconcile;
++        expect(yield* via).toEqual(["cluster"]);
++        expect(yield* accessOf).toBe("full-access");
++        // The file's session there ended with its link.
++        expect((yield* b.linkSessions).map((session) => session.client.label)).toEqual([
++          "T3 Code · Laptop · personal",
++        ]);
++
++        // Neither side takes it back from the other.
++        const settled = yield* a.links.tokenNames;
++        expect(yield* applyFile).toMatchObject({ linked: [], unlinked: [], failed: [] });
++        yield* a.clusters.reconcile;
++        expect(yield* a.links.tokenNames).toEqual(settled);
++
++        yield* a.clusters.leave(cluster);
++        expect(yield* a.links.get(box.environmentId)).toEqual(Option.none());
++        expect(yield* applyFile).toMatchObject({ linked: [box.environmentId], failed: [] });
++        expect(yield* accessOf).toBe("full-access");
++      }),
++    ).pipe(
++      Effect.provide(
++        Layer.mergeAll(NodeHttpServer.layerTest, NodeServices.layer, FetchHttpClient.layer),
++      ),
++    ),
++);
+diff --git a/apps/server/src/peer/ManagedPeerLinks.ts b/apps/server/src/peer/ManagedPeerLinks.ts
+index 46c18fce91b..a31ff1a9e13 100644
+--- a/apps/server/src/peer/ManagedPeerLinks.ts
++++ b/apps/server/src/peer/ManagedPeerLinks.ts
+@@ -12,6 +12,7 @@ import * as Effect from "effect/Effect";
+ import * as Hex from "effect/encoding/Hex";
+ import * as FileSystem from "effect/FileSystem";
+ import * as Layer from "effect/Layer";
++import * as Option from "effect/Option";
+ import * as Schedule from "effect/Schedule";
+ import * as Schema from "effect/Schema";
+ import type * as Scope from "effect/Scope";
+@@ -66,7 +67,8 @@ const RECONCILE_SCHEDULE = Schedule.spaced(Duration.minutes(5));
+ /**
+  * Keeps the links `T3CODE_MANAGED_PEER_LINKS_FILE` lists. The file owns them: an entry is linked
+  * again when it changes or its link nears expiry, and a link whose entry is gone (all of them when
+- * no file is set) is unlinked. Links made by hand are left alone.
++ * no file is set) is unlinked. Links made by hand are left alone, and so is a trust cluster's
++ * link until it lapses.
+  */
+ export class ManagedPeerLinks extends Context.Service<
+   ManagedPeerLinks,
+@@ -123,11 +125,27 @@ const make = Effect.gen(function* () {
+     return file.links;
+   });
+ 
++  const heldByCluster = Effect.fnUntraced(function* (
++    environmentId: EnvironmentId,
++    tokenNames: ReadonlyMap<EnvironmentId, string>,
++  ) {
++    if (!tokenNames.get(environmentId)?.startsWith(PeerLinks.CLUSTER_SECRET_PREFIX)) return false;
++    const stored = yield* links.get(environmentId);
++    return (
++      Option.isSome(stored) && DateTime.isGreaterThan(stored.value.expiresAt, yield* DateTime.now)
++    );
++  });
++
+   const linkEntry = Effect.fn("ManagedPeerLinks.linkEntry")(function* (
+     entry: ManagedPeerLinkEntry,
+     managed: ReadonlyMap<EnvironmentId, PeerLinks.ManagedPeerLinkRow>,
++    tokenNames: ReadonlyMap<EnvironmentId, string>,
+     renewBy: DateTime.Utc,
+   ) {
++    const byCluster = yield* heldByCluster(entry.environmentId, tokenNames).pipe(
++      Effect.mapError((error) => error.message),
++    );
++    if (byCluster) return "unchanged" as const;
+     const pairingCode = yield* readSecret(entry.pairingCode);
+     const fingerprint = yield* fingerprintOf(entry, pairingCode);
+     const current = managed.get(entry.environmentId);
+@@ -169,11 +187,12 @@ const make = Effect.gen(function* () {
+     const managed = new Map(
+       (yield* links.listManaged).map((row) => [row.environmentId, row] as const),
+     );
++    const tokenNames = yield* links.tokenNames;
+     const renewBy = DateTime.addDuration(yield* DateTime.now, RENEW_BEFORE);
+     const outcomes = yield* Effect.forEach(
+       entries,
+       (entry) =>
+-        linkEntry(entry, managed, renewBy).pipe(
++        linkEntry(entry, managed, tokenNames, renewBy).pipe(
+           Effect.result,
+           Effect.map((result) => ({ environmentId: entry.environmentId, result })),
+         ),
 diff --git a/apps/server/src/peer/PeerLinks.ts b/apps/server/src/peer/PeerLinks.ts
-index 5e176a76c1a..4f310bd0ab8 100644
+index 5e176a76c1a..fa273b6784c 100644
 --- a/apps/server/src/peer/PeerLinks.ts
 +++ b/apps/server/src/peer/PeerLinks.ts
-@@ -650,15 +650,19 @@ const make = Effect.gen(function* () {
+@@ -178,6 +178,8 @@ export interface ManagedPeerLinkRow {
+  * also carries the fingerprint of the entry it was made from.
+  */
+ const MANAGED_SECRET_PREFIX = "managed-peer-link-";
++/** Names the token of a link a trust cluster made and keeps, so a managed file leaves it alone. */
++export const CLUSTER_SECRET_PREFIX = "cluster-peer-link-";
+ const managedFingerprintOf = (secretName: string) => {
+   if (!secretName.startsWith(MANAGED_SECRET_PREFIX)) return undefined;
+   const [fingerprint] = secretName.slice(MANAGED_SECRET_PREFIX.length).split("-");
+@@ -310,13 +312,9 @@ const make = Effect.gen(function* () {
+   const disabled = managedCapabilityDenial(serverSettings.managedPolicy, "linkedEnvironments");
+ 
+   /** A fresh name for one link's token; the row records it. */
+-  const newSecretName = (managedFingerprint: string | undefined) =>
++  const newSecretName = (prefix: string) =>
+     random.randomBytes(16).pipe(
+-      Effect.map((bytes) =>
+-        managedFingerprint === undefined
+-          ? `peer-link-${Hex.encode(bytes)}`
+-          : `${MANAGED_SECRET_PREFIX}${managedFingerprint}-${Hex.encode(bytes)}`,
+-      ),
++      Effect.map((bytes) => `${prefix}${Hex.encode(bytes)}`),
+       Effect.orDie,
+     );
+ 
+@@ -650,15 +648,26 @@ const make = Effect.gen(function* () {
        lastReachedAt: now,
        lastError: null,
      };
 -    yield* store(linked, issued.access_token);
-+    yield* store(linked, issued.access_token, options?.managedFingerprint);
++    yield* store(
++      linked,
++      issued.access_token,
++      yield* newSecretName(
++        options?.managedFingerprint === undefined
++          ? "peer-link-"
++          : `${MANAGED_SECRET_PREFIX}${options.managedFingerprint}-`,
++      ),
++    );
      return { link: linked, alreadyLinked: false };
    });
  
@@ -154,20 +356,28 @@ index 5e176a76c1a..4f310bd0ab8 100644
 +  const store = Effect.fn("PeerLinks.store")(function* (
 +    linked: PeerLink,
 +    accessToken: string,
-+    managedFingerprint?: string,
++    secretName: string,
 +  ) {
      // The token goes under a name of its own before the row points at it,
      // so the row and its token are replaced together.
 -    const secretName = yield* newSecretName(options?.managedFingerprint);
-+    const secretName = yield* newSecretName(managedFingerprint);
      yield* secrets
        .set(secretName, new TextEncoder().encode(accessToken))
        .pipe(Effect.catch(failStorage));
+@@ -734,7 +743,7 @@ const make = Effect.gen(function* () {
+       lastReachedAt: now,
+       lastError: null,
+     };
+-    yield* store(linked, input.token);
++    yield* store(linked, input.token, yield* newSecretName(CLUSTER_SECRET_PREFIX));
+     return linked;
+   });
+ 
 diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
-index 42a8476b7be..89f98e8e021 100644
+index a4bc8a13474..b9b4caa0213 100644
 --- a/apps/server/src/server.ts
 +++ b/apps/server/src/server.ts
-@@ -1100,6 +1100,12 @@ const layerMakeRoutes = Layer.mergeAll(
+@@ -1103,6 +1103,12 @@ const layerMakeRoutes = Layer.mergeAll(
      Layer.provide(
        Layer.mergeAll(PeerForwarding.layer, PeerThreadRelay.layer, PeerClientPairing.layer).pipe(
          Layer.provideMerge(PeerMcpClient.layer),
@@ -204,10 +414,10 @@ index 8c0e6c6e960..7e538cd97dc 100644
      ...(input.config.privateNetworkOnly ? { privateNetworkOnly: true } : {}),
      port: input.port,
 diff --git a/apps/server/src/ws.ts b/apps/server/src/ws.ts
-index 016f4596a4f..b279e23edd7 100644
+index 8396f48e4b8..99f4d1bc2c2 100644
 --- a/apps/server/src/ws.ts
 +++ b/apps/server/src/ws.ts
-@@ -5290,8 +5290,12 @@ export const layer = Layer.unwrap(
+@@ -5313,8 +5313,12 @@ export const layer = Layer.unwrap(
                  ),
                ),
                Layer.provide(Layer.succeed(PeerLinks.PeerLinks, peerLinks)),
@@ -222,6 +432,51 @@ index 016f4596a4f..b279e23edd7 100644
                Layer.provide(Layer.succeed(PeerLinkRequests.PeerLinkRequests, peerLinkRequests)),
                Layer.provide(Layer.succeed(PeerThreadRelay.PeerThreadRelay, peerThreadRelay)),
                Layer.provide(Layer.succeed(PeerClientPairing.PeerClientPairing, peerClientPairing)),
+diff --git a/apps/web/src/components/settings/ClustersSettings.tsx b/apps/web/src/components/settings/ClustersSettings.tsx
+index fc8d3d7f081..73f036832f4 100644
+--- a/apps/web/src/components/settings/ClustersSettings.tsx
++++ b/apps/web/src/components/settings/ClustersSettings.tsx
+@@ -14,6 +14,7 @@ import {
+   clusterRoleWords,
+   clusterStatus,
+ } from "@t3tools/client-runtime/cluster";
++import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+ import type { ClusterId, ClusterInfo, EnvironmentId } from "@t3tools/contracts";
+ import { MonitorIcon, SmartphoneIcon } from "lucide-react";
+ import { T, useGT, useMessages, Var } from "gt-react";
+@@ -27,7 +28,6 @@ import { useLiveRefresh } from "../../hooks/useLiveRefresh";
+ import { useClientSettings } from "../../hooks/useSettings";
+ import { cn } from "../../lib/utils";
+ import { textDirection } from "../../textDirection";
+-import { formatRelativeTimeLabel } from "../../timestampFormat";
+ import { accessConfig } from "../auth/ConnectAgentSurface";
+ import { Button } from "../ui/button";
+ import {
+@@ -65,7 +65,7 @@ const useFormatEpoch = () => {
+ const useRelativeEpoch = () => {
+   const m = useMessages();
+   return (seconds: number) =>
+-    formatRelativeTimeLabel(new Date(seconds * 1_000).toISOString(), Date.now(), m);
++    formatRelativeTimeLabel(new Date(seconds * 1_000).toISOString(), m, Date.now());
+ };
+ 
+ /** The trust clusters this device and the connected environments are in, one at a time. */
+diff --git a/docs/user/remote-access.md b/docs/user/remote-access.md
+index 861bd7a12e7..9733b2d37b3 100644
+--- a/docs/user/remote-access.md
++++ b/docs/user/remote-access.md
+@@ -292,8 +292,9 @@ environments must be on for both machines.
+ The server applies the file at startup and every few minutes after. It links a
+ listed machine once it answers, links again when its entry or credential
+ changes or the link nears expiry, and removes a link whose entry you delete,
+-or every one when the variable is unset. Links made by hand are left alone. If
+-the file cannot be read, nothing changes and the server log says why. Revoking
++or every one when the variable is unset. Links made by hand are left alone. A
++trust cluster both machines are in takes over the file's link, and the file
++makes one again only if the cluster's lapses or ends. If the file cannot be read, nothing changes and the server log says why. Revoking
+ the enrollment credential on the other machine stops new links; also revoke
+ the existing link there in **Settings → Sharing & access**.
+ 
 diff --git a/packages/shared/src/serverRuntimeState.ts b/packages/shared/src/serverRuntimeState.ts
 index 0506da35ead..59a12aa5fad 100644
 --- a/packages/shared/src/serverRuntimeState.ts

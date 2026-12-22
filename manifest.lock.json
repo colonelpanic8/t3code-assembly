@@ -56,7 +56,7 @@
       "t3code/main/snooze-day-offsets": "5e993b64ea4f4d39f568b428dcac21a459cec5f5",
       "t3code/main/split-run-context-controls": "43cf20302e79ee6dec782ad0d63b9d07c2b021f5",
       "t3code/main/thread-pop-out": "b2b517040c9aa24baac0391156a165dd5c47638d",
-      "t3code/main/trust-clusters": "f00f194c71dc7951cbdb474dc24086f326b96a89",
+      "t3code/main/trust-clusters": "5050686f52fbd87cd76d92b013acf900fed0bf50",
       "t3code/main/typecheck-fixes": "a6c45fd7397954cc1755b038c5c954b6fd7c9b3d",
       "t3code/main/usage-breakdowns": "de2f648b1a3389bf8628a26831ae4d6d8f276fdb",
       "t3code/main/usage-chart-provider-toggle": "3308bb5ee713f954196bc45af81b2a4522ccc420",
@@ -69,13 +69,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-21T22:01:33.700352008+00:00",
+    "generated": "2026-12-22T04:19:39.523836423+00:00",
     "base": "8d34f6c7cf732ad36e06792fc9570b120ca6334d",
-    "commit": "3f1fa92fec3c6acf5df555b6b053442e329ff395",
-    "pre_provenance_commit": "c4911133076fd82335455a92f3e5470557afba77",
-    "tree": "bdc8b1a0498a4e3b92e330b5afb7bd43181615ae",
-    "built_tree": "c50b8efe6bfcc0791d0cfda7797b9ef990d17e91",
-    "previous_tree": "7350b50ccd16a51257f4ed93452042ffdc72c7e1",
+    "commit": "445e45cb578cf2948e44eb5f494c932028a1eb05",
+    "pre_provenance_commit": "a6783fd585e02b92b39586ca08bf6940dc82e054",
+    "tree": "f5bf7b6b3bbde7ab9144e9e5d841f064441826a8",
+    "built_tree": "7abc95b17c55e37e790899985ee36f54ce3c6f33",
+    "previous_tree": "505ef6346a5eca8e6e30c8b14d850f060d92a60e",
     "tree_changed": true,
     "conflicts": 26,
     "manifest_entries": [
@@ -459,8 +459,8 @@
         "name": "t3code/main/trust-clusters",
         "kind": "branch",
         "source": "fork:t3code/main/trust-clusters",
-        "pin": "f00f194c71dc7951cbdb474dc24086f326b96a89",
-        "fixup": "25f29fb1bce8072206551849b1a23497671f19fe"
+        "pin": "5050686f52fbd87cd76d92b013acf900fed0bf50",
+        "fixup": "21e9a598ecc0e44c5ffc15ff2fd058e8def5ce5d"
       }
     ],
     "results": [
@@ -1113,7 +1113,7 @@
       },
       {
         "name": "t3code/main/trust-clusters",
-        "oid": "f00f194c71dc7951cbdb474dc24086f326b96a89",
+        "oid": "5050686f52fbd87cd76d92b013acf900fed0bf50",
         "status": "merged",
         "conflicted": true,
         "resolutions": [
@@ -1147,7 +1147,7 @@
           "fda86660dd483b0e86bfe8ffeec34f5f586441aa",
           "fe624ec5bd9f1b8c180c5df735a97d1530c01b3f"
         ],
-        "fixup": "25f29fb1bce8072206551849b1a23497671f19fe"
+        "fixup": "21e9a598ecc0e44c5ffc15ff2fd058e8def5ce5d"
       }
     ]
   }
