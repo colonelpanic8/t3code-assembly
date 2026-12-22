@@ -112,9 +112,9 @@ reason = "Inherited from usage-breakdowns through usage-host-accounts, which thi
 
 [[exception]]
 entry = "t3code/main/managed-peer-links"
-missing_count = 6
-missing_sha256 = "673dacd42262ff02680130f723baeebd9e1dbe53d853988873b954b955db6196"
-reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions. The trust-clusters fixup passes options?.managedFingerprint through PeerLinks.store to newSecretName so managed links keep their marker and cluster links omit it."
+missing_count = 14
+missing_sha256 = "4e785b4d60aea8056c009b088389acf651a84314478e354d33914748c306faec"
+reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions. The trust-clusters fixup makes newSecretName take a name prefix, chosen by PeerLinks.link (managed fingerprint or by hand) and PeerLinks.adopt (cluster), so managed links keep their marker and cluster links carry their own. ManagedPeerLinks.linkEntry also takes the token names, to leave a cluster's live link alone, and its test builds the reconciler in a shared reconcilerFor helper."
 
 [[exception]]
 entry = "t3code/main/usage-summary-cache"
@@ -130,6 +130,6 @@ reason = "Inherited from usage-summary-cache, which this branch carries: in the 
 
 [[exception]]
 entry = "t3code/main/trust-clusters"
-missing_count = 10
-missing_sha256 = "6129a7eb4821ce1183d8b2c3de1178113b11112ea452a6fa9c12bc6e50f239aa"
-reason = "The trust-clusters fixup keeps the live runtime record in the CLI to read the fleet environment ID, derives serverRunning from its presence, and passes the override to layerPeerLinks. PeerLinks.store accepts the optional managed fingerprint from its caller. In ws.ts one Layer.provide supplies both Clusters and ClusterAccess via Layer.merge to stay within the pipe argument limit. On the assembly's base, relative-time formatting moved into @t3tools/client-runtime/relative-time with swapped (isoDate, resolve, nowMs) arguments, so ClustersSettings.tsx and SettingsClustersRouteScreen.tsx import and call formatRelativeTimeLabel from there instead of timestampFormat and lib/time."
+missing_count = 11
+missing_sha256 = "be3889d0a25373f8a29919591e45e1346d65b09303dddf0b17268a6e3ad2a00c"
+reason = "The trust-clusters fixup keeps the live runtime record in the CLI to read the fleet environment ID, derives serverRunning from its presence, and passes the override to layerPeerLinks. PeerLinks.store takes the token's name from its caller, and adopt gives a cluster's link its own prefix. In ws.ts one Layer.provide supplies both Clusters and ClusterAccess via Layer.merge to stay within the pipe argument limit. On the assembly's base, relative-time formatting moved into @t3tools/client-runtime/relative-time with swapped (isoDate, resolve, nowMs) arguments, so ClustersSettings.tsx and SettingsClustersRouteScreen.tsx import and call formatRelativeTimeLabel from there instead of timestampFormat and lib/time."
