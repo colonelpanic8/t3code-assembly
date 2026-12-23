@@ -10,20 +10,20 @@ reason = "desktopWindowStatePath moved out of DesktopEnvironment into DesktopSta
 
 [[exception]]
 entry = "t3code/main/desktop-client-location"
-missing_count = 41
-missing_sha256 = "308a181618944a1b981308a3091793dbf2568e42a13227cce7b4c5214d054966"
+missing_count = 36
+missing_sha256 = "85fe87296e7ac77450a162bf703a0e96f97c4b31e6b9d01aa1e6dfcf837ecca5"
 reason = "The XDG storage topic replaces base-dir helpers with storage layout selection and passes the selected config and state directories to resolveDesktopClientPaths. The early Electron startup still honors the client directory flag and environment variable. DesktopWindowState and DesktopAppSettings are provided through the composed DesktopRunningLocalServers layer. The rebased branch's clientSettingsPath joins CLIENT_SETTINGS_FILE_NAME onto clientConfigDir; the built DesktopStatePaths does the same with the module-level join instead of input.joinPath."
 
 [[exception]]
 entry = "t3code/main/server-location-overrides"
 missing_count = 87
-missing_sha256 = "5e1c3e1fd1eb912e68f3707d93a72782d94e9bc34d152cf95a050c2cf68c8e1b"
+missing_sha256 = "3cc182d01f71132e5c8ae78e03e9dc25c3b9975e19ba47c71b5d4f0b6a499e37"
 reason = "server-config-file extends the location flag bundles with serverConfigFileFlags and T3CODE_SERVER_CONFIG_FILE. The split-storage and client-storage topics replace resolveBaseDir/fallbackBaseDir with layout selection, then apply the same per-category overrides through deriveServerStoragePaths; legacy stateDir remains dataDir, while split state/runtime roots own the database, IDs, secrets, logs and runtime record. Desktop override expansion uses expandT3HomePath and backendCwd. The Windows filter now has Set<string> and matches upper-cased names from T3_STORAGE_ENVIRONMENT_NAMES and T3_SERVER_LOCATION_ENVIRONMENT_NAMES. Service layer parameters gain storage roots; triage/uninstall/pair discovery use the selected roots, trace summary also reads server.json, and AgentSessionScanner's exclusion test expands to all five roots. Boot-service, SSH and dev-runner lists use the shared override-name constant, still clearing every original override. SSH fixtures retain launch/diagnostic assertions while accepting login-shell options and collecting stdout; the renamed pinning test covers every server override. The SSH fake server's runtime-record fixture now picks its directory by storage layout (pr-4437), still joining userdata onto --base-dir in the legacy layout. cli/config.ts's one-line `export { baseDirFlag, serverLocationFlags, sharedServerCommandFlags }` is wrapped one name per line once server-config-file, shared-server-settings and #4437 extend that re-export; serverLocationFlags is still exported. authLocationFlags and every connect.ts command spread serverConfigFileFlags, which itself spreads serverLocationFlags."
 
 [[exception]]
 entry = "t3code/main/server-config-file"
 missing_count = 68
-missing_sha256 = "50f48ec6125d95617e01fc7172d88c49dec1537d230fd9097e00b592457858d4"
+missing_sha256 = "a080d76fcd2bb3b55ba9a680f3f068c0b5afae15c29b1d900cfc5fd1224a0e0f"
 reason = "The split-storage and client-storage topics retain serverConfigFileFlags and the server.json reader while replacing base-only location resolution with layout selection plus the same category overrides. State/runtime roots now select database, IDs, secrets, logs and runtime files; legacy paths remain equivalent. ServerLocationOverrides parameters widen to DeriveServerPathsOptions for split roots. Desktop path expansion uses expandT3HomePath; the Windows Set<string> filter matches upper-cased names from the shared storage/override lists. Boot-service, SSH and dev-runner code still clears T3CODE_SERVER_CONFIG_FILE and the original three directory overrides through T3_SERVER_LOCATION_ENVIRONMENT_NAMES. Service layer parameters include storage roots, triage/uninstall/pair discovery follow those roots, and scanner exclusions cover all five categories. The SSH harness retains diagnostics and launch assertions while adding login-shell options and collecting stdout. The SSH fake server's runtime-record fixture now picks its directory by storage layout (pr-4437), still joining userdata onto --base-dir in the legacy layout."
 
 [[exception]]
@@ -40,8 +40,8 @@ reason = "#4437's storage roots replace the suite's baseDir/variant runtime-stat
 
 [[exception]]
 entry = "t3code/main/shared-server-settings"
-missing_count = 14
-missing_sha256 = "062eb80c484b1f48a1fbbb73e2291af15f1dcc048231bfa4815217ad1f151838"
+missing_count = 13
+missing_sha256 = "c4f9aa034013f0fb8a739e355ecf95717cdd378f25115dc777ec965d5300ceb2"
 reason = "Declarative settings replaces six serverSettings lines. Four become managedSettingsPath and settingsStateFor, retaining baseline, local settings, effective managed settings and parseFailure; cached and emitted values carry policy locks through toEffective, and the disk reader also loads managedSettingsPath and applies policy locks to the effective values after layering the shared, local and managed documents. It threads an atomicEntryKeys parameter through layerSettingsDocuments (so the managed layer can add textGenerators via MANAGED_ATOMIC_ENTRY_KEYS), making the recursive call `layerSettingsDocuments(below, value, atomicEntryKeys, atomicEntryKeys.has(key))`, and the update path destructures `{ settings: current, effective, parseFailure }` from the same reloaded state. Two are cli lines: project.ts's projectLocationFlags import, which server-config-file replaces with serverConfigFileFlags that projectSettingsFlags extends with sharedSettingsFile; and cli/config.ts's one-line `export { baseDirFlag, sharedServerCommandFlags, sharedSettingsFileFlag }`, wrapped one name per line once server-config-file and #4437 extend the same re-export, with sharedSettingsFileFlag still exported. The remaining six are test-helper lines: declarative-settings carries the single layerSharedServerSettings helper in options form ({ managed, secretStoreLayer, policy }), defaulting secretStoreLayer to ServerSecretStore.layer and supplying ManagedPolicy.layerTest(options.policy); the store-unavailable, conditional layerSecret and policy call sites pass their layers and policy under those options."
 
 [[exception]]

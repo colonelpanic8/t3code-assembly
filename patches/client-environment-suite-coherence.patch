@@ -1,15 +1,31 @@
+diff --git a/apps/desktop/src/app/DesktopBackendModeStartup.test.ts b/apps/desktop/src/app/DesktopBackendModeStartup.test.ts
+index b614b77aaeb..1983730eac3 100644
+--- a/apps/desktop/src/app/DesktopBackendModeStartup.test.ts
++++ b/apps/desktop/src/app/DesktopBackendModeStartup.test.ts
+@@ -40,7 +40,9 @@ describe("desktop backend mode startup", () => {
+         Layer.effect(
+           DesktopRunningLocalServers.DesktopRunningLocalServers,
+           DesktopRunningLocalServers.make({
+-            baseDir: "/test/.t3",
++            runtimeDir: "/test/.t3/userdata",
++            stateDir: "/test/.t3/userdata",
++            pairStorageArgs: ["--base-dir", "/test/.t3"],
+             backendEntryPath: "/bundle/apps/server/dist/bin.mjs",
+             backendCwd: "/home/user",
+             executablePath: "/bundle/electron",
 diff --git a/apps/desktop/src/app/DesktopRunningLocalServers.test.ts b/apps/desktop/src/app/DesktopRunningLocalServers.test.ts
-index aef1b33630..cc75a8950d 100644
+index 8693e9f4bd7..17545fc1d0b 100644
 --- a/apps/desktop/src/app/DesktopRunningLocalServers.test.ts
 +++ b/apps/desktop/src/app/DesktopRunningLocalServers.test.ts
-@@ -1,6 +1,5 @@
+@@ -1,7 +1,6 @@
  import * as NodePath from "@effect/platform-node/NodePath";
- import { EnvironmentId, type ExecutionEnvironmentDescriptor } from "@t3tools/contracts";
+ import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+ import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
 -import { deriveServerRuntimeStatePath } from "@t3tools/shared/serverRuntimeState";
  import { assert, describe, expect, it } from "@effect/vitest";
  import * as Effect from "effect/Effect";
  import * as FileSystem from "effect/FileSystem";
-@@ -13,6 +12,9 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
+@@ -15,6 +14,9 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
  import { make } from "./DesktopRunningLocalServers.ts";
  const textEncoder = new TextEncoder();
  const baseDir = "/test/.t3";
@@ -19,7 +35,7 @@ index aef1b33630..cc75a8950d 100644
  const environmentId = EnvironmentId.make("environment-local");
  const descriptor = {
    environmentId,
-@@ -26,11 +28,7 @@ const descriptor = {
+@@ -28,11 +30,7 @@ const descriptor = {
      repositoryIdentity: true,
    },
  } as const;
@@ -32,7 +48,7 @@ index aef1b33630..cc75a8950d 100644
  const runtimeState = (input: { readonly pid: number; readonly origin: string }) =>
    JSON.stringify({
      version: 1,
-@@ -41,13 +39,18 @@ const runtimeState = (input: { readonly pid: number; readonly origin: string })
+@@ -43,13 +41,18 @@ const runtimeState = (input: { readonly pid: number; readonly origin: string })
    });
  const homeFiles = new Map([
    [
@@ -57,7 +73,7 @@ index aef1b33630..cc75a8950d 100644
  ]);
  const fakeFileSystemLayer = (files: ReadonlyMap<string, string>) =>
    FileSystem.layerNoop({
-@@ -98,9 +101,20 @@ const makeTestService = (input: {
+@@ -104,9 +107,20 @@ const makeTestService = (input: {
    readonly processIsAlive?: (pid: number) => boolean;
    readonly runsOwnBackend?: boolean;
    readonly spawner?: ChildProcessSpawner.ChildProcessSpawner["Service"];
@@ -79,7 +95,7 @@ index aef1b33630..cc75a8950d 100644
      backendEntryPath: "/bundle/apps/server/dist/bin.mjs",
      backendCwd: "/home/user",
      executablePath: "/bundle/electron",
-@@ -112,7 +126,7 @@ const makeTestService = (input: {
+@@ -118,7 +132,7 @@ const makeTestService = (input: {
    }).pipe(
      Effect.provide(
        Layer.mergeAll(
@@ -88,7 +104,7 @@ index aef1b33630..cc75a8950d 100644
          NodePath.layer,
          Layer.succeed(
            ChildProcessSpawner.ChildProcessSpawner,
-@@ -208,6 +222,32 @@ describe("DesktopRunningLocalServers", () => {
+@@ -214,6 +228,32 @@ describe("DesktopRunningLocalServers", () => {
        });
      });
    });
@@ -122,11 +138,11 @@ index aef1b33630..cc75a8950d 100644
      Effect.gen(function* () {
        const service = yield* makeTestService({
 diff --git a/apps/desktop/src/app/DesktopRunningLocalServers.ts b/apps/desktop/src/app/DesktopRunningLocalServers.ts
-index ec73e8f700..fc0c419df2 100644
+index 96102a1059d..1158159210c 100644
 --- a/apps/desktop/src/app/DesktopRunningLocalServers.ts
 +++ b/apps/desktop/src/app/DesktopRunningLocalServers.ts
 @@ -8,10 +8,10 @@ import {
- } from "@t3tools/contracts";
+ } from "@t3tools/contracts/localServerDiscovery";
  import { setPairingTokenOnUrl } from "@t3tools/shared/remote";
  import {
 -  deriveServerRuntimeStatePath,
@@ -137,7 +153,7 @@ index ec73e8f700..fc0c419df2 100644
  import * as Context from "effect/Context";
  import * as Duration from "effect/Duration";
  import * as Effect from "effect/Effect";
-@@ -26,6 +26,7 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
+@@ -27,6 +27,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
  
  import serverPackageJson from "../../../server/package.json" with { type: "json" };
  import * as DesktopBackendMode from "./DesktopBackendMode.ts";
@@ -145,7 +161,7 @@ index ec73e8f700..fc0c419df2 100644
  import * as DesktopEnvironment from "./DesktopEnvironment.ts";
  
  const LOCAL_SERVER_PAIRING_TIMEOUT = Duration.seconds(10);
-@@ -53,7 +54,11 @@ type ProbeEnvironment = (
+@@ -54,7 +55,11 @@ type ProbeEnvironment = (
  ) => Effect.Effect<ExecutionEnvironmentDescriptor | null>;
  
  export interface DesktopRunningLocalServersOptions {
@@ -158,7 +174,7 @@ index ec73e8f700..fc0c419df2 100644
    readonly backendEntryPath: string;
    readonly backendCwd: string;
    readonly executablePath: string;
-@@ -86,8 +91,7 @@ const makePairCommand = (options: DesktopRunningLocalServersOptions) =>
+@@ -87,8 +92,7 @@ const makePairCommand = (options: DesktopRunningLocalServersOptions) =>
        "--json",
        "--label",
        "T3 Code Desktop",
@@ -168,7 +184,7 @@ index ec73e8f700..fc0c419df2 100644
      ],
      {
        cwd: options.backendCwd,
-@@ -109,13 +113,8 @@ export const make = Effect.fn("desktop.runningLocalServers.make")(function* (
+@@ -110,13 +114,8 @@ export const make = Effect.fn("desktop.runningLocalServers.make")(function* (
    const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
    const processIsAlive = options.processIsAlive ?? isProcessAlive;
  
@@ -183,7 +199,7 @@ index ec73e8f700..fc0c419df2 100644
      const state = yield* readPersistedServerRuntimeState(statePath).pipe(
        Effect.provideService(FileSystem.FileSystem, fileSystem),
      );
-@@ -124,7 +123,7 @@ export const make = Effect.fn("desktop.runningLocalServers.make")(function* (
+@@ -125,7 +124,7 @@ export const make = Effect.fn("desktop.runningLocalServers.make")(function* (
      }
  
      const persistedEnvironmentId = yield* fileSystem
@@ -192,7 +208,7 @@ index ec73e8f700..fc0c419df2 100644
        .pipe(
          Effect.map((value) => value.trim()),
          Effect.option,
-@@ -243,10 +242,21 @@ export const layer = Layer.effect(
+@@ -244,10 +243,21 @@ export const layer = Layer.effect(
    DesktopRunningLocalServers,
    Effect.gen(function* () {
      const environment = yield* DesktopEnvironment.DesktopEnvironment;
@@ -216,10 +232,10 @@ index ec73e8f700..fc0c419df2 100644
        backendCwd: environment.backendCwd,
        executablePath: process.execPath,
 diff --git a/apps/server/src/cli/pair.ts b/apps/server/src/cli/pair.ts
-index 8368de3c37..a5d6ab0990 100644
+index ff39387336d..dddaa92ea26 100644
 --- a/apps/server/src/cli/pair.ts
 +++ b/apps/server/src/cli/pair.ts
-@@ -13,10 +13,7 @@ import { formatHostForUrl, isWildcardHost } from "@t3tools/shared/hostClassifica
+@@ -12,10 +12,7 @@ import { formatHostForUrl, isWildcardHost } from "@t3tools/shared/hostClassifica
  import { DEFAULT_SIGNAL_EXPORT } from "@t3tools/shared/observability";
  import { buildPairingAppLink } from "@t3tools/shared/remote";
  import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
@@ -231,7 +247,7 @@ index 8368de3c37..a5d6ab0990 100644
  import {
    buildTailscaleHttpsBaseUrl,
    DEFAULT_TAILSCALE_SERVE_PORT,
-@@ -390,7 +387,6 @@ const discoverPairTarget = Effect.fn("pair.discoverPairTarget")(function* (
+@@ -393,7 +390,6 @@ const discoverPairTarget = Effect.fn("pair.discoverPairTarget")(function* (
      }
    }
  
@@ -239,7 +255,7 @@ index 8368de3c37..a5d6ab0990 100644
    const checkedStatePaths: Array<string> = [];
    for (const candidate of candidates) {
      const statePath = (yield* candidatePaths(candidate, overrides)).derivedPaths
-@@ -650,7 +646,7 @@ export const pairCommand = Command.make("pair", {
+@@ -653,7 +649,7 @@ export const pairCommand = Command.make("pair", {
          }
  
          const explicitBaseDir = Option.getOrUndefined(flags.baseDir);
@@ -248,11 +264,23 @@ index 8368de3c37..a5d6ab0990 100644
          // Each protocol keeps auth in its own database, so a token minted here
          // for another protocol's server would never be accepted by it. Refuse
          // before any local layer opens (and migrates) that database.
+diff --git a/apps/web/src/components/CommandPalette.composition.browser.test.tsx b/apps/web/src/components/CommandPalette.composition.browser.test.tsx
+index 2a804d01af9..db18b0b3dad 100644
+--- a/apps/web/src/components/CommandPalette.composition.browser.test.tsx
++++ b/apps/web/src/components/CommandPalette.composition.browser.test.tsx
+@@ -230,6 +230,7 @@ it("rejects a picked POSIX folder whose name ends in a space instead of adding i
+     },
+   ];
+   using _bridge = stubGlobal("desktopBridge", {
++    getLocalEnvironmentEnabled: () => true,
+     getWslState: async () => null,
+     pickFolder: async () => "/workspace/demo ",
+   });
 diff --git a/packages/shared/src/serverRuntimeState.ts b/packages/shared/src/serverRuntimeState.ts
-index cc76b39cf9..4b9c291004 100644
+index 0c5a70fbcd1..0506da35ead 100644
 --- a/packages/shared/src/serverRuntimeState.ts
 +++ b/packages/shared/src/serverRuntimeState.ts
-@@ -54,14 +54,6 @@ const decodePersistedServerRuntimeState = Schema.decodeUnknownEffect(
+@@ -61,14 +61,6 @@ const decodePersistedServerRuntimeState = Schema.decodeUnknownEffect(
    Schema.fromJsonString(PersistedServerRuntimeState),
  );
  
@@ -267,29 +295,3 @@ index cc76b39cf9..4b9c291004 100644
  /**
   * Signal 0 does not deliver a signal; it only reports whether the process
   * exists. EPERM still means the process is alive but belongs to another user.
-diff --git a/apps/web/src/components/CommandPalette.composition.browser.test.tsx b/apps/web/src/components/CommandPalette.composition.browser.test.tsx
-index 4490f93a297..430044ba1ca 100644
---- a/apps/web/src/components/CommandPalette.composition.browser.test.tsx
-+++ b/apps/web/src/components/CommandPalette.composition.browser.test.tsx
-@@ -215,6 +215,7 @@ it("rejects a picked POSIX folder whose name ends in a space instead of adding i
-     },
-   ];
-   using _bridge = stubGlobal("desktopBridge", {
-+    getLocalEnvironmentEnabled: () => true,
-     getWslState: async () => null,
-     pickFolder: async () => "/workspace/demo ",
-   });
-diff --git a/apps/desktop/src/app/DesktopBackendModeStartup.test.ts b/apps/desktop/src/app/DesktopBackendModeStartup.test.ts
---- a/apps/desktop/src/app/DesktopBackendModeStartup.test.ts
-+++ b/apps/desktop/src/app/DesktopBackendModeStartup.test.ts
-@@ -40,7 +40,9 @@ describe("desktop backend mode startup", () => {
-         Layer.effect(
-           DesktopRunningLocalServers.DesktopRunningLocalServers,
-           DesktopRunningLocalServers.make({
--            baseDir: "/test/.t3",
-+            runtimeDir: "/test/.t3/userdata",
-+            stateDir: "/test/.t3/userdata",
-+            pairStorageArgs: ["--base-dir", "/test/.t3"],
-             backendEntryPath: "/bundle/apps/server/dist/bin.mjs",
-             backendCwd: "/home/user",
-             executablePath: "/bundle/electron",

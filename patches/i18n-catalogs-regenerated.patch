@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
-index aa255f44b69..094cac4a09f 100644
+index 29709eadae0..7bb9789134e 100644
 --- a/apps/server/src/server.ts
 +++ b/apps/server/src/server.ts
-@@ -1060,73 +1060,75 @@ const layerMakeRoutes = Layer.mergeAll(
+@@ -1084,78 +1084,80 @@ const layerMakeRoutes = Layer.mergeAll(
    Layer.effectDiscard(
      ManagedPeerLinks.ManagedPeerLinks.pipe(Effect.flatMap((managed) => managed.start())),
    ),
@@ -101,12 +101,10 @@ index aa255f44b69..094cac4a09f 100644
 -  Layer.provide(PreviewAutomationBroker.layer),
 -  // One broker instance serves both the WebSocket voice RPCs and /mcp/voice.
 -  Layer.provide(Layer.merge(VoiceLiveService.layer, VoiceLiveToolExecutor.layer)),
--  Layer.provide(ServerSelfUpdate.layer.pipe(Layer.provide(layerDesktopAppUpdate))),
--  Layer.provide(ProviderMaintenanceRunner.layer),
--  Layer.provide(layerCommandReadiness),
--  Layer.provide(ServerHttp.layerBrowserApiCors),
--  Layer.provide(ServerHttp.layerHttpCompression),
--);
+-  Layer.provide(
+-    ServerSelfUpdate.layer.pipe(
+-      Layer.provide(layerDesktopAppUpdate),
+-      Layer.provide(ServerSecretStore.layer),
 +    // Grouped because `.pipe` is only typed up to 20 steps.
 +    Layer.provide(
 +      SpeechSynthesisStreams.layer.pipe(
@@ -121,7 +119,13 @@ index aa255f44b69..094cac4a09f 100644
 +          ).pipe(Layer.provide(SpeechModelStore.layer)),
 +        ),
 +      ),
-+    ),
+     ),
+-  ),
+-  Layer.provide(ProviderMaintenanceRunner.layer),
+-  Layer.provide(layerCommandReadiness),
+-  Layer.provide(ServerHttp.layerBrowserApiCors),
+-  Layer.provide(ServerHttp.layerHttpCompression),
+-);
 +    Layer.provide(
 +      OpenRouterSignIn.layer.pipe(
 +        Layer.provideMerge(CloudSpeech.layer.pipe(Layer.provide(SecretResolver.layer))),
@@ -131,20 +135,25 @@ index aa255f44b69..094cac4a09f 100644
 +    Layer.provide(PreviewAutomationBroker.layer),
 +    // One broker instance serves both the WebSocket voice RPCs and /mcp/voice.
 +    Layer.provide(Layer.merge(VoiceLiveService.layer, VoiceLiveToolExecutor.layer)),
-+    Layer.provide(ServerSelfUpdate.layer.pipe(Layer.provide(layerDesktopAppUpdate))),
++    Layer.provide(
++      ServerSelfUpdate.layer.pipe(
++        Layer.provide(layerDesktopAppUpdate),
++        Layer.provide(ServerSecretStore.layer),
++      ),
++    ),
 +    Layer.provide(ProviderMaintenanceRunner.layer),
 +    Layer.provide(layerCommandReadiness),
 +    Layer.provide(ServerHttp.layerBrowserApiCors),
 +    Layer.provide(ServerHttp.layerHttpCompression),
 +  );
  
- const layerMakeServer = Layer.unwrap(
-   Effect.gen(function* () {
+ /** `serverStartup.ts` provides the ownership and prepares the environment these services copy. */
+ export const layerApplication = Layer.unwrap(
 diff --git a/apps/web/src/state/usage.ts b/apps/web/src/state/usage.ts
-index 1926c579cc0..280a7950e74 100644
+index 5089e999677..c6f28e4d999 100644
 --- a/apps/web/src/state/usage.ts
 +++ b/apps/web/src/state/usage.ts
-@@ -93,7 +93,9 @@ export const usageByWindowAtom = Atom.family((windowKey: string) =>
+@@ -90,7 +90,9 @@ export const usageByWindowAtom = Atom.family((windowKey: string) =>
              : result._tag === "Failure"
                ? msg("This environment could not report usage.")
                : !isConnected && !isConnecting && phase !== "reconnecting"
