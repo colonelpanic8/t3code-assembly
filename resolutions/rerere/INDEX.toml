@@ -933,27 +933,21 @@ recorded = "2026-12-07T03:15:50.237644255+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
+hash = "029f153d032113af9580d782a388efb8871b8a24"
+paths = ["apps/mobile/src/i18n/translations/en.json"]
+recorded = "2026-12-24T01:56:18.662871947+00:00"
+
+[[resolution]]
+entry = "t3code/main/trust-clusters"
 hash = "032e7e5baf7b5c4bc47d6e3b6441300021b39b24"
 paths = ["apps/web/src/components/settings/settingsSearch.ts"]
 recorded = "2026-12-21T09:29:29.132316689+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
-hash = "068ed4a295d8c92f6480fa9f1f6dba745411d0c8"
-paths = ["apps/mobile/src/i18n/translations/pl.json"]
-recorded = "2026-12-23T20:18:56.180907077+00:00"
-
-[[resolution]]
-entry = "t3code/main/trust-clusters"
-hash = "07994e069afa66ec2a7f066867cc4f56689f86bc"
+hash = "06e31198889c413d173673f59ea1b547229db6f9"
 paths = ["apps/mobile/src/i18n/translations/de.json"]
-recorded = "2026-12-23T20:18:56.180909091+00:00"
-
-[[resolution]]
-entry = "t3code/main/trust-clusters"
-hash = "19438513506c1246b24b43995723f5f97847f1de"
-paths = ["apps/mobile/src/i18n/translations/ru.json"]
-recorded = "2026-12-23T20:18:56.180909562+00:00"
+recorded = "2026-12-24T01:56:18.662874161+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
@@ -963,15 +957,33 @@ recorded = "2026-12-18T19:43:11.754411930+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
+hash = "30fea2a4534e3f9bede5d182e7eda5ac246a3cb9"
+paths = ["apps/mobile/src/i18n/translations/ko.json"]
+recorded = "2026-12-24T01:56:18.662874632+00:00"
+
+[[resolution]]
+entry = "t3code/main/trust-clusters"
 hash = "34c90331a526b027a579f11cef5967e73fd9d18c"
 paths = ["apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx"]
 recorded = "2026-12-21T01:38:00.000000000+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
-hash = "4e12e74d919245dd60a4fb4a41e34e08afcc9228"
-paths = ["apps/mobile/src/i18n/translations/fr.json"]
-recorded = "2026-12-23T20:18:56.180909993+00:00"
+hash = "37cb0bb9a72797047e58d2207f0a5673325dd776"
+paths = ["apps/mobile/src/i18n/translations/pl.json"]
+recorded = "2026-12-24T01:56:18.662874993+00:00"
+
+[[resolution]]
+entry = "t3code/main/trust-clusters"
+hash = "4347e96855eb775f0e77c222c3c9784d092e7473"
+paths = ["apps/mobile/src/i18n/translations/ja.json"]
+recorded = "2026-12-24T01:56:18.662875183+00:00"
+
+[[resolution]]
+entry = "t3code/main/trust-clusters"
+hash = "500919aa2ff1686a182cd2b44178bdf3f790b225"
+paths = ["apps/mobile/src/i18n/translations/es.json"]
+recorded = "2026-12-24T01:56:18.662875383+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
@@ -981,9 +993,15 @@ recorded = "2026-12-18T19:43:11.754413913+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
-hash = "6297ad0ea52b247e5b5ba27bdb95691e55def71a"
-paths = ["apps/web/src/components/settings/ConnectionsSettings.tsx"]
-recorded = "2026-12-21T09:29:29.132325386+00:00"
+hash = "5db5b3a730d0552c0a469996469c36ff5479e3af"
+paths = ["apps/mobile/src/i18n/translations/ru.json"]
+recorded = "2026-12-24T01:56:18.662875634+00:00"
+
+[[resolution]]
+entry = "t3code/main/trust-clusters"
+hash = "5f5cd1d88e2b5a809eb206600a4d5b8fd0f23e95"
+paths = ["apps/mobile/src/i18n/translations/sv.json"]
+recorded = "2026-12-24T01:56:18.662875954+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
@@ -993,39 +1011,21 @@ recorded = "2026-12-18T19:43:11.754414575+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
-hash = "940be98e5d1122f2fdee269e69eecbb67357e4f2"
-paths = ["apps/mobile/src/i18n/translations/ja.json"]
-recorded = "2026-12-23T20:18:56.180910313+00:00"
-
-[[resolution]]
-entry = "t3code/main/trust-clusters"
-hash = "accee183028f67e8acc6f106502c1bf466bec2fa"
+hash = "ba388ad1bff908e537ac01e13909d29e26af49ee"
 paths = ["apps/mobile/src/i18n/translations/zh.json"]
-recorded = "2026-12-23T20:18:56.180910564+00:00"
+recorded = "2026-12-24T01:56:18.662876455+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
-hash = "b8e04653d06c0719769c1d5a1323b5ac53096fd8"
+hash = "bc372e00daf5a2acce528b976346dc6dc1d85bac"
+paths = ["apps/mobile/src/i18n/translations/fr.json"]
+recorded = "2026-12-24T01:56:18.662876666+00:00"
+
+[[resolution]]
+entry = "t3code/main/trust-clusters"
+hash = "d65fa5156add516ca2c62fbb6fda735a3e2fff22"
 paths = ["apps/mobile/src/i18n/translations/pt-BR.json"]
-recorded = "2026-12-23T20:18:56.180910764+00:00"
-
-[[resolution]]
-entry = "t3code/main/trust-clusters"
-hash = "cadbf668df1872e6515b4f3c84b5af1c7b01be9c"
-paths = ["apps/mobile/src/i18n/translations/es.json"]
-recorded = "2026-12-23T20:18:56.180911085+00:00"
-
-[[resolution]]
-entry = "t3code/main/trust-clusters"
-hash = "cf4425f5ce41ca7ce435f1a2cf26cc65b4612109"
-paths = ["apps/mobile/src/i18n/translations/sv.json"]
-recorded = "2026-12-23T20:18:56.180911295+00:00"
-
-[[resolution]]
-entry = "t3code/main/trust-clusters"
-hash = "d84d4e4e910f7f6e49795c86bb29c4db8ec94a2b"
-paths = ["apps/mobile/src/i18n/translations/ko.json"]
-recorded = "2026-12-23T20:18:56.180911505+00:00"
+recorded = "2026-12-24T01:56:18.662876956+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
@@ -1035,9 +1035,9 @@ recorded = "2026-12-18T19:43:11.754419945+00:00"
 
 [[resolution]]
 entry = "t3code/main/trust-clusters"
-hash = "ff4d2b46aa80007b2994d12fcc423d2cbcff87d5"
-paths = ["apps/mobile/src/i18n/translations/en.json"]
-recorded = "2026-12-23T20:18:56.180911776+00:00"
+hash = "fd887ff63b20f90e94ea15eaae93a150c457c9c1"
+paths = ["apps/web/src/components/settings/ConnectionsSettings.tsx"]
+recorded = "2026-12-24T01:56:18.662877217+00:00"
 
 [[resolution]]
 entry = "t3code/main/usage-chart-provider-toggle"
