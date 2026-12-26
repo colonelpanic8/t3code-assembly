@@ -20,3 +20,15 @@ index 8a09e7c8509..c32d3701a99 100644
      expect(statusWith("connected", refetching)).toMatchObject({
        isPending: true,
        error: null,
+diff --git a/packages/client-runtime/src/state/server.ts b/packages/client-runtime/src/state/server.ts
+index c6bad605829..6afa827c56e 100644
+--- a/packages/client-runtime/src/state/server.ts
++++ b/packages/client-runtime/src/state/server.ts
+@@ -67,6 +67,7 @@ import * as EnvironmentRegistry from "../connection/registry.ts";
+ import * as EnvironmentSupervisor from "../connection/supervisor.ts";
+ import { safeErrorLogAttributes } from "../errors/safeLog.ts";
+ import * as Persistence from "../platform/persistence.ts";
++import { persistQuery } from "./queryPersistence.ts";
+ import { sameData } from "./sameData.ts";
+ import { readWrappedThreadHistory } from "./wrappedThreadHistory.ts";
+ import {

@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
-index 29709eadae0..7bb9789134e 100644
+index 80fd9e32f9e..d3e6978ccfe 100644
 --- a/apps/server/src/server.ts
 +++ b/apps/server/src/server.ts
-@@ -1084,78 +1084,80 @@ const layerMakeRoutes = Layer.mergeAll(
+@@ -1102,79 +1102,81 @@ const layerMakeRoutes = Layer.mergeAll(
    Layer.effectDiscard(
      ManagedPeerLinks.ManagedPeerLinks.pipe(Effect.flatMap((managed) => managed.start())),
    ),
@@ -105,6 +105,7 @@ index 29709eadae0..7bb9789134e 100644
 -    ServerSelfUpdate.layer.pipe(
 -      Layer.provide(layerDesktopAppUpdate),
 -      Layer.provide(ServerSecretStore.layer),
+-      Layer.provideMerge(ServerSelfUpdate.layerRefusedUpdates),
 +    // Grouped because `.pipe` is only typed up to 20 steps.
 +    Layer.provide(
 +      SpeechSynthesisStreams.layer.pipe(
@@ -139,6 +140,7 @@ index 29709eadae0..7bb9789134e 100644
 +      ServerSelfUpdate.layer.pipe(
 +        Layer.provide(layerDesktopAppUpdate),
 +        Layer.provide(ServerSecretStore.layer),
++        Layer.provideMerge(ServerSelfUpdate.layerRefusedUpdates),
 +      ),
 +    ),
 +    Layer.provide(ProviderMaintenanceRunner.layer),
@@ -149,18 +151,3 @@ index 29709eadae0..7bb9789134e 100644
  
  /** `serverStartup.ts` provides the ownership and prepares the environment these services copy. */
  export const layerApplication = Layer.unwrap(
-diff --git a/apps/web/src/state/usage.ts b/apps/web/src/state/usage.ts
-index 5089e999677..c6f28e4d999 100644
---- a/apps/web/src/state/usage.ts
-+++ b/apps/web/src/state/usage.ts
-@@ -90,7 +90,9 @@ export const usageByWindowAtom = Atom.family((windowKey: string) =>
-             : result._tag === "Failure"
-               ? msg("This environment could not report usage.")
-               : !isConnected && !isConnecting && phase !== "reconnecting"
--                ? msg("This environment is not connected. Totals include its last reported usage.")
-+                ? msg(
-+                    "This environment is not connected. Totals include its last reported usage.",
-+                  )
-                 : null,
-         summary,
-       });
