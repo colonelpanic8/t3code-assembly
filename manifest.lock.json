@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pins": {
-    "base": "abf57893e4008b49ffe03f1f068908387f09ef7e",
+    "base": "c247b8390662f6d0a2662a0cf590bcd048623d8e",
     "entries": {
       "show-connected-server-versions": "f4c7ab071a88179c4bec3e08ba830582b8fad293",
       "t3code/main/about-assembly-build": "ab345b347743087cbd72c844b6a36cb061ed60f4",
@@ -69,13 +69,13 @@
   },
   "build": {
     "protocol": 1,
-    "generated": "2026-12-26T19:03:45.909447821+00:00",
-    "base": "abf57893e4008b49ffe03f1f068908387f09ef7e",
-    "commit": "ede961a9dce8671b355b0755f28bcb109cc59dbd",
-    "pre_provenance_commit": "f48d2a89b9b5a1354bf53b6c3e0e8e0ff0284bbd",
-    "tree": "4e144f433b25c95708011b83ac8652ad74a17e99",
-    "built_tree": "ddc0114ec274bc0c4eb527316043b0ce54d1a732",
-    "previous_tree": "cb6a2d3c881516bd6df30b35be2c050e20c29b00",
+    "generated": "2026-12-26T21:21:52.593625249+00:00",
+    "base": "c247b8390662f6d0a2662a0cf590bcd048623d8e",
+    "commit": "8c6198a935df8c83b58ac893dc63e09f5e6a014d",
+    "pre_provenance_commit": "3178535c36dc3f21da2686d31405097ff3f6ab96",
+    "tree": "abc4cd7e9c38f07abc822e62b50169c4f4bdc386",
+    "built_tree": "12e6fe7ea959c2014990ac247faa3fabe8510079",
+    "previous_tree": "4e144f433b25c95708011b83ac8652ad74a17e99",
     "tree_changed": true,
     "conflicts": 27,
     "manifest_entries": [
@@ -360,7 +360,7 @@
         "kind": "branch",
         "source": "fork:t3code/main/assembly-update-notice",
         "pin": "17e7a982a4e6edd3433195178a9e3d072ada9709",
-        "fixup": "ddf789e333d6dc63ddb1f6196cc53ea63e9651ed"
+        "fixup": "736368c60fe3082c9b38ed0625a3c5ba29eb25ee"
       },
       {
         "name": "t3code/main/split-run-context-controls",
@@ -923,7 +923,7 @@
           "ce293880955c4eba7dbebf0a1c4be95534bd4a53",
           "fcb65797bed7ecb1c4e4a41de564d7349d6c1b58"
         ],
-        "fixup": "ddf789e333d6dc63ddb1f6196cc53ea63e9651ed"
+        "fixup": "736368c60fe3082c9b38ed0625a3c5ba29eb25ee"
       },
       {
         "name": "t3code/main/split-run-context-controls",
