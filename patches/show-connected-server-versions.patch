@@ -1,17 +1,23 @@
 diff --git a/apps/web/src/components/settings/SavedEnvironmentRows.tsx b/apps/web/src/components/settings/SavedEnvironmentRows.tsx
+index fdb43bdde26..4fa2e3dad9c 100644
 --- a/apps/web/src/components/settings/SavedEnvironmentRows.tsx
 +++ b/apps/web/src/components/settings/SavedEnvironmentRows.tsx
-@@ -317,7 +317,8 @@
+@@ -338,8 +338,12 @@ export function SavedBackendListRow({
        ? ({ label: gt`Restarting`, variant: "warning", detail: null } as const)
        : status;
    const statusDetail = enabled && statusBadge?.detail ? statusBadge.detail : null;
--  const mismatchedServerVersion = enabled && versionMismatch ? serverVersion : null;
+-  const mismatchedServerVersion =
+-    enabled && versionMismatch ? (isConnected ? serverVersion : lastKnownVersion) : null;
 +  const displayedServerVersion =
-+    enabled && (isConnected || versionMismatch !== null) ? serverVersion : null;
++    enabled && (isConnected || versionMismatch !== null)
++      ? isConnected
++        ? serverVersion
++        : lastKnownVersion
++      : null;
  
    const showUpdateAction =
      !isManagedEnvironment &&
-@@ -374,10 +375,15 @@
+@@ -393,10 +397,15 @@ export function SavedBackendListRow({
                </TooltipPopup>
              </Tooltip>
            ) : null}

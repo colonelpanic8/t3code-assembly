@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
-index 80fd9e32f9e..d3e6978ccfe 100644
+index 76dda5514c4..ee4c83b99d1 100644
 --- a/apps/server/src/server.ts
 +++ b/apps/server/src/server.ts
-@@ -1102,79 +1102,81 @@ const layerMakeRoutes = Layer.mergeAll(
+@@ -1107,85 +1107,87 @@ const layerMakeRoutes = Layer.mergeAll(
    Layer.effectDiscard(
      ManagedPeerLinks.ManagedPeerLinks.pipe(Effect.flatMap((managed) => managed.start())),
    ),
@@ -10,8 +10,18 @@ index 80fd9e32f9e..d3e6978ccfe 100644
 -  Layer.provide(
 -    PullRequestReviewGuideService.layer.pipe(Layer.provide(PullRequestReviewGuides.layer)),
 -  ),
--  // delegate_task to a linked environment, from /mcp and the follower above.
--  Layer.provide(RemoteDelegation.layer.pipe(Layer.provide(ProjectionStoreV2.layer))),
+-  // delegate_task to a linked environment, from /mcp and the follower above, and what
+-  // t3_thread_launch owes its caller when the launch ends.
+-  Layer.provide(
+-    Layer.merge(
+-      RemoteDelegation.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
+-      LaunchNotices.layer,
++)
++  .pipe(
++    Layer.provide(
++      PullRequestReviewGuideService.layer.pipe(Layer.provide(PullRequestReviewGuides.layer)),
+     ),
+-  ),
 -  // Links agents ask for: shown in a thread from /mcp, answered over WebSocket.
 -  Layer.provide(PeerLinkRequests.layer),
 -  // Moving a thread to a linked environment, from Settings, menus and agents,
@@ -33,10 +43,13 @@ index 80fd9e32f9e..d3e6978ccfe 100644
 -  Layer.provide(
 -    ServerBrowser.layer.pipe(
 -      Layer.provide(Layer.merge(DesktopBrowserChannel.layer, PreviewAgentActivity.layer)),
-+)
-+  .pipe(
++    // delegate_task to a linked environment, from /mcp and the follower above, and what
++    // t3_thread_launch owes its caller when the launch ends.
 +    Layer.provide(
-+      PullRequestReviewGuideService.layer.pipe(Layer.provide(PullRequestReviewGuides.layer)),
++      Layer.merge(
++        RemoteDelegation.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
++        LaunchNotices.layer,
++      ),
      ),
 -  ),
 -  Layer.provide(PreviewBrowser.layer),
@@ -45,8 +58,6 @@ index 80fd9e32f9e..d3e6978ccfe 100644
 -    Layer.mergeAll(PeerForwarding.layer, PeerThreadRelay.layer, PeerClientPairing.layer).pipe(
 -      Layer.provideMerge(PeerMcpClient.layer),
 -      Layer.provideMerge(PeerLinks.layer),
-+    // delegate_task to a linked environment, from /mcp and the follower above.
-+    Layer.provide(RemoteDelegation.layer.pipe(Layer.provide(ProjectionStoreV2.layer))),
 +    // Links agents ask for: shown in a thread from /mcp, answered over WebSocket.
 +    Layer.provide(PeerLinkRequests.layer),
 +    // Moving a thread to a linked environment, from Settings, menus and agents,

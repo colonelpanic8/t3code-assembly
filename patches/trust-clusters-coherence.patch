@@ -306,10 +306,10 @@ index 2426bee49d7..70c599ca35a 100644
            Effect.map((result) => ({ environmentId: entry.environmentId, result })),
          ),
 diff --git a/apps/server/src/peer/PeerLinks.ts b/apps/server/src/peer/PeerLinks.ts
-index f2d6191ff31..00fdb5d2a29 100644
+index 479e333da40..c7e1d989f0a 100644
 --- a/apps/server/src/peer/PeerLinks.ts
 +++ b/apps/server/src/peer/PeerLinks.ts
-@@ -187,6 +187,8 @@ export interface ManagedPeerLinkRow {
+@@ -188,6 +188,8 @@ export interface ManagedPeerLinkRow {
   * also carries the fingerprint of the entry it was made from.
   */
  const MANAGED_SECRET_PREFIX = "managed-peer-link-";
@@ -318,7 +318,7 @@ index f2d6191ff31..00fdb5d2a29 100644
  const managedFingerprintOf = (secretName: string) => {
    if (!secretName.startsWith(MANAGED_SECRET_PREFIX)) return undefined;
    const [fingerprint] = secretName.slice(MANAGED_SECRET_PREFIX.length).split("-");
-@@ -345,13 +347,9 @@ const make = Effect.gen(function* () {
+@@ -366,13 +368,9 @@ const make = Effect.gen(function* () {
    const disabled = managedCapabilityDenial(serverSettings.managedPolicy, "linkedEnvironments");
  
    /** A fresh name for one link's token; the row records it. */
@@ -334,14 +334,16 @@ index f2d6191ff31..00fdb5d2a29 100644
        Effect.orDie,
      );
  
-@@ -686,15 +684,26 @@ const make = Effect.gen(function* () {
+@@ -748,7 +746,17 @@ const make = Effect.gen(function* () {
        lastReachedAt: now,
        lastError: null,
      };
--    yield* store(linked, issued.access_token);
+-    yield* store(linked, issued.access_token, primary, row);
 +    yield* store(
 +      linked,
 +      issued.access_token,
++      primary,
++      row,
 +      yield* newSecretName(
 +        options?.managedFingerprint === undefined
 +          ? "peer-link-"
@@ -351,33 +353,32 @@ index f2d6191ff31..00fdb5d2a29 100644
      return { link: linked, alreadyLinked: false };
    });
  
-   /** Saves a link and its token, replacing and ending any link to the same peer. */
--  const store = Effect.fn("PeerLinks.store")(function* (linked: PeerLink, accessToken: string) {
-+  const store = Effect.fn("PeerLinks.store")(function* (
-+    linked: PeerLink,
-+    accessToken: string,
+@@ -758,10 +766,10 @@ const make = Effect.gen(function* () {
+     accessToken: string,
+     primary: string,
+     previousRow: Option.Option<PeerLinkRow>,
 +    secretName: string,
-+  ) {
+   ) {
      // The token goes under a name of its own before the row points at it,
      // so the row and its token are replaced together.
 -    const secretName = yield* newSecretName(options?.managedFingerprint);
      yield* secrets
        .set(secretName, new TextEncoder().encode(accessToken))
        .pipe(Effect.catch(failStorage));
-@@ -770,7 +779,7 @@ const make = Effect.gen(function* () {
+@@ -880,7 +888,7 @@ const make = Effect.gen(function* () {
        lastReachedAt: now,
        lastError: null,
      };
--    yield* store(linked, input.token);
-+    yield* store(linked, input.token, yield* newSecretName(CLUSTER_SECRET_PREFIX));
+-    yield* store(linked, input.token, primary, row);
++    yield* store(linked, input.token, primary, row, yield* newSecretName(CLUSTER_SECRET_PREFIX));
      return linked;
    });
  
 diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
-index 9f92665b9af..ce86003a279 100644
+index 96a347bf6a5..febb1ec6fc0 100644
 --- a/apps/server/src/server.ts
 +++ b/apps/server/src/server.ts
-@@ -1145,6 +1145,12 @@ const layerMakeRoutes = Layer.mergeAll(
+@@ -1156,6 +1156,12 @@ const layerMakeRoutes = Layer.mergeAll(
      Layer.provide(
        Layer.mergeAll(PeerForwarding.layer, PeerThreadRelay.layer, PeerClientPairing.layer).pipe(
          Layer.provideMerge(PeerMcpClient.layer),
@@ -414,10 +415,10 @@ index 1793e793125..acba4329328 100644
      ...(input.config.privateNetworkOnly ? { privateNetworkOnly: true } : {}),
      port: input.port,
 diff --git a/apps/server/src/ws.ts b/apps/server/src/ws.ts
-index 09dac98828a..42209b71797 100644
+index e1a0a42a810..59994bab6e3 100644
 --- a/apps/server/src/ws.ts
 +++ b/apps/server/src/ws.ts
-@@ -5405,8 +5405,12 @@ export const layer = Layer.unwrap(
+@@ -5414,8 +5414,12 @@ export const layer = Layer.unwrap(
                  ),
                ),
                Layer.provide(Layer.succeed(NpmRelease.NpmRelease, npmRelease)),
@@ -432,7 +433,7 @@ index 09dac98828a..42209b71797 100644
                // Share server-lifetime PR caches so WS mutations invalidate every client's HTTP diffs.
                Layer.provide(Layer.succeed(PullRequestService.PullRequestService, pullRequests)),
                Layer.provide(Layer.succeed(IssueService.IssueService, issues)),
-@@ -5422,8 +5426,12 @@ export const layer = Layer.unwrap(
+@@ -5431,8 +5435,12 @@ export const layer = Layer.unwrap(
                  ),
                ),
                Layer.provide(Layer.succeed(PeerLinks.PeerLinks, peerLinks)),
@@ -477,10 +478,10 @@ index 719ec769325..f6372a89db1 100644
  
  /** The trust clusters this device and the connected environments are in, one at a time. */
 diff --git a/docs/user/remote-access.md b/docs/user/remote-access.md
-index 7aadec48990..7605cb88c38 100644
+index df4820229a9..92e345d524d 100644
 --- a/docs/user/remote-access.md
 +++ b/docs/user/remote-access.md
-@@ -300,8 +300,9 @@ environments must be on for both machines.
+@@ -301,8 +301,9 @@ environments must be on for both machines.
  The server applies the file at startup and every few minutes after. It links a
  listed machine once it answers, links again when its entry or credential
  changes or the link nears expiry, and removes a link whose entry you delete,

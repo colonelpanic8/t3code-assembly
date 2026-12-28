@@ -10,9 +10,9 @@ reason = "desktopWindowStatePath moved out of DesktopEnvironment into DesktopSta
 
 [[exception]]
 entry = "t3code/main/desktop-client-location"
-missing_count = 36
-missing_sha256 = "85fe87296e7ac77450a162bf703a0e96f97c4b31e6b9d01aa1e6dfcf837ecca5"
-reason = "The XDG storage topic replaces base-dir helpers with storage layout selection and passes the selected config and state directories to resolveDesktopClientPaths. The early Electron startup still honors the client directory flag and environment variable. DesktopWindowState and DesktopAppSettings are provided through the composed DesktopRunningLocalServers layer. The rebased branch's clientSettingsPath joins CLIENT_SETTINGS_FILE_NAME onto clientConfigDir; the built DesktopStatePaths does the same with the module-level join instead of input.joinPath."
+missing_count = 37
+missing_sha256 = "d0e20fe5d0bfebc996ac128765fc384553a9a2af1f376b26d37c76d1d47ed032"
+reason = "The XDG storage topic replaces base-dir helpers (including ~ expansion in resolveDesktopBaseDir, which resolveT3ConfiguredPath already performs) with storage layout selection and passes the selected config and state directories to resolveDesktopClientPaths. The early Electron startup still honors the client directory flag and environment variable. DesktopWindowState and DesktopAppSettings are provided through the composed DesktopRunningLocalServers layer. The rebased branch's clientSettingsPath joins CLIENT_SETTINGS_FILE_NAME onto clientConfigDir; the built DesktopStatePaths does the same with the module-level join instead of input.joinPath."
 
 [[exception]]
 entry = "t3code/main/server-location-overrides"
@@ -58,15 +58,15 @@ reason = "DesktopWindowState is provided by the composed DesktopRunningLocalServ
 
 [[exception]]
 entry = "t3code/main/managed-fleet"
-missing_count = 9
-missing_sha256 = "6ca16a9121b6b074e21be82803846d303f10953ea922192aaceb5f52cdb41b1c"
-reason = "`Config.ConfigError,` in makeDesktopEnvironment's return type is still present inside #4437's widened error union. The two CLI managed-token tests use the equivalent implementations already carried by mobile-tailscale-fleet. The formatting differs while the tests still cover rereads after rotation, ambiguity, missing and empty files, and redaction. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
+missing_count = 10
+missing_sha256 = "313d76e8f6b864619cc6a4ef5dfd288e33abdf53aecf71cb6027fa1b699a7b24"
+reason = "`Config.ConfigError,` in makeDesktopEnvironment's return type is still present inside #4437's widened error union. The two CLI managed-token tests use the equivalent implementations already carried by mobile-tailscale-fleet. The formatting differs while the tests still cover rereads after rotation, ambiguity, missing and empty files, and redaction. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched (and disconnected last-known) versions."
 
 [[exception]]
 entry = "t3code/main/mobile-tailscale-fleet"
-missing_count = 9
-missing_sha256 = "17f5b82d52b8d7a2f96eff23c6ec1d42b554c58a540327f9178c6810a38eef5e"
-reason = "Inherited from managed-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. Since managed-peer-links accepts a fleet enrollment credential as a link's pairing code, it rewrites the EnvironmentAuth assertion that consumeMcpApprovalCode rejects the credential with not_a_pairing_code into two accepted consumeMcpApprovalCode calls. PairingGrantStore's redeemFleetEnrollment call is present, split across lines and also passing upstream's requiredScopes. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
+missing_count = 10
+missing_sha256 = "40fc610b34b9f275813539b006dcd6581ebc918976c1d718d0fb52bd35c2abe5"
+reason = "Inherited from managed-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. Since managed-peer-links accepts a fleet enrollment credential as a link's pairing code, it rewrites the EnvironmentAuth assertion that consumeMcpApprovalCode rejects the credential with not_a_pairing_code into two accepted consumeMcpApprovalCode calls. PairingGrantStore's redeemFleetEnrollment call is present, split across lines and also passing upstream's requiredScopes. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched (and disconnected last-known) versions."
 
 [[exception]]
 entry = "4699"
@@ -94,9 +94,9 @@ reason = "Inherited from usage-breakdowns through this stacked branch: the six l
 
 [[exception]]
 entry = "t3code/main/mobile-settings-feed"
-missing_count = 9
-missing_sha256 = "17f5b82d52b8d7a2f96eff23c6ec1d42b554c58a540327f9178c6810a38eef5e"
-reason = "Inherited unchanged from mobile-tailscale-fleet, which this branch is stacked on (the same missing-line set): Inherited from managed-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. Since managed-peer-links accepts a fleet enrollment credential as a link's pairing code, it rewrites the EnvironmentAuth assertion that consumeMcpApprovalCode rejects the credential with not_a_pairing_code into two accepted consumeMcpApprovalCode calls. PairingGrantStore's redeemFleetEnrollment call is present, split across lines and also passing upstream's requiredScopes. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions."
+missing_count = 10
+missing_sha256 = "40fc610b34b9f275813539b006dcd6581ebc918976c1d718d0fb52bd35c2abe5"
+reason = "Inherited unchanged from mobile-tailscale-fleet, which this branch is stacked on (the same missing-line set): Inherited from managed-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. Since managed-peer-links accepts a fleet enrollment credential as a link's pairing code, it rewrites the EnvironmentAuth assertion that consumeMcpApprovalCode rejects the credential with not_a_pairing_code into two accepted consumeMcpApprovalCode calls. PairingGrantStore's redeemFleetEnrollment call is present, split across lines and also passing upstream's requiredScopes. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched (and disconnected last-known) versions."
 
 [[exception]]
 entry = "t3code/main/usage-host-accounts"
@@ -112,9 +112,9 @@ reason = "Inherited from usage-breakdowns through usage-host-accounts, which thi
 
 [[exception]]
 entry = "t3code/main/managed-peer-links"
-missing_count = 14
-missing_sha256 = "4e785b4d60aea8056c009b088389acf651a84314478e354d33914748c306faec"
-reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched versions. The trust-clusters fixup makes newSecretName take a name prefix, chosen by PeerLinks.link (managed fingerprint or by hand) and PeerLinks.adopt (cluster), so managed links keep their marker and cluster links carry their own. ManagedPeerLinks.linkEntry also takes the token names, to leave a cluster's live link alone, and its test builds the reconciler in a shared reconcilerFor helper."
+missing_count = 15
+missing_sha256 = "7e1f67e1e2b1c69444dbfdc05ecf555d0c721c2f9bb499626f375c9475370fc3"
+reason = "Inherited from managed-fleet through mobile-tailscale-fleet: `Config.ConfigError,` in makeDesktopEnvironment's return type is present in the built tree inside #4437's widened error union. The server-version display patch shows the same version text for all connected rows and preserves the previously shown mismatched (and disconnected last-known) versions. The trust-clusters fixup makes newSecretName take a name prefix, chosen by PeerLinks.link (managed fingerprint or by hand) and PeerLinks.adopt (cluster), so managed links keep their marker and cluster links carry their own. ManagedPeerLinks.linkEntry also takes the token names, to leave a cluster's live link alone, and its test builds the reconciler in a shared reconcilerFor helper."
 
 [[exception]]
 entry = "t3code/main/usage-summary-cache"
@@ -130,6 +130,6 @@ reason = "Inherited from usage-summary-cache, which this branch carries: in the 
 
 [[exception]]
 entry = "t3code/main/trust-clusters"
-missing_count = 11
-missing_sha256 = "be3889d0a25373f8a29919591e45e1346d65b09303dddf0b17268a6e3ad2a00c"
-reason = "The trust-clusters fixup keeps the live runtime record in the CLI to read the fleet environment ID, derives serverRunning from its presence, and passes the override to layerPeerLinks. PeerLinks.store takes the token's name from its caller, and adopt gives a cluster's link its own prefix. In ws.ts one Layer.provide supplies both Clusters and ClusterAccess via Layer.merge to stay within the pipe argument limit. On the assembly's base, relative-time formatting moved into @t3tools/client-runtime/relative-time with swapped (isoDate, resolve, nowMs) arguments, so ClustersSettings.tsx and SettingsClustersRouteScreen.tsx import and call formatRelativeTimeLabel from there instead of timestampFormat and lib/time."
+missing_count = 10
+missing_sha256 = "3a809319fff90db7373d3a793aef95b5f9019cad0d6b2f1274bb7d8616b8e4a6"
+reason = "The trust-clusters fixup keeps the live runtime record in the CLI to read the fleet environment ID, derives serverRunning from its presence, and passes the override to layerPeerLinks. PeerLinks.store takes the token's name from its caller alongside upstream's primary/previousRow arguments, and adopt gives a cluster's link its own prefix. In ws.ts one Layer.provide supplies both Clusters and ClusterAccess via Layer.merge to stay within the pipe argument limit. On the assembly's base, relative-time formatting moved into @t3tools/client-runtime/relative-time with swapped (isoDate, resolve, nowMs) arguments, so ClustersSettings.tsx and SettingsClustersRouteScreen.tsx import and call formatRelativeTimeLabel from there instead of timestampFormat and lib/time."
